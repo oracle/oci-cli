@@ -1611,7 +1611,7 @@ def update_addon_update_public_connectivity_addon_details(ctx, from_json, force,
 @cli_util.option('--cluster-config-version', type=click.INT, help=u"""The version of configuration object""")
 @cli_util.option('--access-subnets', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Subnets where broker/coordinator VNICs will be created.
 
-This option is a JSON list with items of type SubnetSet.  For documentation on SubnetSet please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/kafkacluster/20240901/datatypes/SubnetSet.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+This option is a JSON list with items of type SubnetSet.  For documentation on SubnetSet please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/kafka/20240901/datatypes/SubnetSet.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--coordination-type', help=u"""Kafka coordination type. Set of available types depends on Kafka version""")
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags].
 

@@ -408,13 +408,18 @@ If the instance has a date in the Maintenance reboot field and you do nothing (o
 If you want to minimize downtime and can delete the SSD, you can set this flag to `true` and proactively reboot the instance before the scheduled maintenance time. The instance will be reboot migrated to a healthy host and the SSD will be deleted. A short downtime occurs during the migration.
 
 **Caution:** When `true`, the SSD is permanently deleted. We recommend that you create a backup of the SSD before proceeding.""")
+@cli_util.option('--nvme-data-loss-acknowledgement', is_flag=True, default=False, help=u"""For use with DIAGNOSTICREBOOT on supported DenseIO VM shapes. Acknowledges that migration permanently loses all data stored on the instance's local NVMe devices.
+
+If omitted for a supported DenseIO VM, the request is rejected without rebooting or migrating the instance. If specified, the request proceeds only if all other migration requirements are met.
+
+**Caution:** If migration begins, all local NVMe data is permanently lost. Back up any required data before requesting the action.""")
 @cli_util.option('--delete-local-storage', type=click.BOOL, help=u"""For bare metal instances that have local storage, this must be set to true to verify that the local storage will be deleted during the migration.  For instances without, this parameter has no effect.""")
 @cli_util.option('--time-scheduled', type=custom_types.CLI_DATETIME, help=u"""If present, this parameter will set (or re-set) the scheduled time that the instance will be reboot migrated in the format defined by [RFC3339].  This will also change the timeRebootMigrationDue field on the instance. If not present, the reboot migration will be triggered immediately.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'core', 'class': 'Instance'})
 @cli_util.wrap_exceptions
 def instance_action_extended(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, instance_id, action, if_match, delete_local_storage, time_scheduled,
-                             allow_dense_reboot_migration):
+                             allow_dense_reboot_migration, nvme_data_loss_acknowledgement):
 
     if isinstance(instance_id, six.string_types) and len(instance_id.strip()) == 0:
         raise click.UsageError('Parameter --instance-id cannot be whitespace or empty string')
@@ -424,6 +429,8 @@ def instance_action_extended(ctx, from_json, wait_for_state, max_wait_seconds, w
         raise click.UsageError('Parameter --time-scheduled is for REBOOTMIGRATE actions only')
     if allow_dense_reboot_migration is not None and not (action.lower() == 'reset' or action.lower() == 'softreset'):
         raise click.UsageError('Parameter --allow-dense-reboot-migration is for RESET and SOFTRESET actions only')
+    if nvme_data_loss_acknowledgement and action.lower() != 'diagnosticreboot':
+        raise click.UsageError('Parameter --nvme-data-loss-acknowledgement is for DIAGNOSTICREBOOT actions only')
 
     _details = None
     kwargs = {}
@@ -439,6 +446,9 @@ def instance_action_extended(ctx, from_json, wait_for_state, max_wait_seconds, w
         _details = {'actionType': 'softreset'}
         if allow_dense_reboot_migration is not None:
             _details['allowDenseRebootMigration'] = allow_dense_reboot_migration
+
+    if action.lower() == 'diagnosticreboot' and nvme_data_loss_acknowledgement:
+        _details = {'actionType': 'diagnosticReboot', 'isLocalNvmeDataLossAcknowledged': True}
 
     if action.lower() == 'rebootmigrate':
         _details = {'actionType': 'rebootMigrate'}
@@ -1334,3 +1344,7 @@ def update_image_capability_schema(ctx, **kwargs):
 
 # Remove launch-instance-amd-milan-bm-launch-instance-platform-config from oci compute instance
 compute_cli.instance_group.commands.pop(compute_cli.launch_instance_amd_milan_bm_launch_instance_platform_config.name)
+
+
+# Remove instance-action-diagnostic-reboot-action-details from oci compute instance
+compute_cli.instance_group.commands.pop(compute_cli.instance_action_diagnostic_reboot_action_details.name)

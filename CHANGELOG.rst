@@ -6,6 +6,128 @@ All notable changes to this project will be documented in this file.
 
 The format is based on `Keep a Changelog <http://keepachangelog.com/>`__.
 
+3.98.0 - 2026-12-08
+===================
+
+Added
+~~~~~
+
+* Database Service
+
+  * Support for the new optional ``--vector-user-config`` parameter for command ``oci db autonomous-database create``
+
+  * Support for the new optional ``--workload-identity-config`` parameter
+
+    * ``oci db pluggable-database create``
+    * ``oci db pluggable-database create-local-clone``
+    * ``oci db pluggable-database create-remote-clone``
+    * ``oci db pluggable-database relocate-pdb``
+    * ``oci db pluggable-database update``
+
+* Big Data service
+
+  * Support for the new optional ``--shape`` parameter for the below commands
+
+    * ``oci bds auto-scale-config create``
+    * ``oci bds auto-scale-config edit``
+    * ``oci bds instance create-node-replace-configuration``
+    * ``oci bds instance create-node-replace-configuration-node-level-details``
+    * ``oci bds instance create-node-replace-configuration-node-type-level-details``
+    * ``oci bds instance update-node-replace-configuration``
+    * ``oci bds instance update-node-replace-configuration-node-level-details``
+    * ``oci bds instance update-node-replace-configuration-node-type-level-details``
+
+  * Support for new commands for Bring Your Own Capacity Reservation support for additional LCM operations
+
+    * ``oci bds instance install-os-patch-node-based-patching-configs``
+    * ``oci bds instance move-instances-into-capacity-reservation``
+    * ``oci bds instance move-instances-out-of-capacity-reservation``
+
+* Compute Management Service
+
+  * Support for the new optional ``--detach-mode`` parameter
+
+    * ``oci compute-management instance-pool-instance detach``
+
+* Compute Service
+
+  * Support for new optional ``--nvme-data-loss-acknowledgement`` parameter.
+
+    * ``oci compute instance action``
+
+* Data Safe
+
+  * Support for the new optional ``--is-audit-trail-collection-continued-after-member-removal`` parameter
+
+    * ``oci data-safe audit-profile create``
+    * ``oci data-safe audit-profile update``
+
+  * Support for the new optional ``--is-override-global-retention-setting`` parameter
+
+    * ``oci data-safe audit-profile create``
+
+  * Support for the new optional ``--target-type`` parameter
+
+    * ``oci data-safe audit-trail list``
+    * ``oci data-safe audit-trail list-trail-deviations``
+
+  * Support for the new optional ``--attestations`` parameter
+
+    * ``oci data-safe report-definition create``
+    * ``oci data-safe report-definition update``
+
+  * Support for the new optional ``--compartment-id`` parameter
+
+    * ``oci data-safe security-assessment delete``
+    * ``oci data-safe user-assessment delete``
+
+  * Support for the new optional ``--override-policy-conditions`` parameter
+
+    * ``oci data-safe security-policy-deployment create``
+    * ``oci data-safe security-policy-deployment update``
+
+* Generative AI Interface service
+
+  * Support for the new optional ``--opc-guardrail-metadata`` parameter
+
+    * ``oci generative-ai-inference chat-result chat``
+    * ``oci generative-ai-inference chat-result chat-cohere-chat-request``
+    * ``oci generative-ai-inference chat-result chat-cohere-chat-request-v2``
+    * ``oci generative-ai-inference chat-result chat-dedicated-serving-mode``
+    * ``oci generative-ai-inference chat-result chat-generic-chat-request``
+    * ``oci generative-ai-inference chat-result chat-on-demand-serving-mode``
+
+* Load Balancer Service
+
+  * Support for the new optional ``--icmp-backend-set-names`` parameter for ``oci lb load-balancer create``
+
+  * Support for new commands
+
+    * ``oci lb load-balancer update-icmp-config``
+    * ``oci lb load-balancer get-icmp-config``
+
+* GoldenGate Service
+
+  * Support for the new ``ORACLE_AI_DATA_CATALOG_STORAGE`` value for ``--technology-type``
+
+    * ``oci goldengate connection list``
+
+* PostgreSQL Service
+
+  * Support for read replica autoscaling for PostgreSQL database systems.
+
+* Oracle Database Autonomous Recovery Service
+
+  * Support for the new optional parameters ``--health`` and ``--is-redo-logs-enabled`` for command ``oci recovery protected-database-collection list-protected-databases``
+
+  * Support for new command ``oci recovery protected-database-analytics-collection summarize-protected-database-analytics``
+
+Changed
+~~~~~~~
+
+* [BREAKING] Removed ``--kms-key-id optional`` as optional parameter for ``oci fusion-apps fusion-environment update`` command
+
+
 3.97.1 - 2026-11-24
 ===================
 

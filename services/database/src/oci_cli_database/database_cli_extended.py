@@ -1765,7 +1765,7 @@ def update_vm_cluster_extended(ctx, **kwargs):
     update_mode = kwargs.get('update_mode')
     update_identifiers = {
         'updateId': kwargs.get('update_id'),
-        'giImageId': kwargs.get('gi_image_id'),
+        'giSoftwareImageId': kwargs.get('gi_image_id'),
         'giHomeId': kwargs.get('gi_home_id')
     }
     provided_update_identifiers = {key: value for key, value in six.iteritems(update_identifiers) if value is not None}
@@ -2431,7 +2431,7 @@ def update_cloud_vm_cluster(ctx, **kwargs):
     update_mode = kwargs.get('update_mode')
     update_identifiers = {
         'updateId': kwargs.get('update_id'),
-        'giImageId': kwargs.get('gi_image_id'),
+        'giSoftwareImageId': kwargs.get('gi_image_id'),
         'giHomeId': kwargs.get('gi_home_id')
     }
     provided_update_identifiers = {key: value for key, value in six.iteritems(update_identifiers) if value is not None}
