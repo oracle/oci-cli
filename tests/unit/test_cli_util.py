@@ -131,7 +131,9 @@ class TestCliUtil(unittest.TestCase):
 
         # No default value but config value
         is_required = True
-        cli_util.build_config = Mock.build_config
+        build_config_patch = mock.patch.object(cli_util, 'build_config', Mock.build_config)
+        build_config_patch.start()
+        self.addCleanup(build_config_patch.stop)
         Mock.expected_result = {'tenancy': 'abc'}
         value = cli_util.coalesce_provided_and_default_value(ctx, param_name, original_value, is_required)
         assert value == 'abc'

@@ -1998,7 +1998,10 @@ def create_replication_bucket(rep_bucket_name, debug):
 def verify_bucket_delete_output(parsed_result, num_objects_to_delete, no_of_pars_to_create, no_of_multipart_uploads,
                                 no_of_rep_policy=1):
     for key in parsed_result.keys():
-        assert parsed_result[key]['delete-failures'] == {}
+        failures = parsed_result[key]['delete-failures']
+        if failures:
+            details = '\n\n'.join('{}:\n{}'.format(name, error) for name, error in failures.items())
+            pytest.fail('Failed to delete {}:\n{}'.format(key, details), pytrace=False)
         objects_ = parsed_result[key]['deleted-objects']
         if key == 'object':
             assert len(objects_) == num_objects_to_delete

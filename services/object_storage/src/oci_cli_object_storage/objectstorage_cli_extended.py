@@ -88,6 +88,9 @@ def _wrap_namespace_param_callback(param):
 # get the parameter. This removes the requirement for the parameter to be a required parameter.
 # Is this an object storage command? Check if the first level command is 'os' [oci os]
 def cli_util_func(ctx, param_name):
+    # Skeleton generation is local and must not discover a namespace via an API call.
+    if ctx.obj.get('generate_full_command_json_input') or ctx.obj.get('generate_param_json_input'):
+        return None
     if param_name in ['namespace-name', 'namespace']:
         cert_bundle = None
         if 'cert_bundle' in ctx.obj:

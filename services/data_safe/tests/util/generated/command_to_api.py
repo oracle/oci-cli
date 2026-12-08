@@ -344,6 +344,7 @@ SDK_client_map = {
     "data_safe.list_target_overrides": "oci.data_safe.DataSafeClient.list_target_overrides",
     "data_safe.list_template_analytics": "oci.data_safe.DataSafeClient.list_template_analytics",
     "data_safe.list_template_association_analytics": "oci.data_safe.DataSafeClient.list_template_association_analytics",
+    "data_safe.list_trail_deviations": "oci.data_safe.DataSafeClient.list_trail_deviations",
     "data_safe.list_unified_audit_policies": "oci.data_safe.DataSafeClient.list_unified_audit_policies",
     "data_safe.list_unified_audit_policy_definitions": "oci.data_safe.DataSafeClient.list_unified_audit_policy_definitions",
     "data_safe.list_user_access_analytics": "oci.data_safe.DataSafeClient.list_user_access_analytics",

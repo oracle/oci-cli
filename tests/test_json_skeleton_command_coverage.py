@@ -137,10 +137,15 @@ def handle_failed_commands(failed_commands):
 
 
 def append_failed_commands_to_file(failed_commands):
-    with open(IGNORE_COMMANDS_LOCATION, 'a') as f:
+    with open(IGNORE_COMMANDS_LOCATION, 'a+b') as f:
+        if failed_commands:
+            f.seek(0, os.SEEK_END)
+            if f.tell() > 0:
+                f.seek(-1, os.SEEK_END)
+                if f.read(1) != b'\n':
+                    f.write(b'\n')
         for cmd in failed_commands:
-            f.write(', '.join(cmd))
-            f.write('\n')
+            f.write((', '.join(cmd) + '\n').encode('utf-8'))
 
 
 def process_json_input(input, tmpdir):

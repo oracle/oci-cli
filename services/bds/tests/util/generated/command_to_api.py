@@ -86,6 +86,8 @@ SDK_client_map = {
     "bds.list_work_request_errors": "oci.bds.BdsClient.list_work_request_errors",
     "bds.list_work_request_logs": "oci.bds.BdsClient.list_work_request_logs",
     "bds.list_work_requests": "oci.bds.BdsClient.list_work_requests",
+    "bds.move_instances_into_capacity_reservation": "oci.bds.BdsClient.move_instances_into_capacity_reservation",
+    "bds.move_instances_out_of_capacity_reservation": "oci.bds.BdsClient.move_instances_out_of_capacity_reservation",
     "bds.refresh_confidential_application": "oci.bds.BdsClient.refresh_confidential_application",
     "bds.refresh_upst_token_exchange_keytab": "oci.bds.BdsClient.refresh_upst_token_exchange_keytab",
     "bds.remove_auto_scaling_configuration": "oci.bds.BdsClient.remove_auto_scaling_configuration",

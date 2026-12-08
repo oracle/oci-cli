@@ -172,13 +172,15 @@ def test_sync_src_updated_objects(object_storage_client):
 
     new_content = bulk_operation.generate_random_string(bulk_operation.CONTENT_STRING_LENGTH_SHORT)
     original_content = sync_local_file_content[f_diff_content]
+    fp_f_diff_content = os.path.join(sync_upload_test_dir, f_diff_content)
+    original_diff_stat = os.stat(fp_f_diff_content)
     sync_local_file_content[f_diff_content] = new_content
-    with open(os.path.join(sync_upload_test_dir, f_diff_content), 'w') as fh:
+    with open(fp_f_diff_content, 'w') as fh:
         fh.write(new_content)
 
     f_same_content = random.choice([o for o in sync_local_file_content if o != f_diff_content])
     fp_f_same_content = os.path.join(sync_upload_test_dir, f_same_content)
-    original_mtime = os.stat(fp_f_same_content).st_mtime
+    original_same_stat = os.stat(fp_f_same_content)
     # Update the last modification time of one file while keeping the content same.
     # setting local file modification time to a future date (+5 sec)  so that sync properly works
     # otherwise the m_time of the new object might be too close to it's counterpart in remote
@@ -198,10 +200,11 @@ def test_sync_src_updated_objects(object_storage_client):
                                        objects_in_scope=[f_diff_content, f_same_content])
     finally:
         # set the original time back to the f_same_content file so that it doesn't get picked up by subsequent tests
-        os.utime(fp_f_same_content, (original_mtime, original_mtime))
+        os.utime(fp_f_same_content, ns=(original_same_stat.st_atime_ns, original_same_stat.st_mtime_ns))
         sync_local_file_content[f_diff_content] = original_content
-        with open(os.path.join(sync_upload_test_dir, f_diff_content), 'w') as fh:
+        with open(fp_f_diff_content, 'w') as fh:
             fh.write(original_content)
+        os.utime(fp_f_diff_content, ns=(original_diff_stat.st_atime_ns, original_diff_stat.st_mtime_ns))
 
 
 @pytest.mark.skip_while_rerecording

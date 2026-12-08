@@ -28,18 +28,6 @@ def protection_policy_group():
     pass
 
 
-@click.command(cli_util.override('recovery.long_term_backup_group.command_name', 'long-term-backup'), cls=CommandGroupWithAlias, help="""The details of a Long Term Backup.""")
-@cli_util.help_option_group
-def long_term_backup_group():
-    pass
-
-
-@click.command(cli_util.override('recovery.work_request_error_collection_group.command_name', 'work-request-error-collection'), cls=CommandGroupWithAlias, help="""Results of a workRequestError search. Contains both WorkRequestError items and other information, such as metadata.""")
-@cli_util.help_option_group
-def work_request_error_collection_group():
-    pass
-
-
 @click.command(cli_util.override('recovery.work_request_summary_collection_group.command_name', 'work-request-summary-collection'), cls=CommandGroupWithAlias, help="""Results of a workRequest search. Contains both WorkRequest items and other information, such as metadata.""")
 @cli_util.help_option_group
 def work_request_summary_collection_group():
@@ -49,18 +37,6 @@ def work_request_summary_collection_group():
 @click.command(cli_util.override('recovery.recovery_service_subnet_group.command_name', 'recovery-service-subnet'), cls=CommandGroupWithAlias, help="""The details of a recovery service subnet. Recovery service subnets allows Recovery Service to access protected databases in each VCN. Each recovery service subnet uses a single private endpoint on a subnet of your choice within a VCN. The private endpoint need not be on the same subnet as the Oracle Cloud Database, although, it must be on a subnet that can communicate with the Oracle Cloud Database.""")
 @cli_util.help_option_group
 def recovery_service_subnet_group():
-    pass
-
-
-@click.command(cli_util.override('recovery.protection_policy_collection_group.command_name', 'protection-policy-collection'), cls=CommandGroupWithAlias, help="""Results of a Protection Policy search. Contains both Protection Policy Summary items and other information, such as metadata.""")
-@cli_util.help_option_group
-def protection_policy_collection_group():
-    pass
-
-
-@click.command(cli_util.override('recovery.long_term_backup_collection_group.command_name', 'long-term-backup-collection'), cls=CommandGroupWithAlias, help="""Results of a long term backup search. Contains both long term backup Summary items and other information, such as metadata.""")
-@cli_util.help_option_group
-def long_term_backup_collection_group():
     pass
 
 
@@ -88,6 +64,36 @@ def recovery_service_subnet_collection_group():
     pass
 
 
+@click.command(cli_util.override('recovery.long_term_backup_group.command_name', 'long-term-backup'), cls=CommandGroupWithAlias, help="""The details of a Long Term Backup.""")
+@cli_util.help_option_group
+def long_term_backup_group():
+    pass
+
+
+@click.command(cli_util.override('recovery.work_request_error_collection_group.command_name', 'work-request-error-collection'), cls=CommandGroupWithAlias, help="""Results of a workRequestError search. Contains both WorkRequestError items and other information, such as metadata.""")
+@cli_util.help_option_group
+def work_request_error_collection_group():
+    pass
+
+
+@click.command(cli_util.override('recovery.protected_database_analytics_collection_group.command_name', 'protected-database-analytics-collection'), cls=CommandGroupWithAlias, help="""A set of aggregated metrics returned for protected databases.""")
+@cli_util.help_option_group
+def protected_database_analytics_collection_group():
+    pass
+
+
+@click.command(cli_util.override('recovery.protection_policy_collection_group.command_name', 'protection-policy-collection'), cls=CommandGroupWithAlias, help="""Results of a Protection Policy search. Contains both Protection Policy Summary items and other information, such as metadata.""")
+@cli_util.help_option_group
+def protection_policy_collection_group():
+    pass
+
+
+@click.command(cli_util.override('recovery.long_term_backup_collection_group.command_name', 'long-term-backup-collection'), cls=CommandGroupWithAlias, help="""Results of a long term backup search. Contains both long term backup Summary items and other information, such as metadata.""")
+@cli_util.help_option_group
+def long_term_backup_collection_group():
+    pass
+
+
 @click.command(cli_util.override('recovery.work_request_log_entry_collection_group.command_name', 'work-request-log-entry-collection'), cls=CommandGroupWithAlias, help="""Results of a workRequestLog search. Contains both workRequestLog items and other information, such as metadata.""")
 @cli_util.help_option_group
 def work_request_log_entry_collection_group():
@@ -95,20 +101,21 @@ def work_request_log_entry_collection_group():
 
 
 recovery_root_group.add_command(protection_policy_group)
-recovery_root_group.add_command(long_term_backup_group)
-recovery_root_group.add_command(work_request_error_collection_group)
 recovery_root_group.add_command(work_request_summary_collection_group)
 recovery_root_group.add_command(recovery_service_subnet_group)
-recovery_root_group.add_command(protection_policy_collection_group)
-recovery_root_group.add_command(long_term_backup_collection_group)
 recovery_root_group.add_command(protected_database_group)
 recovery_root_group.add_command(work_request_group)
 recovery_root_group.add_command(protected_database_collection_group)
 recovery_root_group.add_command(recovery_service_subnet_collection_group)
+recovery_root_group.add_command(long_term_backup_group)
+recovery_root_group.add_command(work_request_error_collection_group)
+recovery_root_group.add_command(protected_database_analytics_collection_group)
+recovery_root_group.add_command(protection_policy_collection_group)
+recovery_root_group.add_command(long_term_backup_collection_group)
 recovery_root_group.add_command(work_request_log_entry_collection_group)
 
 
-@long_term_backup_group.command(name=cli_util.override('recovery.cancel_long_term_backup.command_name', 'cancel'), help=u"""Cancels a long-term backup that is being created or scheduled to be created. You must specify the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel a long-term backup only if the current state of the backup resource is WAITING_FOR_BACKUP_FROM_DB, or SCHEDULED_FOR_ARCHIVAL, or ARCHIVAL_IN_PROGRESS. \n[Command Reference](cancelLongTermBackup)""")
+@long_term_backup_group.command(name=cli_util.override('recovery.cancel_long_term_backup.command_name', 'cancel'), help=u"""Cancels a long-term backup that is being created or scheduled to be created. You must specify the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel a long-term backup only if the current state of the backup resource is `WAITING_FOR_BACKUP_FROM_DB`, or `SCHEDULED_FOR_ARCHIVAL`, or `ARCHIVAL_IN_PROGRESS`. \n[Command Reference](cancelLongTermBackup)""")
 @cli_util.option('--long-term-backup-id', required=True, help=u"""The long term backup OCID.""")
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "WAITING", "IN_PROGRESS", "FAILED", "SUCCEEDED", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
@@ -444,7 +451,7 @@ def change_recovery_service_subnet_compartment(ctx, from_json, wait_for_state, m
 @cli_util.option('--display-name', help=u"""A user provided name for the long term backup. The 'displayName' does not have to be unique, and it can be modified. Avoid entering confidential information.""")
 @cli_util.option('--retention-scn', type=click.INT, help=u"""The desired target point (SCN) at which you want to create the long-term backup of the database.For example, specify the value as 1000 if you want to create the long-term backup until SCN 1000. If you want to specify the target point as a time expression instead of the SCN value, then use the longTermRetentionPointInTime parameter.""")
 @cli_util.option('--retention-point-in-time', type=custom_types.CLI_DATETIME, help=u"""An RFC3339 formatted datetime string that indicates the desired target point in time in the database at which you want to create the long-term backup. For example, if you want the long-term backup to include all the changes until May 22 at 9:10 PM, then specify the value as, '2020-05-22T21:10:00.000Z'. If you want to specify the target point as an SCN value instead of the target time, then use the databaseSCN parameter.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "WAITING", "IN_PROGRESS", "FAILED", "SUCCEEDED", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
@@ -513,7 +520,11 @@ def create_long_term_backup(ctx, from_json, wait_for_state, max_wait_seconds, wa
     cli_util.render_response(result, ctx)
 
 
-@protected_database_group.command(name=cli_util.override('recovery.create_protected_database.command_name', 'create'), help=u"""Creates a new Protected Database. \n[Command Reference](createProtectedDatabase)""")
+@protected_database_group.command(name=cli_util.override('recovery.create_protected_database.command_name', 'create'), help=u"""Creates a new Protected Database.
+
+When a Protected Database is created using a protection policy that has cross-region replication enabled, Recovery Service allocates the Protected Database in the source region and automatically creates a replica in the target region. Replication begins automatically.
+
+If replica creation in the target region fails, the create operation fails. \n[Command Reference](createProtectedDatabase)""")
 @cli_util.option('--display-name', required=True, help=u"""The protected database name. You can change the displayName. Avoid entering confidential information.""")
 @cli_util.option('--db-unique-name', required=True, help=u"""The dbUniqueName of the protected database in Recovery Service. You cannot change the unique name.""")
 @cli_util.option('--password', required=True, help=u"""Password credential which can be used to connect to Protected Database. It must contain at least 2 uppercase, 2 lowercase, 2 numeric and 2 special characters. The special characters must be underscore (_), number sign (#) or hyphen (-). The password must not contain the username \"admin\", regardless of casing.""")
@@ -527,7 +538,7 @@ def create_long_term_backup(ctx, from_json, wait_for_state, max_wait_seconds, wa
 @cli_util.option('--compression-ratio', help=u"""The compression ratio of the protected database. The compression ratio represents the ratio of compressed block size to expanded block size.""")
 @cli_util.option('--is-redo-logs-shipped', type=click.BOOL, help=u"""The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.""")
 @cli_util.option('--subscription-id', help=u"""The OCID of the cloud service subscription to which you want to link the protected database. For example, specify the Microsoft Azure subscription ID if you want to provision the protected database in Azure.""")
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--opc-dry-run', type=click.BOOL, help=u"""Indicates if the request is to test the preparedness for creating a protected database, without actually creating a protected database.
 
@@ -629,11 +640,17 @@ def create_protected_database(ctx, from_json, wait_for_state, max_wait_seconds, 
 @cli_util.option('--display-name', required=True, help=u"""A user provided name for the protection policy. The 'displayName' does not have to be unique, and it can be modified. Avoid entering confidential information.""")
 @cli_util.option('--backup-retention-period-in-days', required=True, type=click.INT, help=u"""The maximum number of days to retain backups for a protected database.""")
 @cli_util.option('--compartment-id', required=True, help=u"""Compartment Identifier""")
-@cli_util.option('--must-enforce-cloud-locality', type=click.BOOL, help=u"""Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.""")
+@cli_util.option('--must-enforce-cloud-locality', type=click.BOOL, help=u"""In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+
+The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+
+If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+
+In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.""")
 @cli_util.option('--policy-locked-date-time', help=u"""An RFC3339 formatted datetime string that specifies the exact date and time for the retention lock to take effect and permanently lock the retention period defined in the policy.
 
 * The retention lock feature controls whether Recovery Service strictly preserves backups for the duration defined in a policy. Retention lock is useful to enforce recovery window compliance and to prevent unintentional modifications to protected database backups. * Recovery Service enforces a 14-day delay before the retention lock set for a policy can take effect. Therefore, you must set policyLockedDateTime  to a date that occurs 14 days after the current date. * For example, assuming that the current date is Aug 1, 2023 9 pm, you can set policyLockedDateTime  to '2023-08-15T21:00:00.600Z' (Aug 15, 2023, 9:00 pm), or greater. * During the 14-day delay period, you can either increase or decrease the retention period in the policy. * However, you are only allowed to increase the retention period on or after the retention lock date. * You cannot change the value of policyLockedDateTime if the retention lock is already in effect.""")
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "WAITING", "IN_PROGRESS", "FAILED", "SUCCEEDED", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
@@ -710,7 +727,7 @@ def create_protection_policy(ctx, from_json, wait_for_state, max_wait_seconds, w
 @cli_util.option('--security-attributes', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Security attributes for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags].
 
 Example: `{\"Oracle-ZPR\": {\"MaxEgressCount\": {\"value\": \"42\", \"mode\": \"enforce\"}}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "WAITING", "IN_PROGRESS", "FAILED", "SUCCEEDED", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
@@ -783,7 +800,7 @@ def create_recovery_service_subnet(ctx, from_json, wait_for_state, max_wait_seco
     cli_util.render_response(result, ctx)
 
 
-@long_term_backup_group.command(name=cli_util.override('recovery.delete_long_term_backup.command_name', 'delete'), help=u"""Deletes a long-term backup. You can delete a long-term backup only if the current state of the backup is ACTIVE, FAILED, or CANCELED. \n[Command Reference](deleteLongTermBackup)""")
+@long_term_backup_group.command(name=cli_util.override('recovery.delete_long_term_backup.command_name', 'delete'), help=u"""Deletes a long-term backup. You can delete a long-term backup only if the current state of the backup is `ACTIVE`, `FAILED`, or `CANCELED`. \n[Command Reference](deleteLongTermBackup)""")
 @cli_util.option('--long-term-backup-id', required=True, help=u"""The long term backup OCID.""")
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.confirm_delete_option
@@ -1248,6 +1265,8 @@ def list_long_term_backups(ctx, from_json, all_pages, page_size, compartment_id,
 @cli_util.option('--id', help=u"""The protected database OCID.""")
 @cli_util.option('--protection-policy-id', help=u"""The protection policy OCID.""")
 @cli_util.option('--recovery-service-subnet-id', help=u"""The recovery service subnet OCID.""")
+@cli_util.option('--health', type=custom_types.CliCaseInsensitiveChoice(["PROTECTED", "WARNING", "ALERT", "UNKNOWN"]), help=u"""A filter to return only the resources that match the specified health.""")
+@cli_util.option('--is-redo-logs-enabled', type=click.BOOL, help=u"""Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.""")
 @cli_util.option('--backup-cloud-location', type=custom_types.CliCaseInsensitiveChoice(["AZURE", "OCI", "GCP", "AWS"]), help=u"""Filter for cloud location of protected database.""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return per page.""")
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. This is usually retrieved from a previous list call.""")
@@ -1260,7 +1279,7 @@ def list_long_term_backups(ctx, from_json, all_pages, page_size, compartment_id,
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'recovery', 'class': 'ProtectedDatabaseCollection'})
 @cli_util.wrap_exceptions
-def list_protected_databases(ctx, from_json, all_pages, page_size, compartment_id, lifecycle_state, display_name, id, protection_policy_id, recovery_service_subnet_id, backup_cloud_location, limit, page, sort_order, sort_by):
+def list_protected_databases(ctx, from_json, all_pages, page_size, compartment_id, lifecycle_state, display_name, id, protection_policy_id, recovery_service_subnet_id, health, is_redo_logs_enabled, backup_cloud_location, limit, page, sort_order, sort_by):
 
     if all_pages and limit:
         raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
@@ -1278,6 +1297,10 @@ def list_protected_databases(ctx, from_json, all_pages, page_size, compartment_i
         kwargs['protection_policy_id'] = protection_policy_id
     if recovery_service_subnet_id is not None:
         kwargs['recovery_service_subnet_id'] = recovery_service_subnet_id
+    if health is not None:
+        kwargs['health'] = health
+    if is_redo_logs_enabled is not None:
+        kwargs['is_redo_logs_enabled'] = is_redo_logs_enabled
     if backup_cloud_location is not None:
         kwargs['backup_cloud_location'] = backup_cloud_location
     if limit is not None:
@@ -1686,13 +1709,55 @@ def schedule_protected_database_deletion(ctx, from_json, wait_for_state, max_wai
     cli_util.render_response(result, ctx)
 
 
-@long_term_backup_group.command(name=cli_util.override('recovery.update_long_term_backup.command_name', 'update'), help=u"""Updates the specified long term backup. \n[Command Reference](updateLongTermBackup)""")
+@protected_database_analytics_collection_group.command(name=cli_util.override('recovery.summarize_protected_database_analytics.command_name', 'summarize-protected-database-analytics'), help=u"""Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+
+For example: `{   \"items\": [     {       \"dimensions\": { \"protectionPolicyId\": \"ocid1.policy.silver..\" },       \"metricName\": \"count\",       \"value\": 21,       \"metadata\": { \"displayName\": \"Silver\", \"retentionDays\": 35, \"isPredefinedPolicy\": true }     },     ...   ] }` \n[Command Reference](summarizeProtectedDatabaseAnalytics)""")
+@cli_util.option('--compartment-id', help=u"""The compartment OCID.""")
+@cli_util.option('--group-by', type=custom_types.CliCaseInsensitiveChoice(["HEALTH", "IS_REDO_LOGS_ENABLED", "PROTECTION_POLICY_ID", "LIFECYCLE_STATE"]), multiple=True, help=u"""The dimension used to return the aggregated metrics for the protected database.
+
+You can group the metrics by the protected database health status (`health`), the real-time data protection status (`isRedoLogsEnabled`), the associated protection policy (`protectionPolicyId`), and the life cycle state (`lifecycleState`).
+
+If you skip the `groupBy` parameter value, then the API returns a single aggregated value per metric, without grouping. For example, for the `COUNT` metric, it returns the count of protected databases in the specified compartment.""")
+@cli_util.option('--metric-name', type=custom_types.CliCaseInsensitiveChoice(["COUNT", "BACKUP_SPACE_USED_IN_GBS"]), multiple=True, help=u"""The protected database metric. You can specify either one or both of these metric names.
+
+Allowed values are:  - `COUNT`  - `BACKUP_SPACE_USED_IN_GBS`""")
+@cli_util.option('--should-include-deleted', type=click.BOOL, help=u"""Indicates whether to include protected databases in the `Deleted` lifecycle state in the analytics aggregation.
+
+If set to `true`, deleted protected databases are included. If set to `false`, deleted protected databases are excluded.""")
+@cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. This is usually retrieved from a previous list call.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'recovery', 'class': 'ProtectedDatabaseAnalyticsCollection'})
+@cli_util.wrap_exceptions
+def summarize_protected_database_analytics(ctx, from_json, compartment_id, group_by, metric_name, should_include_deleted, page):
+
+    kwargs = {}
+    if compartment_id is not None:
+        kwargs['compartment_id'] = compartment_id
+    if group_by is not None and len(group_by) > 0:
+        kwargs['group_by'] = group_by
+    if metric_name is not None and len(metric_name) > 0:
+        kwargs['metric_name'] = metric_name
+    if should_include_deleted is not None:
+        kwargs['should_include_deleted'] = should_include_deleted
+    if page is not None:
+        kwargs['page'] = page
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('recovery', 'database_recovery', ctx)
+    result = client.summarize_protected_database_analytics(
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@long_term_backup_group.command(name=cli_util.override('recovery.update_long_term_backup.command_name', 'update'), help=u"""Performs an update of a specified long-term backup. \n[Command Reference](updateLongTermBackup)""")
 @cli_util.option('--long-term-backup-id', required=True, help=u"""The long term backup OCID.""")
 @cli_util.option('--display-name', help=u"""A user provided name for the long term backup. The 'displayName' does not have to be unique, and it can be modified. Avoid entering confidential information.""")
 @cli_util.option('--retention-period', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum period to retain the long-term backup. Specify the retention period type and the duration for the long-term backup. If you have chosen the retention period type as 'DAYS', then specify a duration ranging from 90 days to 3650 days. If you have chosen the retention period type as 'YEARS', then specify a duration ranging from 1 year to 10 years.
 
 This option is a JSON list with items of type RetentionPeriodValue.  For documentation on RetentionPeriodValue please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/databaserecovery/20210216/datatypes/RetentionPeriodValue.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
@@ -1768,7 +1833,7 @@ def update_long_term_backup(ctx, from_json, force, wait_for_state, max_wait_seco
     cli_util.render_response(result, ctx)
 
 
-@protected_database_group.command(name=cli_util.override('recovery.update_protected_database.command_name', 'update'), help=u"""Updates the Protected Database \n[Command Reference](updateProtectedDatabase)""")
+@protected_database_group.command(name=cli_util.override('recovery.update_protected_database.command_name', 'update'), help=u"""Updates the Protected Database. Updating an existing Protected Database from a policy without replication to a policy with replication is supported. In that case, a replica is automatically created in the target region and replication begins automatically. \n[Command Reference](updateProtectedDatabase)""")
 @cli_util.option('--protected-database-id', required=True, help=u"""The protected database OCID.""")
 @cli_util.option('--display-name', help=u"""The protected database name. You can change the displayName. Avoid entering confidential information.""")
 @cli_util.option('--database-size', type=custom_types.CliCaseInsensitiveChoice(["XS", "S", "M", "L", "XL", "XXL", "AUTO"]), help=u"""The size of the database is allowed to be decreased. XS - Less than 5GB, S - 5GB to 50GB, M - 50GB to 500GB, L - 500GB to 1TB, XL - 1TB to 5TB, XXL - Greater than 5TB.""")
@@ -1779,7 +1844,7 @@ def update_long_term_backup(ctx, from_json, force, wait_for_state, max_wait_seco
 
 This option is a JSON list with items of type RecoveryServiceSubnetInput.  For documentation on RecoveryServiceSubnetInput please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/databaserecovery/20210216/datatypes/RecoveryServiceSubnetInput.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--is-redo-logs-shipped', type=click.BOOL, help=u"""The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups. For this to be effective, additional configuration is needed on client side.""")
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
@@ -1877,7 +1942,7 @@ def update_protected_database(ctx, from_json, force, wait_for_state, max_wait_se
 @cli_util.option('--policy-locked-date-time', help=u"""An RFC3339 formatted datetime string that specifies the exact date and time for the retention lock to take effect and permanently lock the retention period defined in the policy.
 
 * The retention lock feature controls whether Recovery Service strictly preserves backups for the duration defined in a policy. Retention lock is useful to enforce recovery window compliance and to prevent unintentional modifications to protected database backups. * Recovery Service enforces a 14-day delay before the retention lock set for a policy can take effect. Therefore, you must set policyLockedDateTime  to a date that occurs 14 days after the current date. * For example, assuming that the current date is Aug 1, 2023 9 pm, you can set policyLockedDateTime  to '2023-08-15T21:00:00.600Z' (Aug 15, 2023, 9:00 pm), or greater. * During the 14-day delay period, you can either increase or decrease the retention period in the policy. * However, you are only allowed to increase the retention period on or after the retention lock date. * You cannot change the value of policyLockedDateTime if the retention lock is already in effect.""")
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
@@ -1964,7 +2029,7 @@ def update_protection_policy(ctx, from_json, force, wait_for_state, max_wait_sec
 @cli_util.option('--security-attributes', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Security attributes for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags].
 
 Example: `{\"Oracle-ZPR\": {\"MaxEgressCount\": {\"value\": \"42\", \"mode\": \"enforce\"}}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`. For more information, see [Resource Tags]""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)

@@ -30,6 +30,7 @@ SDK_client_map = {
     "recovery.list_work_request_logs": "oci.recovery.DatabaseRecoveryClient.list_work_request_logs",
     "recovery.list_work_requests": "oci.recovery.DatabaseRecoveryClient.list_work_requests",
     "recovery.schedule_protected_database_deletion": "oci.recovery.DatabaseRecoveryClient.schedule_protected_database_deletion",
+    "recovery.summarize_protected_database_analytics": "oci.recovery.DatabaseRecoveryClient.summarize_protected_database_analytics",
     "recovery.update_long_term_backup": "oci.recovery.DatabaseRecoveryClient.update_long_term_backup",
     "recovery.update_protected_database": "oci.recovery.DatabaseRecoveryClient.update_protected_database",
     "recovery.update_protection_policy": "oci.recovery.DatabaseRecoveryClient.update_protection_policy",

@@ -3,6 +3,8 @@
 # This software is dual-licensed to you under the Universal Permissive License (UPL) 1.0 as shown at https://oss.oracle.com/licenses/upl or Apache License 2.0 as shown at http://www.apache.org/licenses/LICENSE-2.0. You may choose either license.
 
 import unittest
+from unittest.mock import patch
+from oci.response import Response
 from oci_cli import cli_util
 from services.core.src.oci_cli_compute import compute_cli_extended
 from tests import util
@@ -11,6 +13,38 @@ from tests import util
 class TestCompute(unittest.TestCase):
     def setUp(self):
         pass
+
+    @patch.object(cli_util, 'build_client')
+    def test_diagnostic_reboot_acknowledgement(self, build_client):
+        build_client.return_value.instance_action.return_value = Response(200, {}, {}, None)
+        result = util.invoke_command([
+            'compute', 'instance', 'action', '--action', 'DIAGNOSTICREBOOT',
+            '--instance-id', 'instance_id', '--nvme-data-loss-acknowledgement'])
+        assert result.exit_code == 0, result.output
+        build_client.return_value.instance_action.assert_called_once_with(
+            instance_id='instance_id', action='DIAGNOSTICREBOOT',
+            instance_power_action_details={
+                'actionType': 'diagnosticReboot', 'isLocalNvmeDataLossAcknowledged': True})
+
+    @patch.object(cli_util, 'build_client')
+    def test_diagnostic_reboot_without_acknowledgement(self, build_client):
+        build_client.return_value.instance_action.return_value = Response(200, {}, {}, None)
+        result = util.invoke_command([
+            'compute', 'instance', 'action', '--action', 'DIAGNOSTICREBOOT',
+            '--instance-id', 'instance_id'])
+        assert result.exit_code == 0, result.output
+        build_client.return_value.instance_action.assert_called_once_with(
+            instance_id='instance_id', action='DIAGNOSTICREBOOT',
+            instance_power_action_details=None)
+
+    @patch.object(cli_util, 'build_client')
+    def test_nvme_acknowledgement_rejects_other_actions(self, build_client):
+        result = util.invoke_command([
+            'compute', 'instance', 'action', '--action', 'START',
+            '--instance-id', 'instance_id', '--nvme-data-loss-acknowledgement'])
+        assert result.exit_code != 0
+        assert 'Parameter --nvme-data-loss-acknowledgement is for DIAGNOSTICREBOOT actions only' in result.output
+        build_client.assert_not_called()
 
     def test_launch_instance(self):
         result = util.invoke_command(['compute', 'instance', 'launch', '--nsg-ids', 'dummy'])
