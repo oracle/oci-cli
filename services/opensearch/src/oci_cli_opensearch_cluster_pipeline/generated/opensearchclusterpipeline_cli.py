@@ -56,18 +56,19 @@ opensearch_cluster_pipeline_root_group.add_command(opensearch_cluster_pipeline_c
 @cli_util.option('--reverse-connection-endpoints', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The customer IP and the corresponding fully qualified domain name that the pipeline will connect to.
 
 This option is a JSON list with items of type OpensearchPipelineReverseConnectionEndpoint.  For documentation on OpensearchPipelineReverseConnectionEndpoint please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/opensearchclusterpipeline/20180828/datatypes/OpensearchPipelineReverseConnectionEndpoint.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--logging-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--opc-dry-run', type=click.BOOL, help=u"""Indicates that the request is a dry run, if set to \"true\". A dry run request does not modify the configuration item details and is used only to perform validation on the submitted data.""")
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "FAILED", "SUCCEEDED", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.get_cli_json_input_option({'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'logging-config': {'module': 'opensearch', 'class': 'LoggingConfig'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'logging-config': {'module': 'opensearch', 'class': 'LoggingConfig'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.wrap_exceptions
-def create_opensearch_cluster_pipeline(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, display_name, ocpu_count, memory_gb, node_count, pipeline_configuration_body, data_prepper_configuration_body, compartment_id, node_shape, vcn_id, subnet_id, vcn_compartment_id, subnet_compartment_id, nsg_id, reverse_connection_endpoints, freeform_tags, defined_tags, opc_dry_run):
+def create_opensearch_cluster_pipeline(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, display_name, ocpu_count, memory_gb, node_count, pipeline_configuration_body, data_prepper_configuration_body, compartment_id, node_shape, vcn_id, subnet_id, vcn_compartment_id, subnet_compartment_id, nsg_id, reverse_connection_endpoints, logging_config, freeform_tags, defined_tags, opc_dry_run):
 
     kwargs = {}
     if opc_dry_run is not None:
@@ -103,6 +104,9 @@ def create_opensearch_cluster_pipeline(ctx, from_json, wait_for_state, max_wait_
 
     if reverse_connection_endpoints is not None:
         _details['reverseConnectionEndpoints'] = cli_util.parse_json_parameter("reverse_connection_endpoints", reverse_connection_endpoints)
+
+    if logging_config is not None:
+        _details['loggingConfig'] = cli_util.parse_json_parameter("logging_config", logging_config)
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
@@ -306,6 +310,7 @@ def list_opensearch_cluster_pipelines(ctx, from_json, all_pages, page_size, comp
 @cli_util.option('--reverse-connection-endpoints', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The customer IP and the corresponding fully qualified domain name that the pipeline will connect to.
 
 This option is a JSON list with items of type OpensearchPipelineReverseConnectionEndpoint.  For documentation on OpensearchPipelineReverseConnectionEndpoint please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/opensearchclusterpipeline/20180828/datatypes/OpensearchPipelineReverseConnectionEndpoint.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--logging-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
@@ -314,18 +319,18 @@ This option is a JSON list with items of type OpensearchPipelineReverseConnectio
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "FAILED", "SUCCEEDED", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.get_cli_json_input_option({'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'logging-config': {'module': 'opensearch', 'class': 'LoggingConfig'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'reverse-connection-endpoints': {'module': 'opensearch', 'class': 'list[OpensearchPipelineReverseConnectionEndpoint]'}, 'logging-config': {'module': 'opensearch', 'class': 'LoggingConfig'}, 'freeform-tags': {'module': 'opensearch', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'opensearch', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.wrap_exceptions
-def update_opensearch_cluster_pipeline(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, opensearch_cluster_pipeline_id, display_name, ocpu_count, memory_gb, node_count, node_shape, pipeline_configuration_body, data_prepper_configuration_body, vcn_id, subnet_id, vcn_compartment_id, subnet_compartment_id, nsg_id, reverse_connection_endpoints, freeform_tags, defined_tags, if_match, opc_dry_run):
+def update_opensearch_cluster_pipeline(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, opensearch_cluster_pipeline_id, display_name, ocpu_count, memory_gb, node_count, node_shape, pipeline_configuration_body, data_prepper_configuration_body, vcn_id, subnet_id, vcn_compartment_id, subnet_compartment_id, nsg_id, reverse_connection_endpoints, logging_config, freeform_tags, defined_tags, if_match, opc_dry_run):
 
     if isinstance(opensearch_cluster_pipeline_id, six.string_types) and len(opensearch_cluster_pipeline_id.strip()) == 0:
         raise click.UsageError('Parameter --opensearch-cluster-pipeline-id cannot be whitespace or empty string')
     if not force:
-        if reverse_connection_endpoints or freeform_tags or defined_tags:
-            if not click.confirm("WARNING: Updates to reverse-connection-endpoints and freeform-tags and defined-tags will replace any existing values. Are you sure you want to continue?"):
+        if reverse_connection_endpoints or logging_config or freeform_tags or defined_tags:
+            if not click.confirm("WARNING: Updates to reverse-connection-endpoints and logging-config and freeform-tags and defined-tags will replace any existing values. Are you sure you want to continue?"):
                 ctx.abort()
 
     kwargs = {}
@@ -373,6 +378,9 @@ def update_opensearch_cluster_pipeline(ctx, from_json, force, wait_for_state, ma
 
     if reverse_connection_endpoints is not None:
         _details['reverseConnectionEndpoints'] = cli_util.parse_json_parameter("reverse_connection_endpoints", reverse_connection_endpoints)
+
+    if logging_config is not None:
+        _details['loggingConfig'] = cli_util.parse_json_parameter("logging_config", logging_config)
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)

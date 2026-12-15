@@ -311,3 +311,11 @@ cli_util.rename_command(fleetsoftwareupdate_cli, fleetsoftwareupdate_cli.fsu_col
 
 # oci fleet-software-update fsu-discovery create-fsu-discovery-exadb-stack-discovery-details -> oci fleet-software-update fsu-discovery create-exadb-stack
 cli_util.rename_command(fleetsoftwareupdate_cli, fleetsoftwareupdate_cli.fsu_discovery_group, fleetsoftwareupdate_cli.create_fsu_discovery_exadb_stack_discovery_details, "create-exadb-stack")
+
+
+# oci fleet-software-update release-version-summary list-release-versions -> oci fleet-software-update release-version-summary list
+cli_util.rename_command(fleetsoftwareupdate_cli, fleetsoftwareupdate_cli.release_version_summary_group, fleetsoftwareupdate_cli.list_release_versions, "list")
+
+
+# oci fleet-software-update release-version-summary -> oci fleet-software-update release-version
+cli_util.rename_command(fleetsoftwareupdate_cli, fleetsoftwareupdate_cli.fleet_software_update_root_group, fleetsoftwareupdate_cli.release_version_summary_group, "release-version")

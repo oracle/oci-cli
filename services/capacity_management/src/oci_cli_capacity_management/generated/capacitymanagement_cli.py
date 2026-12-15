@@ -321,6 +321,7 @@ def create_occ_customer(ctx, from_json, tenancy_id, display_name, occ_customer_g
 @cli_util.option('--compartment-id', required=True, help=u"""Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.""")
 @cli_util.option('--display-name', required=True, help=u"""The name of the customer group.""")
 @cli_util.option('--description', help=u"""A description about the customer group.""")
+@cli_util.option('--config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Configuration values associated with the customer group.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--lifecycle-details', help=u"""A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.""")
@@ -331,12 +332,12 @@ This option is a JSON list with items of type CreateOccCustomerDetails.  For doc
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["CREATING", "UPDATING", "ACTIVE", "DELETING", "DELETED", "FAILED"]), multiple=True, help="""This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state. For example, --wait-for-state CREATING --wait-for-state FAILED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the resource to reach the lifecycle state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the resource has reached the lifecycle state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}, 'customers-list': {'module': 'capacity_management', 'class': 'list[CreateOccCustomerDetails]'}})
+@json_skeleton_utils.get_cli_json_input_option({'config': {'module': 'capacity_management', 'class': 'dict(str, object)'}, 'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}, 'customers-list': {'module': 'capacity_management', 'class': 'list[CreateOccCustomerDetails]'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}, 'customers-list': {'module': 'capacity_management', 'class': 'list[CreateOccCustomerDetails]'}}, output_type={'module': 'capacity_management', 'class': 'OccCustomerGroup'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'config': {'module': 'capacity_management', 'class': 'dict(str, object)'}, 'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}, 'customers-list': {'module': 'capacity_management', 'class': 'list[CreateOccCustomerDetails]'}}, output_type={'module': 'capacity_management', 'class': 'OccCustomerGroup'})
 @cli_util.wrap_exceptions
-def create_occ_customer_group(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, compartment_id, display_name, description, freeform_tags, defined_tags, lifecycle_details, status, customers_list):
+def create_occ_customer_group(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, compartment_id, display_name, description, config, freeform_tags, defined_tags, lifecycle_details, status, customers_list):
 
     kwargs = {}
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
@@ -347,6 +348,9 @@ def create_occ_customer_group(ctx, from_json, wait_for_state, max_wait_seconds, 
 
     if description is not None:
         _details['description'] = description
+
+    if config is not None:
+        _details['config'] = cli_util.parse_json_parameter("config", config)
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
@@ -731,211 +735,6 @@ def get_occ_customer_group(ctx, from_json, occ_customer_group_id):
     cli_util.render_response(result, ctx)
 
 
-@occ_overview_collection_group.command(name=cli_util.override('capacity_management.list_internal_namespace_occ_overviews.command_name', 'list-internal-namespace-occ-overviews'), help=u"""Lists an overview of all resources in that namespace in a given time interval. \n[Command Reference](listInternalNamespaceOccOverviews)""")
-@cli_util.option('--namespace', required=True, type=custom_types.CliCaseInsensitiveChoice(["COMPUTE"]), help=u"""The namespace by which we would filter the list.""")
-@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
-@cli_util.option('--occ-customer-group-id', required=True, help=u"""The customer group ocid by which we would filter the list.""")
-@cli_util.option('--workload-type', help=u"""Workload type using the resources in an availability catalog can be filtered.""")
-@cli_util.option('---from', type=custom_types.CLI_DATETIME, help=u"""The month corresponding to this date would be considered as the starting point of the time period against which we would like to perform an aggregation.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
-@cli_util.option('--to', type=custom_types.CLI_DATETIME, help=u"""The month corresponding to this date would be considered as the ending point of the time period against which we would like to perform an aggregation.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
-@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
-@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
-@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
-@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["periodValue"]), help=u"""The field to sort by. Only one sort order may be provided. The default order for periodValue is chronological order(latest month item at the end).""")
-@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
-@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
-@json_skeleton_utils.get_cli_json_input_option({})
-@cli_util.help_option
-@click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccOverviewCollection'})
-@cli_util.wrap_exceptions
-def list_internal_namespace_occ_overviews(ctx, from_json, all_pages, page_size, namespace, compartment_id, occ_customer_group_id, workload_type, _from, to, limit, page, sort_order, sort_by):
-
-    if all_pages and limit:
-        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
-
-    if isinstance(namespace, six.string_types) and len(namespace.strip()) == 0:
-        raise click.UsageError('Parameter --namespace cannot be whitespace or empty string')
-
-    kwargs = {}
-    if workload_type is not None:
-        kwargs['workload_type'] = workload_type
-    if _from is not None:
-        kwargs['_from'] = _from
-    if to is not None:
-        kwargs['to'] = to
-    if limit is not None:
-        kwargs['limit'] = limit
-    if page is not None:
-        kwargs['page'] = page
-    if sort_order is not None:
-        kwargs['sort_order'] = sort_order
-    if sort_by is not None:
-        kwargs['sort_by'] = sort_by
-    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
-    client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
-    if all_pages:
-        if page_size:
-            kwargs['limit'] = page_size
-
-        result = cli_util.list_call_get_all_results(
-            client.list_internal_namespace_occ_overviews,
-            namespace=namespace,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    elif limit is not None:
-        result = cli_util.list_call_get_up_to_limit(
-            client.list_internal_namespace_occ_overviews,
-            limit,
-            page_size,
-            namespace=namespace,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    else:
-        result = client.list_internal_namespace_occ_overviews(
-            namespace=namespace,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    cli_util.render_response(result, ctx)
-
-
-@occ_handover_resource_block_detail_collection_group.command(name=cli_util.override('capacity_management.list_internal_occ_handover_resource_block_details.command_name', 'list-internal'), help=u"""List details about a given occHandoverResourceBlock. \n[Command Reference](listInternalOccHandoverResourceBlockDetails)""")
-@cli_util.option('--occ-handover-resource-block-id', required=True, help=u"""The OCID of the OccHandoverResource which is a required query parameter for listing OccHandoverResourceDetails.""")
-@cli_util.option('--host-id', help=u"""This fiter is applicable only for COMPUTE namespace. It helps in fetching of all resource block details for which the hostId is equal to the one provided in this query param.""")
-@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
-@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
-@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
-@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["handoverDate"]), help=u"""The field to sort by. Only one sort order may be provided. The default order for handoverDate is chronological order(latest date item at the end).""")
-@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
-@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
-@json_skeleton_utils.get_cli_json_input_option({})
-@cli_util.help_option
-@click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccHandoverResourceBlockDetailCollection'})
-@cli_util.wrap_exceptions
-def list_internal_occ_handover_resource_block_details(ctx, from_json, all_pages, page_size, occ_handover_resource_block_id, host_id, limit, page, sort_order, sort_by):
-
-    if all_pages and limit:
-        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
-
-    kwargs = {}
-    if host_id is not None:
-        kwargs['host_id'] = host_id
-    if limit is not None:
-        kwargs['limit'] = limit
-    if page is not None:
-        kwargs['page'] = page
-    if sort_order is not None:
-        kwargs['sort_order'] = sort_order
-    if sort_by is not None:
-        kwargs['sort_by'] = sort_by
-    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
-    client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
-    if all_pages:
-        if page_size:
-            kwargs['limit'] = page_size
-
-        result = cli_util.list_call_get_all_results(
-            client.list_internal_occ_handover_resource_block_details,
-            occ_handover_resource_block_id=occ_handover_resource_block_id,
-            **kwargs
-        )
-    elif limit is not None:
-        result = cli_util.list_call_get_up_to_limit(
-            client.list_internal_occ_handover_resource_block_details,
-            limit,
-            page_size,
-            occ_handover_resource_block_id=occ_handover_resource_block_id,
-            **kwargs
-        )
-    else:
-        result = client.list_internal_occ_handover_resource_block_details(
-            occ_handover_resource_block_id=occ_handover_resource_block_id,
-            **kwargs
-        )
-    cli_util.render_response(result, ctx)
-
-
-@occ_handover_resource_block_collection_group.command(name=cli_util.override('capacity_management.list_internal_occ_handover_resource_blocks.command_name', 'list-internal'), help=u"""List Occ Handover Resource blocks. \n[Command Reference](listInternalOccHandoverResourceBlocks)""")
-@cli_util.option('--namespace', required=True, type=custom_types.CliCaseInsensitiveChoice(["COMPUTE"]), help=u"""The namespace enum value that needs to be passed as a required query parameter.""")
-@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
-@cli_util.option('--occ-customer-group-id', required=True, help=u"""The customer group ocid by which we would filter the list.""")
-@cli_util.option('--handover-resource-name', help=u"""A filter to return only the list of resources that match the name provided in this filter.""")
-@cli_util.option('--handover-date-greater-than-or-equal-to', type=custom_types.CLI_DATETIME, help=u"""This filter helps in fetching all handed over resources for which the recordDate is greater than or equal to the startDate.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
-@cli_util.option('--handover-date-less-than-or-equal-to', type=custom_types.CLI_DATETIME, help=u"""This filter helps in fetching all handed over resources for which the recordDate is less than or equal to the endDate.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
-@cli_util.option('--occ-handover-resource-block-id', help=u"""This filter helps in fetching the handed over resource for which the occHandoverResourceId is equal to the one provided here.""")
-@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
-@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
-@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
-@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["handoverDate"]), help=u"""The field to sort by. Only one sort order may be provided. The default order for handoverDate is chronological order(latest date item at the end).""")
-@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
-@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
-@json_skeleton_utils.get_cli_json_input_option({})
-@cli_util.help_option
-@click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccHandoverResourceBlockCollection'})
-@cli_util.wrap_exceptions
-def list_internal_occ_handover_resource_blocks(ctx, from_json, all_pages, page_size, namespace, compartment_id, occ_customer_group_id, handover_resource_name, handover_date_greater_than_or_equal_to, handover_date_less_than_or_equal_to, occ_handover_resource_block_id, limit, page, sort_order, sort_by):
-
-    if all_pages and limit:
-        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
-
-    kwargs = {}
-    if handover_resource_name is not None:
-        kwargs['handover_resource_name'] = handover_resource_name
-    if handover_date_greater_than_or_equal_to is not None:
-        kwargs['handover_date_greater_than_or_equal_to'] = handover_date_greater_than_or_equal_to
-    if handover_date_less_than_or_equal_to is not None:
-        kwargs['handover_date_less_than_or_equal_to'] = handover_date_less_than_or_equal_to
-    if occ_handover_resource_block_id is not None:
-        kwargs['occ_handover_resource_block_id'] = occ_handover_resource_block_id
-    if limit is not None:
-        kwargs['limit'] = limit
-    if page is not None:
-        kwargs['page'] = page
-    if sort_order is not None:
-        kwargs['sort_order'] = sort_order
-    if sort_by is not None:
-        kwargs['sort_by'] = sort_by
-    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
-    client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
-    if all_pages:
-        if page_size:
-            kwargs['limit'] = page_size
-
-        result = cli_util.list_call_get_all_results(
-            client.list_internal_occ_handover_resource_blocks,
-            namespace=namespace,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    elif limit is not None:
-        result = cli_util.list_call_get_up_to_limit(
-            client.list_internal_occ_handover_resource_blocks,
-            limit,
-            page_size,
-            namespace=namespace,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    else:
-        result = client.list_internal_occ_handover_resource_blocks(
-            namespace=namespace,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    cli_util.render_response(result, ctx)
-
-
 @occ_availability_collection_group.command(name=cli_util.override('capacity_management.list_occ_availabilities.command_name', 'list-occ-availabilities'), help=u"""Lists availabilities for a particular availability catalog. \n[Command Reference](listOccAvailabilities)""")
 @cli_util.option('--occ-availability-catalog-id', required=True, help=u"""The OCID of the availability catalog.""")
 @cli_util.option('--date-expected-capacity-handover', help=u"""The capacity handover date of the capacity constraint to filter the list of capacity constraints.""")
@@ -1071,76 +870,6 @@ def list_occ_availability_catalogs(ctx, from_json, all_pages, page_size, compart
     cli_util.render_response(result, ctx)
 
 
-@occ_availability_catalog_collection_group.command(name=cli_util.override('capacity_management.list_occ_availability_catalogs_internal.command_name', 'list-occ-availability-catalogs-internal'), help=u"""An internal api to list availability catalogs. \n[Command Reference](listOccAvailabilityCatalogsInternal)""")
-@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
-@cli_util.option('--occ-customer-group-id', required=True, help=u"""The customer group ocid by which we would filter the list.""")
-@cli_util.option('--namespace', type=custom_types.CliCaseInsensitiveChoice(["COMPUTE"]), help=u"""The namespace by which we would filter the list.""")
-@cli_util.option('--id', help=u"""The OCID of the availability catalog to filter the list of availability catalogs.""")
-@cli_util.option('--display-name', help=u"""A filter to return only the resources that match the entire display name. The match is not case sensitive.""")
-@cli_util.option('--catalog-state', type=custom_types.CliCaseInsensitiveChoice(["NOT_UPLOADED", "UPLOAD_FAILED", "STAGED", "PUBLISHED", "OUTDATED", "DELETED"]), help=u"""Filter the list of availability catalogs based on the catalog state.""")
-@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
-@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
-@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
-@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["displayName", "timeCreated"]), help=u"""The field to sort by. Only one sort order may be provided. The default order for displayName is ascending. The default order for timeCreated is descending.""")
-@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
-@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
-@json_skeleton_utils.get_cli_json_input_option({})
-@cli_util.help_option
-@click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccAvailabilityCatalogCollection'})
-@cli_util.wrap_exceptions
-def list_occ_availability_catalogs_internal(ctx, from_json, all_pages, page_size, compartment_id, occ_customer_group_id, namespace, id, display_name, catalog_state, limit, page, sort_order, sort_by):
-
-    if all_pages and limit:
-        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
-
-    kwargs = {}
-    if namespace is not None:
-        kwargs['namespace'] = namespace
-    if id is not None:
-        kwargs['id'] = id
-    if display_name is not None:
-        kwargs['display_name'] = display_name
-    if catalog_state is not None:
-        kwargs['catalog_state'] = catalog_state
-    if limit is not None:
-        kwargs['limit'] = limit
-    if page is not None:
-        kwargs['page'] = page
-    if sort_order is not None:
-        kwargs['sort_order'] = sort_order
-    if sort_by is not None:
-        kwargs['sort_by'] = sort_by
-    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
-    client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
-    if all_pages:
-        if page_size:
-            kwargs['limit'] = page_size
-
-        result = cli_util.list_call_get_all_results(
-            client.list_occ_availability_catalogs_internal,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    elif limit is not None:
-        result = cli_util.list_call_get_up_to_limit(
-            client.list_occ_availability_catalogs_internal,
-            limit,
-            page_size,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    else:
-        result = client.list_occ_availability_catalogs_internal(
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    cli_util.render_response(result, ctx)
-
-
 @occ_capacity_request_collection_group.command(name=cli_util.override('capacity_management.list_occ_capacity_requests.command_name', 'list-occ-capacity-requests'), help=u"""Lists all capacity requests. \n[Command Reference](listOccCapacityRequests)""")
 @cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
 @cli_util.option('--occ-availability-catalog-id', help=u"""A filter to return the list of capacity requests based on the OCID of the availability catalog against which they were created.""")
@@ -1205,79 +934,6 @@ def list_occ_capacity_requests(ctx, from_json, all_pages, page_size, compartment
     else:
         result = client.list_occ_capacity_requests(
             compartment_id=compartment_id,
-            **kwargs
-        )
-    cli_util.render_response(result, ctx)
-
-
-@occ_capacity_request_collection_group.command(name=cli_util.override('capacity_management.list_occ_capacity_requests_internal.command_name', 'list-occ-capacity-requests-internal'), help=u"""An internal api to list all capacity requests. \n[Command Reference](listOccCapacityRequestsInternal)""")
-@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
-@cli_util.option('--occ-customer-group-id', required=True, help=u"""The customer group ocid by which we would filter the list.""")
-@cli_util.option('--occ-availability-catalog-id', help=u"""A filter to return the list of capacity requests based on the OCID of the availability catalog against which they were created.""")
-@cli_util.option('--namespace', type=custom_types.CliCaseInsensitiveChoice(["COMPUTE"]), help=u"""The namespace by which we would filter the list.""")
-@cli_util.option('--display-name', help=u"""A filter to return only the resources that match the entire display name. The match is not case sensitive.""")
-@cli_util.option('--request-type', type=custom_types.CliCaseInsensitiveChoice(["NEW", "TRANSFER"]), help=u"""A filter to return only the resources that match the request type. The match is not case sensitive.""")
-@cli_util.option('--id', help=u"""A filter to return the list of capacity requests based on the OCID of the capacity request. This is done for the users who have INSPECT permission on the resource but do not have READ permission.""")
-@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
-@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
-@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
-@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["displayName", "timeCreated"]), help=u"""The field to sort by. Only one sort order may be provided. The default order for display name is ascending. The default order for time created is reverse chronological order(latest date at the top).""")
-@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
-@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
-@json_skeleton_utils.get_cli_json_input_option({})
-@cli_util.help_option
-@click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccCapacityRequestCollection'})
-@cli_util.wrap_exceptions
-def list_occ_capacity_requests_internal(ctx, from_json, all_pages, page_size, compartment_id, occ_customer_group_id, occ_availability_catalog_id, namespace, display_name, request_type, id, limit, page, sort_order, sort_by):
-
-    if all_pages and limit:
-        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
-
-    kwargs = {}
-    if occ_availability_catalog_id is not None:
-        kwargs['occ_availability_catalog_id'] = occ_availability_catalog_id
-    if namespace is not None:
-        kwargs['namespace'] = namespace
-    if display_name is not None:
-        kwargs['display_name'] = display_name
-    if request_type is not None:
-        kwargs['request_type'] = request_type
-    if id is not None:
-        kwargs['id'] = id
-    if limit is not None:
-        kwargs['limit'] = limit
-    if page is not None:
-        kwargs['page'] = page
-    if sort_order is not None:
-        kwargs['sort_order'] = sort_order
-    if sort_by is not None:
-        kwargs['sort_by'] = sort_by
-    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
-    client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
-    if all_pages:
-        if page_size:
-            kwargs['limit'] = page_size
-
-        result = cli_util.list_call_get_all_results(
-            client.list_occ_capacity_requests_internal,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    elif limit is not None:
-        result = cli_util.list_call_get_up_to_limit(
-            client.list_occ_capacity_requests_internal,
-            limit,
-            page_size,
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
-            **kwargs
-        )
-    else:
-        result = client.list_occ_capacity_requests_internal(
-            compartment_id=compartment_id,
-            occ_customer_group_id=occ_customer_group_id,
             **kwargs
         )
     cli_util.render_response(result, ctx)
@@ -1541,41 +1197,6 @@ def list_occ_overviews(ctx, from_json, all_pages, page_size, namespace, compartm
     cli_util.render_response(result, ctx)
 
 
-@occ_capacity_request_group.command(name=cli_util.override('capacity_management.patch_internal_occ_capacity_request.command_name', 'patch-internal'), help=u"""Updates the OccCapacityRequest by evaluating a sequence of instructions. \n[Command Reference](patchInternalOccCapacityRequest)""")
-@cli_util.option('--occ-capacity-request-id', required=True, help=u"""The OCID of the capacity request.""")
-@cli_util.option('--items', type=custom_types.CLI_COMPLEX_TYPE, help=u"""List of patch instructions.
-
-This option is a JSON list with items of type PatchInstruction.  For documentation on PatchInstruction please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/capacitymanagement/20231107/datatypes/PatchInstruction.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
-@json_skeleton_utils.get_cli_json_input_option({'items': {'module': 'capacity_management', 'class': 'list[PatchInstruction]'}})
-@cli_util.help_option
-@click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'items': {'module': 'capacity_management', 'class': 'list[PatchInstruction]'}}, output_type={'module': 'capacity_management', 'class': 'OccCapacityRequest'})
-@cli_util.wrap_exceptions
-def patch_internal_occ_capacity_request(ctx, from_json, occ_capacity_request_id, items, if_match):
-
-    if isinstance(occ_capacity_request_id, six.string_types) and len(occ_capacity_request_id.strip()) == 0:
-        raise click.UsageError('Parameter --occ-capacity-request-id cannot be whitespace or empty string')
-
-    kwargs = {}
-    if if_match is not None:
-        kwargs['if_match'] = if_match
-    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
-
-    _details = {}
-
-    if items is not None:
-        _details['items'] = cli_util.parse_json_parameter("items", items)
-
-    client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
-    result = client.patch_internal_occ_capacity_request(
-        occ_capacity_request_id=occ_capacity_request_id,
-        patch_occ_capacity_request_details=_details,
-        **kwargs
-    )
-    cli_util.render_response(result, ctx)
-
-
 @occ_capacity_request_group.command(name=cli_util.override('capacity_management.patch_occ_capacity_request.command_name', 'patch'), help=u"""Updates the OccCapacityRequest by evaluating a sequence of instructions. \n[Command Reference](patchOccCapacityRequest)""")
 @cli_util.option('--occ-capacity-request-id', required=True, help=u"""The OCID of the capacity request.""")
 @cli_util.option('--items', type=custom_types.CLI_COMPLEX_TYPE, help=u"""List of patch instructions.
@@ -1631,43 +1252,6 @@ def publish_occ_availability_catalog(ctx, from_json, occ_availability_catalog_id
     client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
     result = client.publish_occ_availability_catalog(
         occ_availability_catalog_id=occ_availability_catalog_id,
-        **kwargs
-    )
-    cli_util.render_response(result, ctx)
-
-
-@occ_capacity_request_group.command(name=cli_util.override('capacity_management.update_internal_occ_capacity_request.command_name', 'update-internal'), help=u"""The internal api to update the capacity request. This api will be used by operators for updating the capacity request to either completed, resubmitted or rejected. \n[Command Reference](updateInternalOccCapacityRequest)""")
-@cli_util.option('--occ-capacity-request-id', required=True, help=u"""The OCID of the capacity request.""")
-@cli_util.option('--request-state', type=custom_types.CliCaseInsensitiveChoice(["RESOLVED", "REJECTED", "IN_PROGRESS"]), help=u"""The subset of request states available internally for updating the capacity request.""")
-@cli_util.option('--lifecycle-details', help=u"""A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.""")
-@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
-@json_skeleton_utils.get_cli_json_input_option({})
-@cli_util.help_option
-@click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccCapacityRequest'})
-@cli_util.wrap_exceptions
-def update_internal_occ_capacity_request(ctx, from_json, occ_capacity_request_id, request_state, lifecycle_details, if_match):
-
-    if isinstance(occ_capacity_request_id, six.string_types) and len(occ_capacity_request_id.strip()) == 0:
-        raise click.UsageError('Parameter --occ-capacity-request-id cannot be whitespace or empty string')
-
-    kwargs = {}
-    if if_match is not None:
-        kwargs['if_match'] = if_match
-    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
-
-    _details = {}
-
-    if request_state is not None:
-        _details['requestState'] = request_state
-
-    if lifecycle_details is not None:
-        _details['lifecycleDetails'] = lifecycle_details
-
-    client = cli_util.build_client('capacity_management', 'capacity_management', ctx)
-    result = client.update_internal_occ_capacity_request(
-        occ_capacity_request_id=occ_capacity_request_id,
-        update_internal_occ_capacity_request_details=_details,
         **kwargs
     )
     cli_util.render_response(result, ctx)
@@ -1875,6 +1459,7 @@ def update_occ_customer(ctx, from_json, occ_customer_group_id, occ_customer_id, 
 @cli_util.option('--occ-customer-group-id', required=True, help=u"""The OCID of the customer group.""")
 @cli_util.option('--display-name', help=u"""The display name of the customer group.""")
 @cli_util.option('--description', help=u"""Additional information about the customer group.""")
+@cli_util.option('--config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Configuration values associated with the customer group.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["ENABLED", "DISABLED"]), help=u"""To determine whether the customer group is enabled/disabled.""")
@@ -1883,18 +1468,18 @@ def update_occ_customer(ctx, from_json, occ_customer_group_id, occ_customer_id, 
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["CREATING", "UPDATING", "ACTIVE", "DELETING", "DELETED", "FAILED"]), multiple=True, help="""This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state. For example, --wait-for-state CREATING --wait-for-state FAILED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the resource to reach the lifecycle state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the resource has reached the lifecycle state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.get_cli_json_input_option({'config': {'module': 'capacity_management', 'class': 'dict(str, object)'}, 'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'capacity_management', 'class': 'OccCustomerGroup'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'config': {'module': 'capacity_management', 'class': 'dict(str, object)'}, 'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'capacity_management', 'class': 'OccCustomerGroup'})
 @cli_util.wrap_exceptions
-def update_occ_customer_group(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, occ_customer_group_id, display_name, description, freeform_tags, defined_tags, status, if_match):
+def update_occ_customer_group(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, occ_customer_group_id, display_name, description, config, freeform_tags, defined_tags, status, if_match):
 
     if isinstance(occ_customer_group_id, six.string_types) and len(occ_customer_group_id.strip()) == 0:
         raise click.UsageError('Parameter --occ-customer-group-id cannot be whitespace or empty string')
     if not force:
-        if freeform_tags or defined_tags:
-            if not click.confirm("WARNING: Updates to freeform-tags and defined-tags will replace any existing values. Are you sure you want to continue?"):
+        if config or freeform_tags or defined_tags:
+            if not click.confirm("WARNING: Updates to config and freeform-tags and defined-tags will replace any existing values. Are you sure you want to continue?"):
                 ctx.abort()
 
     kwargs = {}
@@ -1909,6 +1494,9 @@ def update_occ_customer_group(ctx, from_json, force, wait_for_state, max_wait_se
 
     if description is not None:
         _details['description'] = description
+
+    if config is not None:
+        _details['config'] = cli_util.parse_json_parameter("config", config)
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)

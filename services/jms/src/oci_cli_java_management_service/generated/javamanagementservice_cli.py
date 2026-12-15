@@ -16,7 +16,12 @@ from oci_cli import custom_types  # noqa: F401
 from oci_cli.aliasing import CommandGroupWithAlias
 
 
-@cli.command(cli_util.override('jms.jms_root_group.command_name', 'jms'), cls=CommandGroupWithAlias, help=cli_util.override('jms.jms_root_group.help', """The APIs for the [Fleet Management] feature of Java Management Service to monitor and manage the usage of Java in your enterprise. Use these APIs to manage fleets, configure managed instances to report to fleets, and gain insights into the Java workloads running on these instances by carrying out basic and advanced features."""), short_help=cli_util.override('jms.jms_root_group.short_help', """Java Management Service Fleets API"""))
+@cli.command(cli_util.override('jms.jms_root_group.command_name', 'jms'), cls=CommandGroupWithAlias, help=cli_util.override('jms.jms_root_group.help', """The APIs for the [Fleet Management] feature of Java Management Service to monitor and manage the usage of Java in your enterprise. Use these APIs to manage fleets, configure managed instances to report to fleets, and gain insights into the Java workloads running on these instances by carrying out basic and advanced features.
+
+The Java Management Service Fleets API provides both IPv4 and dual-stack (IPv4 and IPv6) endpoints.
+Use the IPv4 endpoint if your environment supports IPv4 only.
+Use the dual-stack endpoint if you want to connect over IPv6 while maintaining compatibility with IPv4.
+Dual-stack endpoints are identified by .ds. in the endpoint hostname."""), short_help=cli_util.override('jms.jms_root_group.short_help', """Java Management Service Fleets API"""))
 @cli_util.help_option_group
 def jms_root_group():
     pass
@@ -202,6 +207,12 @@ def work_request_log_entry_group():
     pass
 
 
+@click.command(cli_util.override('jms.label_group.command_name', 'label'), cls=CommandGroupWithAlias, help="""The details of a label in a fleet.""")
+@cli_util.help_option_group
+def label_group():
+    pass
+
+
 @click.command(cli_util.override('jms.java_server_usage_group.command_name', 'java-server-usage'), cls=CommandGroupWithAlias, help="""Java Server usage during a specified time period.""")
 @cli_util.help_option_group
 def java_server_usage_group():
@@ -316,6 +327,7 @@ jms_root_group.add_command(java_release_group)
 jms_root_group.add_command(announcement_collection_group)
 jms_root_group.add_command(jms_plugin_group)
 jms_root_group.add_command(work_request_log_entry_group)
+jms_root_group.add_command(label_group)
 jms_root_group.add_command(java_server_usage_group)
 jms_root_group.add_command(agent_installer_summary_group)
 jms_root_group.add_command(drs_file_collection_group)
@@ -396,6 +408,45 @@ def add_fleet_installation_sites(ctx, from_json, wait_for_state, max_wait_second
                 raise
         else:
             click.echo('Unable to wait for the work request to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@label_group.command(name=cli_util.override('jms.assign_label.command_name', 'assign'), help=u"""Assigns a manual label to applications and/or deployed applications in the specified fleet. \n[Command Reference](assignLabel)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--label-key', required=True, help=u"""The UUID unique identifier of the label.""")
+@cli_util.option('--application-keys', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The application keys to which the label should be assigned.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--deployed-application-keys', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The deployed application keys to which the label should be assigned.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the ETag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the ETag you provide matches the resource's current ETag value.""")
+@json_skeleton_utils.get_cli_json_input_option({'application-keys': {'module': 'jms', 'class': 'list[string]'}, 'deployed-application-keys': {'module': 'jms', 'class': 'list[string]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'application-keys': {'module': 'jms', 'class': 'list[string]'}, 'deployed-application-keys': {'module': 'jms', 'class': 'list[string]'}})
+@cli_util.wrap_exceptions
+def assign_label(ctx, from_json, fleet_id, label_key, application_keys, deployed_application_keys, if_match):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['labelKey'] = label_key
+
+    if application_keys is not None:
+        _details['applicationKeys'] = cli_util.parse_json_parameter("application_keys", application_keys)
+
+    if deployed_application_keys is not None:
+        _details['deployedApplicationKeys'] = cli_util.parse_json_parameter("deployed_application_keys", deployed_application_keys)
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.assign_label(
+        fleet_id=fleet_id,
+        assign_label_details=_details,
+        **kwargs
+    )
     cli_util.render_response(result, ctx)
 
 
@@ -489,7 +540,7 @@ def change_fleet_compartment(ctx, from_json, wait_for_state, max_wait_seconds, w
 @blocklist_group.command(name=cli_util.override('jms.create_blocklist.command_name', 'create'), help=u"""Add a new record to the fleet blocklist. \n[Command Reference](createBlocklist)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--target', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--operation', required=True, type=custom_types.CliCaseInsensitiveChoice(["CREATE_FLEET", "DELETE_FLEET", "MOVE_FLEET", "UPDATE_FLEET", "UPDATE_FLEET_AGENT_CONFIGURATION", "DELETE_JAVA_INSTALLATION", "CREATE_JAVA_INSTALLATION", "COLLECT_JFR", "REQUEST_CRYPTO_EVENT_ANALYSIS", "REQUEST_PERFORMANCE_TUNING_ANALYSIS", "REQUEST_JAVA_MIGRATION_ANALYSIS", "DELETE_JMS_REPORT", "SCAN_JAVA_SERVER_USAGE", "SCAN_LIBRARY_USAGE", "SCAN_LIBRARY_DYNAMIC_USAGE", "EXPORT_DATA_CSV", "CREATE_DRS_FILE", "UPDATE_DRS_FILE", "DELETE_DRS_FILE", "ENABLE_DRS", "DISABLE_DRS"]), help=u"""The operation type""")
+@cli_util.option('--operation', required=True, type=custom_types.CliCaseInsensitiveChoice(["CREATE_FLEET", "DELETE_FLEET", "MOVE_FLEET", "UPDATE_FLEET", "UPDATE_FLEET_AGENT_CONFIGURATION", "DELETE_JAVA_INSTALLATION", "CREATE_JAVA_INSTALLATION", "COLLECT_JFR", "REQUEST_CRYPTO_EVENT_ANALYSIS", "REQUEST_PERFORMANCE_TUNING_ANALYSIS", "REQUEST_JAVA_MIGRATION_ANALYSIS", "DELETE_JMS_REPORT", "SCAN_JAVA_SERVER_USAGE", "SCAN_LIBRARY_USAGE", "SCAN_LIBRARY_DYNAMIC_USAGE", "EXPORT_DATA_CSV", "EXPORT_LABELS", "IMPORT_LABELS", "CREATE_DRS_FILE", "UPDATE_DRS_FILE", "DELETE_DRS_FILE", "ENABLE_DRS", "DISABLE_DRS"]), help=u"""The operation type""")
 @cli_util.option('--reason', help=u"""The reason why the operation is blocklisted""")
 @json_skeleton_utils.get_cli_json_input_option({'target': {'module': 'jms', 'class': 'BlocklistTarget'}})
 @cli_util.help_option
@@ -731,6 +782,40 @@ def create_jms_plugin(ctx, from_json, wait_for_state, max_wait_seconds, wait_int
     cli_util.render_response(result, ctx)
 
 
+@label_group.command(name=cli_util.override('jms.create_label.command_name', 'create'), help=u"""Creates a label in the specified fleet. \n[Command Reference](createLabel)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--display-name', required=True, help=u"""The name of the label. The name must be unique within the fleet and must not contain a comma.""")
+@cli_util.option('--rule-sets', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""The label matching rule sets. If null, this label is manually assigned.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--description', help=u"""The description of the label.""")
+@json_skeleton_utils.get_cli_json_input_option({'rule-sets': {'module': 'jms', 'class': 'list[LabelRuleSet]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'rule-sets': {'module': 'jms', 'class': 'list[LabelRuleSet]'}}, output_type={'module': 'jms', 'class': 'Label'})
+@cli_util.wrap_exceptions
+def create_label(ctx, from_json, fleet_id, display_name, rule_sets, description):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['displayName'] = display_name
+    _details['ruleSets'] = cli_util.parse_json_parameter("rule_sets", rule_sets)
+
+    if description is not None:
+        _details['description'] = description
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.create_label(
+        fleet_id=fleet_id,
+        create_label_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @task_schedule_group.command(name=cli_util.override('jms.create_task_schedule.command_name', 'create'), help=u"""Create a task schedule using the information provided. \n[Command Reference](createTaskSchedule)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--execution-recurrences', required=True, help=u"""Recurrence specification for the task schedule execution (formatted according to [RFC-5545]). To run daily for 10 occurrences starts on September 2, 2024 09:00 UTC, it should be 'DTSTART=20240902T090000Z; RRULE:FREQ=DAILY;COUNT=10'. To run every 3 hours from 9:00 AM to 5:00 PM on August 5, 2024 UTC, it should be 'DTSTART=20240805T090000Z;RRULE:FREQ=HOURLY;INTERVAL=3;UNTIL=20240805T170000Z'.""")
@@ -926,6 +1011,64 @@ def create_task_schedule_crypto_task_details(ctx, from_json, wait_for_state, max
         _details['taskDetails']['cryptoTaskRequest'] = cli_util.parse_json_parameter("task_details_crypto_task_request", task_details_crypto_task_request)
 
     _details['taskDetails']['taskType'] = 'CRYPTO'
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.create_task_schedule(
+        create_task_schedule_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_task_schedule') and callable(getattr(client, 'get_task_schedule')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+
+                click.echo('Action completed. Waiting until the resource has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_task_schedule(result.data.id), 'lifecycle_state', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the resource entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for resource to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the resource to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@task_schedule_group.command(name=cli_util.override('jms.create_task_schedule_export_data_task_details.command_name', 'create-task-schedule-export-data-task-details'), help=u"""Create a task schedule using the information provided. \n[Command Reference](createTaskSchedule)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--execution-recurrences', required=True, help=u"""Recurrence specification for the task schedule execution (formatted according to [RFC-5545]). To run daily for 10 occurrences starts on September 2, 2024 09:00 UTC, it should be 'DTSTART=20240902T090000Z; RRULE:FREQ=DAILY;COUNT=10'. To run every 3 hours from 9:00 AM to 5:00 PM on August 5, 2024 UTC, it should be 'DTSTART=20240805T090000Z;RRULE:FREQ=HOURLY;INTERVAL=3;UNTIL=20240805T170000Z'.""")
+@cli_util.option('--task-details-export-data-task-request', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACTIVE", "INACTIVE"]), multiple=True, help="""This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACTIVE --wait-for-state INACTIVE would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the resource to reach the lifecycle state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the resource has reached the lifecycle state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({'task-details-export-data-task-request': {'module': 'jms', 'class': 'ExportDataDetails'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'task-details-export-data-task-request': {'module': 'jms', 'class': 'ExportDataDetails'}}, output_type={'module': 'jms', 'class': 'TaskSchedule'})
+@cli_util.wrap_exceptions
+def create_task_schedule_export_data_task_details(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, fleet_id, execution_recurrences, task_details_export_data_task_request):
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['taskDetails'] = {}
+    _details['fleetId'] = fleet_id
+    _details['executionRecurrences'] = execution_recurrences
+
+    if task_details_export_data_task_request is not None:
+        _details['taskDetails']['exportDataTaskRequest'] = cli_util.parse_json_parameter("task_details_export_data_task_request", task_details_export_data_task_request)
+
+    _details['taskDetails']['taskType'] = 'EXPORT_DATA'
 
     client = cli_util.build_client('jms', 'java_management_service', ctx)
     result = client.create_task_schedule(
@@ -1640,6 +1783,37 @@ def delete_jms_plugin(ctx, from_json, wait_for_state, max_wait_seconds, wait_int
     cli_util.render_response(result, ctx)
 
 
+@label_group.command(name=cli_util.override('jms.delete_label.command_name', 'delete'), help=u"""Deletes a label with the specified identifier. \n[Command Reference](deleteLabel)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--label-key', required=True, help=u"""The unique identifier of the label.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the ETag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the ETag you provide matches the resource's current ETag value.""")
+@cli_util.confirm_delete_option
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={})
+@cli_util.wrap_exceptions
+def delete_label(ctx, from_json, fleet_id, label_key, if_match):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    if isinstance(label_key, six.string_types) and len(label_key.strip()) == 0:
+        raise click.UsageError('Parameter --label-key cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.delete_label(
+        fleet_id=fleet_id,
+        label_key=label_key,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @performance_tuning_analysis_result_group.command(name=cli_util.override('jms.delete_performance_tuning_analysis_result.command_name', 'delete'), help=u"""Deletes only the metadata of the Performance Tuning Analysis result, but the file remains in the object storage. \n[Command Reference](deletePerformanceTuningAnalysisResult)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--performance-tuning-analysis-result-id', required=True, help=u"""The OCID of the performance tuning analysis result.""")
@@ -1862,6 +2036,71 @@ def enable_drs(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_s
     result = client.enable_drs(
         fleet_id=fleet_id,
         enable_drs_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_work_request') and callable(getattr(client, 'get_work_request')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+                if 'opc-work-request-id' not in result.headers:
+                    click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state')
+                    cli_util.render_response(result, ctx)
+                    return
+
+                click.echo('Action completed. Waiting until the work request has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_work_request(result.headers['opc-work-request-id']), 'status', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the work request entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the work request to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@label_group.command(name=cli_util.override('jms.export_labels.command_name', 'export'), help=u"""Exports labels from the specified fleet to Object Storage. \n[Command Reference](exportLabels)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--namespace', required=True, help=u"""The namespace of the bucket where labels will be exported.""")
+@cli_util.option('--bucket-name', required=True, help=u"""The name of the bucket where labels will be exported.""")
+@cli_util.option('--object-name', required=True, help=u"""The name of the object to which labels will be exported.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the ETag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the ETag you provide matches the resource's current ETag value.""")
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "CANCELED", "CANCELING", "FAILED", "IN_PROGRESS", "SUCCEEDED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state SUCCEEDED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={})
+@cli_util.wrap_exceptions
+def export_labels(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, fleet_id, namespace, bucket_name, object_name, if_match):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['namespace'] = namespace
+    _details['bucketName'] = bucket_name
+    _details['objectName'] = object_name
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.export_labels(
+        fleet_id=fleet_id,
+        export_labels_details=_details,
         **kwargs
     )
     if wait_for_state:
@@ -2117,7 +2356,7 @@ def get_drs_file(ctx, from_json, fleet_id, drs_file_key, page):
     cli_util.render_response(result, ctx)
 
 
-@export_setting_group.command(name=cli_util.override('jms.get_export_setting.command_name', 'get'), help=u"""Returns export setting for the specified fleet. \n[Command Reference](getExportSetting)""")
+@export_setting_group.command(name=cli_util.override('jms.get_export_setting.command_name', 'get'), help=u"""Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT \n[Command Reference](getExportSetting)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @json_skeleton_utils.get_cli_json_input_option({})
 @cli_util.help_option
@@ -2139,7 +2378,7 @@ def get_export_setting(ctx, from_json, fleet_id):
     cli_util.render_response(result, ctx)
 
 
-@export_status_group.command(name=cli_util.override('jms.get_export_status.command_name', 'get'), help=u"""Returns last export status for the specified fleet. \n[Command Reference](getExportStatus)""")
+@export_status_group.command(name=cli_util.override('jms.get_export_status.command_name', 'get'), help=u"""Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT \n[Command Reference](getExportStatus)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @json_skeleton_utils.get_cli_json_input_option({})
 @cli_util.help_option
@@ -2323,6 +2562,33 @@ def get_jms_plugin(ctx, from_json, jms_plugin_id):
     cli_util.render_response(result, ctx)
 
 
+@label_group.command(name=cli_util.override('jms.get_label.command_name', 'get'), help=u"""Retrieves a label with the specified identifier. \n[Command Reference](getLabel)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--label-key', required=True, help=u"""The unique identifier of the label.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'Label'})
+@cli_util.wrap_exceptions
+def get_label(ctx, from_json, fleet_id, label_key):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    if isinstance(label_key, six.string_types) and len(label_key.strip()) == 0:
+        raise click.UsageError('Parameter --label-key cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.get_label(
+        fleet_id=fleet_id,
+        label_key=label_key,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @performance_tuning_analysis_result_group.command(name=cli_util.override('jms.get_performance_tuning_analysis_result.command_name', 'get'), help=u"""Retrieve metadata of the Performance Tuning Analysis result. \n[Command Reference](getPerformanceTuningAnalysisResult)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--performance-tuning-analysis-result-id', required=True, help=u"""The OCID of the performance tuning analysis result.""")
@@ -2394,6 +2660,73 @@ def get_work_request(ctx, from_json, work_request_id):
         work_request_id=work_request_id,
         **kwargs
     )
+    cli_util.render_response(result, ctx)
+
+
+@label_group.command(name=cli_util.override('jms.import_labels.command_name', 'import'), help=u"""Imports labels into the specified fleet from Object Storage. \n[Command Reference](importLabels)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--should-remove-existing-labels', required=True, type=click.BOOL, help=u"""Whether existing labels should be removed before import.""")
+@cli_util.option('--namespace', required=True, help=u"""The namespace of the bucket from which labels will be imported.""")
+@cli_util.option('--bucket-name', required=True, help=u"""The name of the bucket from which labels will be imported.""")
+@cli_util.option('--object-name', required=True, help=u"""The name of the object from which labels will be imported.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the ETag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the ETag you provide matches the resource's current ETag value.""")
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "CANCELED", "CANCELING", "FAILED", "IN_PROGRESS", "SUCCEEDED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state SUCCEEDED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={})
+@cli_util.wrap_exceptions
+def import_labels(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, fleet_id, should_remove_existing_labels, namespace, bucket_name, object_name, if_match):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['shouldRemoveExistingLabels'] = should_remove_existing_labels
+    _details['namespace'] = namespace
+    _details['bucketName'] = bucket_name
+    _details['objectName'] = object_name
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.import_labels(
+        fleet_id=fleet_id,
+        import_labels_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_work_request') and callable(getattr(client, 'get_work_request')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+                if 'opc-work-request-id' not in result.headers:
+                    click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state')
+                    cli_util.render_response(result, ctx)
+                    return
+
+                click.echo('Action completed. Waiting until the work request has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_work_request(result.headers['opc-work-request-id']), 'status', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the work request entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the work request to enter the specified state', file=sys.stderr)
     cli_util.render_response(result, ctx)
 
 
@@ -2520,7 +2853,7 @@ def list_announcements(ctx, from_json, all_pages, page_size, summary_contains, t
 
 @blocklist_group.command(name=cli_util.override('jms.list_blocklists.command_name', 'list'), help=u"""Returns a list of blocklist entities contained by a fleet. \n[Command Reference](listBlocklists)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
-@cli_util.option('--operation', type=custom_types.CliCaseInsensitiveChoice(["CREATE_FLEET", "DELETE_FLEET", "MOVE_FLEET", "UPDATE_FLEET", "UPDATE_FLEET_AGENT_CONFIGURATION", "DELETE_JAVA_INSTALLATION", "CREATE_JAVA_INSTALLATION", "COLLECT_JFR", "REQUEST_CRYPTO_EVENT_ANALYSIS", "REQUEST_PERFORMANCE_TUNING_ANALYSIS", "REQUEST_JAVA_MIGRATION_ANALYSIS", "DELETE_JMS_REPORT", "SCAN_JAVA_SERVER_USAGE", "SCAN_LIBRARY_USAGE", "SCAN_LIBRARY_DYNAMIC_USAGE", "EXPORT_DATA_CSV", "CREATE_DRS_FILE", "UPDATE_DRS_FILE", "DELETE_DRS_FILE", "ENABLE_DRS", "DISABLE_DRS"]), help=u"""The operation type.""")
+@cli_util.option('--operation', type=custom_types.CliCaseInsensitiveChoice(["CREATE_FLEET", "DELETE_FLEET", "MOVE_FLEET", "UPDATE_FLEET", "UPDATE_FLEET_AGENT_CONFIGURATION", "DELETE_JAVA_INSTALLATION", "CREATE_JAVA_INSTALLATION", "COLLECT_JFR", "REQUEST_CRYPTO_EVENT_ANALYSIS", "REQUEST_PERFORMANCE_TUNING_ANALYSIS", "REQUEST_JAVA_MIGRATION_ANALYSIS", "DELETE_JMS_REPORT", "SCAN_JAVA_SERVER_USAGE", "SCAN_LIBRARY_USAGE", "SCAN_LIBRARY_DYNAMIC_USAGE", "EXPORT_DATA_CSV", "EXPORT_LABELS", "IMPORT_LABELS", "CREATE_DRS_FILE", "UPDATE_DRS_FILE", "DELETE_DRS_FILE", "ENABLE_DRS", "DISABLE_DRS"]), help=u"""The operation type.""")
 @cli_util.option('--managed-instance-id', help=u"""The Fleet-unique identifier of the related managed instance.""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
@@ -2670,6 +3003,7 @@ def list_containers(ctx, from_json, all_pages, page_size, fleet_id, managed_inst
 @cli_util.option('--finding-count-greater-than', type=click.INT, help=u"""FindingCount of CryptoAnalysis Report.""")
 @cli_util.option('--time-start', type=custom_types.CLI_DATETIME, help=u"""The start of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @cli_util.option('--time-end', type=custom_types.CLI_DATETIME, help=u"""The end of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--work-request-id', help=u"""The [OCID] of the work request.""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
 @cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order, either 'asc' or 'desc'.""")
@@ -2681,7 +3015,7 @@ def list_containers(ctx, from_json, all_pages, page_size, fleet_id, managed_inst
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'CryptoAnalysisResultCollection'})
 @cli_util.wrap_exceptions
-def list_crypto_analysis_results(ctx, from_json, all_pages, page_size, fleet_id, aggregation_mode, managed_instance_id, host_name, non_compliant_finding_count, non_compliant_finding_count_greater_than, finding_count, finding_count_greater_than, time_start, time_end, limit, page, sort_order, sort_by):
+def list_crypto_analysis_results(ctx, from_json, all_pages, page_size, fleet_id, aggregation_mode, managed_instance_id, host_name, non_compliant_finding_count, non_compliant_finding_count_greater_than, finding_count, finding_count_greater_than, time_start, time_end, work_request_id, limit, page, sort_order, sort_by):
 
     if all_pages and limit:
         raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
@@ -2708,6 +3042,8 @@ def list_crypto_analysis_results(ctx, from_json, all_pages, page_size, fleet_id,
         kwargs['time_start'] = time_start
     if time_end is not None:
         kwargs['time_end'] = time_end
+    if work_request_id is not None:
+        kwargs['work_request_id'] = work_request_id
     if limit is not None:
         kwargs['limit'] = limit
     if page is not None:
@@ -3143,6 +3479,7 @@ def list_java_families(ctx, from_json, all_pages, page_size, family_version, dis
 @cli_util.option('--application-name', help=u"""The name of the application.""")
 @cli_util.option('--time-start', type=custom_types.CLI_DATETIME, help=u"""The start of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @cli_util.option('--time-end', type=custom_types.CLI_DATETIME, help=u"""The end of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--work-request-id', help=u"""The [OCID] of the work request.""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
 @cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order, either 'asc' or 'desc'.""")
@@ -3154,7 +3491,7 @@ def list_java_families(ctx, from_json, all_pages, page_size, family_version, dis
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'JavaMigrationAnalysisResultCollection'})
 @cli_util.wrap_exceptions
-def list_java_migration_analysis_results(ctx, from_json, all_pages, page_size, fleet_id, managed_instance_id, host_name, application_name, time_start, time_end, limit, page, sort_order, sort_by):
+def list_java_migration_analysis_results(ctx, from_json, all_pages, page_size, fleet_id, managed_instance_id, host_name, application_name, time_start, time_end, work_request_id, limit, page, sort_order, sort_by):
 
     if all_pages and limit:
         raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
@@ -3173,6 +3510,8 @@ def list_java_migration_analysis_results(ctx, from_json, all_pages, page_size, f
         kwargs['time_start'] = time_start
     if time_end is not None:
         kwargs['time_end'] = time_end
+    if work_request_id is not None:
+        kwargs['work_request_id'] = work_request_id
     if limit is not None:
         kwargs['limit'] = limit
     if page is not None:
@@ -3424,6 +3763,72 @@ def list_jre_usage(ctx, from_json, all_pages, page_size, compartment_id, host_id
     cli_util.render_response(result, ctx)
 
 
+@label_group.command(name=cli_util.override('jms.list_labels.command_name', 'list'), help=u"""Returns a list of labels contained by a fleet. \n[Command Reference](listLabels)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--compartment-id', help=u"""The [OCID] of the compartment in which to list resources.""")
+@cli_util.option('--display-name', help=u"""The display name of the label.""")
+@cli_util.option('--display-name-contains', help=u"""Filter labels whose display name contains the given value.""")
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order, either 'asc' or 'desc'.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["displayName", "timeCreated"]), help=u"""The field to sort labels. Only one sort order may be provided. If no value is specified, _displayName_ is the default.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'LabelCollection'})
+@cli_util.wrap_exceptions
+def list_labels(ctx, from_json, all_pages, page_size, fleet_id, compartment_id, display_name, display_name_contains, limit, page, sort_order, sort_by):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if compartment_id is not None:
+        kwargs['compartment_id'] = compartment_id
+    if display_name is not None:
+        kwargs['display_name'] = display_name
+    if display_name_contains is not None:
+        kwargs['display_name_contains'] = display_name_contains
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_labels,
+            fleet_id=fleet_id,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_labels,
+            limit,
+            page_size,
+            fleet_id=fleet_id,
+            **kwargs
+        )
+    else:
+        result = client.list_labels(
+            fleet_id=fleet_id,
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
 @library_application_usage_summary_group.command(name=cli_util.override('jms.list_library_application_usage.command_name', 'list-library-application-usage'), help=u"""List applications where a library has been detected filtered by query parameters. \n[Command Reference](listLibraryApplicationUsage)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--library-key', required=True, help=u"""The unique identifier of a Java library.""")
@@ -3596,6 +4001,7 @@ def list_library_managed_instance_usage(ctx, from_json, all_pages, page_size, fl
 @cli_util.option('--host-name', help=u"""The host [OCID] of the managed instance.""")
 @cli_util.option('--time-start', type=custom_types.CLI_DATETIME, help=u"""The start of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @cli_util.option('--time-end', type=custom_types.CLI_DATETIME, help=u"""The end of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--work-request-id', help=u"""The [OCID] of the work request.""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
 @cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order, either 'asc' or 'desc'.""")
@@ -3607,7 +4013,7 @@ def list_library_managed_instance_usage(ctx, from_json, all_pages, page_size, fl
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'PerformanceTuningAnalysisResultCollection'})
 @cli_util.wrap_exceptions
-def list_performance_tuning_analysis_results(ctx, from_json, all_pages, page_size, fleet_id, managed_instance_id, application_id, application_name, host_name, time_start, time_end, limit, page, sort_order, sort_by):
+def list_performance_tuning_analysis_results(ctx, from_json, all_pages, page_size, fleet_id, managed_instance_id, application_id, application_name, host_name, time_start, time_end, work_request_id, limit, page, sort_order, sort_by):
 
     if all_pages and limit:
         raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
@@ -3628,6 +4034,8 @@ def list_performance_tuning_analysis_results(ctx, from_json, all_pages, page_siz
         kwargs['time_start'] = time_start
     if time_end is not None:
         kwargs['time_end'] = time_end
+    if work_request_id is not None:
+        kwargs['work_request_id'] = work_request_id
     if limit is not None:
         kwargs['limit'] = limit
     if page is not None:
@@ -4183,7 +4591,7 @@ def list_work_request_logs(ctx, from_json, all_pages, page_size, work_request_id
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--managed-instance-id', help=u"""The Fleet-unique identifier of the managed instance.""")
-@cli_util.option('--operation-type', type=custom_types.CliCaseInsensitiveChoice(["CREATE_FLEET", "DELETE_FLEET", "MOVE_FLEET", "UPDATE_FLEET", "UPDATE_FLEET_AGENT_CONFIGURATION", "DELETE_JAVA_INSTALLATION", "CREATE_JAVA_INSTALLATION", "COLLECT_JFR", "REQUEST_CRYPTO_EVENT_ANALYSIS", "REQUEST_PERFORMANCE_TUNING_ANALYSIS", "REQUEST_JAVA_MIGRATION_ANALYSIS", "DELETE_JMS_REPORT", "SCAN_JAVA_SERVER_USAGE", "SCAN_LIBRARY_USAGE", "SCAN_LIBRARY_DYNAMIC_USAGE", "EXPORT_DATA_CSV", "CREATE_DRS_FILE", "UPDATE_DRS_FILE", "DELETE_DRS_FILE", "ENABLE_DRS", "DISABLE_DRS"]), help=u"""The operation type of the work request.""")
+@cli_util.option('--operation-type', type=custom_types.CliCaseInsensitiveChoice(["CREATE_FLEET", "DELETE_FLEET", "MOVE_FLEET", "UPDATE_FLEET", "UPDATE_FLEET_AGENT_CONFIGURATION", "DELETE_JAVA_INSTALLATION", "CREATE_JAVA_INSTALLATION", "COLLECT_JFR", "REQUEST_CRYPTO_EVENT_ANALYSIS", "REQUEST_PERFORMANCE_TUNING_ANALYSIS", "REQUEST_JAVA_MIGRATION_ANALYSIS", "DELETE_JMS_REPORT", "SCAN_JAVA_SERVER_USAGE", "SCAN_LIBRARY_USAGE", "SCAN_LIBRARY_DYNAMIC_USAGE", "EXPORT_DATA_CSV", "EXPORT_LABELS", "IMPORT_LABELS", "CREATE_DRS_FILE", "UPDATE_DRS_FILE", "DELETE_DRS_FILE", "ENABLE_DRS", "DISABLE_DRS"]), help=u"""The operation type of the work request.""")
 @cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "CANCELED", "CANCELING", "FAILED", "IN_PROGRESS", "SUCCEEDED"]), multiple=True, help=u"""The status of the work request.""")
 @cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
 @cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
@@ -4786,18 +5194,19 @@ def scan_library_usage(ctx, from_json, wait_for_state, max_wait_seconds, wait_in
 @cli_util.option('--library-key', help=u"""The library key.""")
 @cli_util.option('--managed-instance-id', help=u"""The Fleet-unique identifier of the related managed instance.""")
 @cli_util.option('--os-family', type=custom_types.CliCaseInsensitiveChoice(["LINUX", "WINDOWS", "MACOS", "UNKNOWN"]), multiple=True, help=u"""The operating system type.""")
+@cli_util.option('--labels-contains', multiple=True, help=u"""Filter results with labels containing the given value. Multiple values are OR-ed.""")
 @cli_util.option('--time-start', type=custom_types.CLI_DATETIME, help=u"""The start of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @cli_util.option('--time-end', type=custom_types.CLI_DATETIME, help=u"""The end of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
 @cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order, either 'asc' or 'desc'.""")
 @cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["timeFirstSeen", "timeLastSeen", "displayName", "installationPath", "osName", "approximateJreCount", "approximateInstallationCount", "approximateManagedInstanceCount", "approximateLibraryCount"]), help=u"""The field to sort application installation views. Only one sort order may be provided. Default order for _timeFirstSeen_, _timeLastSeen_, _approximateJreCount_, _approximateInstallationCount_ and _approximateManagedInstanceCount_  is **descending**. Default order for _displayName_, _installationPath_ and _osName_ is **ascending**. If no value is specified _timeLastSeen_ is default.""")
-@json_skeleton_utils.get_cli_json_input_option({})
+@json_skeleton_utils.get_cli_json_input_option({'labels-contains': {'module': 'jms', 'class': 'list[string]'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'ApplicationInstallationUsageSummaryCollection'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'labels-contains': {'module': 'jms', 'class': 'list[string]'}}, output_type={'module': 'jms', 'class': 'ApplicationInstallationUsageSummaryCollection'})
 @cli_util.wrap_exceptions
-def summarize_application_installation_usage(ctx, from_json, fleet_id, application_installation_key, application_id, display_name, display_name_contains, application_type, app_installation_path_contains, jre_vendor, jre_distribution, jre_version, installation_path, library_key, managed_instance_id, os_family, time_start, time_end, limit, page, sort_order, sort_by):
+def summarize_application_installation_usage(ctx, from_json, fleet_id, application_installation_key, application_id, display_name, display_name_contains, application_type, app_installation_path_contains, jre_vendor, jre_distribution, jre_version, installation_path, library_key, managed_instance_id, os_family, labels_contains, time_start, time_end, limit, page, sort_order, sort_by):
 
     if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
         raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
@@ -4829,6 +5238,8 @@ def summarize_application_installation_usage(ctx, from_json, fleet_id, applicati
         kwargs['managed_instance_id'] = managed_instance_id
     if os_family is not None and len(os_family) > 0:
         kwargs['os_family'] = os_family
+    if labels_contains is not None and len(labels_contains) > 0:
+        kwargs['labels_contains'] = labels_contains
     if time_start is not None:
         kwargs['time_start'] = time_start
     if time_end is not None:
@@ -4870,12 +5281,13 @@ def summarize_application_installation_usage(ctx, from_json, fleet_id, applicati
 @cli_util.option('--os-family', type=custom_types.CliCaseInsensitiveChoice(["LINUX", "WINDOWS", "MACOS", "UNKNOWN"]), multiple=True, help=u"""The operating system type.""")
 @cli_util.option('--display-name-contains', help=u"""Filter the list with displayName contains the given value.""")
 @cli_util.option('--library-key', help=u"""The library key.""")
-@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.option('--labels-contains', multiple=True, help=u"""Filter results with labels containing the given value. Multiple values are OR-ed.""")
+@json_skeleton_utils.get_cli_json_input_option({'labels-contains': {'module': 'jms', 'class': 'list[string]'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'ApplicationUsageCollection'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'labels-contains': {'module': 'jms', 'class': 'list[string]'}}, output_type={'module': 'jms', 'class': 'ApplicationUsageCollection'})
 @cli_util.wrap_exceptions
-def summarize_application_usage(ctx, from_json, fleet_id, application_id, display_name, application_type, jre_vendor, jre_distribution, jre_version, installation_path, managed_instance_id, fields, time_start, time_end, limit, page, sort_order, sort_by, os_family, display_name_contains, library_key):
+def summarize_application_usage(ctx, from_json, fleet_id, application_id, display_name, application_type, jre_vendor, jre_distribution, jre_version, installation_path, managed_instance_id, fields, time_start, time_end, limit, page, sort_order, sort_by, os_family, display_name_contains, library_key, labels_contains):
 
     if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
         raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
@@ -4917,6 +5329,8 @@ def summarize_application_usage(ctx, from_json, fleet_id, application_id, displa
         kwargs['display_name_contains'] = display_name_contains
     if library_key is not None:
         kwargs['library_key'] = library_key
+    if labels_contains is not None and len(labels_contains) > 0:
+        kwargs['labels_contains'] = labels_contains
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
     client = cli_util.build_client('jms', 'java_management_service', ctx)
     result = client.summarize_application_usage(
@@ -4935,6 +5349,7 @@ def summarize_application_usage(ctx, from_json, fleet_id, application_id, displa
 @cli_util.option('--application-key', help=u"""The deployed application key.""")
 @cli_util.option('--application-name-contains', help=u"""Filter the list with deployed application name contains the given value.""")
 @cli_util.option('--application-name', help=u"""The deployed application name.""")
+@cli_util.option('--labels-contains', multiple=True, help=u"""Filter results with labels containing the given value. Multiple values are OR-ed.""")
 @cli_util.option('--application-source-path-contains', help=u"""Filter the list with application source path contains the given value.""")
 @cli_util.option('--library-key', help=u"""The library key.""")
 @cli_util.option('--time-start', type=custom_types.CLI_DATETIME, help=u"""The start of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
@@ -4943,12 +5358,12 @@ def summarize_application_usage(ctx, from_json, fleet_id, application_id, displa
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
 @cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order, either 'asc' or 'desc'.""")
 @cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["applicationName", "applicationType", "applicationSourcePath", "isClustered", "javaServerInstanceCount", "approximateJavaServerInstanceCount", "approximateLibraryCount", "timeFirstSeen", "timeLastSeen"]), help=u"""The field to sort the deployed application installations. Only one sort order can be provided. If no value is specified _timeLastSeen_ is default.""")
-@json_skeleton_utils.get_cli_json_input_option({})
+@json_skeleton_utils.get_cli_json_input_option({'labels-contains': {'module': 'jms', 'class': 'list[string]'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'DeployedApplicationInstallationUsageSummaryCollection'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'labels-contains': {'module': 'jms', 'class': 'list[string]'}}, output_type={'module': 'jms', 'class': 'DeployedApplicationInstallationUsageSummaryCollection'})
 @cli_util.wrap_exceptions
-def summarize_deployed_application_installation_usage(ctx, from_json, fleet_id, server_key, server_instance_key, managed_instance_id, application_installation_key, application_key, application_name_contains, application_name, application_source_path_contains, library_key, time_start, time_end, limit, page, sort_order, sort_by):
+def summarize_deployed_application_installation_usage(ctx, from_json, fleet_id, server_key, server_instance_key, managed_instance_id, application_installation_key, application_key, application_name_contains, application_name, labels_contains, application_source_path_contains, library_key, time_start, time_end, limit, page, sort_order, sort_by):
 
     if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
         raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
@@ -4968,6 +5383,8 @@ def summarize_deployed_application_installation_usage(ctx, from_json, fleet_id, 
         kwargs['application_name_contains'] = application_name_contains
     if application_name is not None:
         kwargs['application_name'] = application_name
+    if labels_contains is not None and len(labels_contains) > 0:
+        kwargs['labels_contains'] = labels_contains
     if application_source_path_contains is not None:
         kwargs['application_source_path_contains'] = application_source_path_contains
     if library_key is not None:
@@ -5002,18 +5419,19 @@ def summarize_deployed_application_installation_usage(ctx, from_json, fleet_id, 
 @cli_util.option('--application-key', help=u"""The deployed application key.""")
 @cli_util.option('--application-name-contains', help=u"""Filter the list with deployed application name contains the given value.""")
 @cli_util.option('--application-name', help=u"""The deployed application name.""")
+@cli_util.option('--labels-contains', multiple=True, help=u"""Filter results with labels containing the given value. Multiple values are OR-ed.""")
 @cli_util.option('--time-start', type=custom_types.CLI_DATETIME, help=u"""The start of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @cli_util.option('--time-end', type=custom_types.CLI_DATETIME, help=u"""The end of the time period during which resources are searched (formatted according to [RFC3339]).""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""The page token representing the page at which to start retrieving results. The token is usually retrieved from a previous list call.""")
 @cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order, either 'asc' or 'desc'.""")
 @cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["applicationName", "applicationType", "isClustered", "javaServerInstanceCount", "approximateJavaServerInstanceCount", "approximateLibraryCount", "timeFirstSeen", "timeLastSeen"]), help=u"""The field to sort the deployed applications. Only one sort order can be provided. If no value is specified _timeLastSeen_ is default.""")
-@json_skeleton_utils.get_cli_json_input_option({})
+@json_skeleton_utils.get_cli_json_input_option({'labels-contains': {'module': 'jms', 'class': 'list[string]'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'jms', 'class': 'DeployedApplicationUsageCollection'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'labels-contains': {'module': 'jms', 'class': 'list[string]'}}, output_type={'module': 'jms', 'class': 'DeployedApplicationUsageCollection'})
 @cli_util.wrap_exceptions
-def summarize_deployed_application_usage(ctx, from_json, fleet_id, server_key, server_instance_key, managed_instance_id, library_key, application_key, application_name_contains, application_name, time_start, time_end, limit, page, sort_order, sort_by):
+def summarize_deployed_application_usage(ctx, from_json, fleet_id, server_key, server_instance_key, managed_instance_id, library_key, application_key, application_name_contains, application_name, labels_contains, time_start, time_end, limit, page, sort_order, sort_by):
 
     if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
         raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
@@ -5033,6 +5451,8 @@ def summarize_deployed_application_usage(ctx, from_json, fleet_id, server_key, s
         kwargs['application_name_contains'] = application_name_contains
     if application_name is not None:
         kwargs['application_name'] = application_name
+    if labels_contains is not None and len(labels_contains) > 0:
+        kwargs['labels_contains'] = labels_contains
     if time_start is not None:
         kwargs['time_start'] = time_start
     if time_end is not None:
@@ -5562,6 +5982,45 @@ def summarize_resource_inventory(ctx, from_json, compartment_id, compartment_id_
     cli_util.render_response(result, ctx)
 
 
+@label_group.command(name=cli_util.override('jms.unassign_label.command_name', 'unassign'), help=u"""Removes a manual label from applications and/or deployed applications in the specified fleet. \n[Command Reference](unassignLabel)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--label-key', required=True, help=u"""The UUID unique identifier of the label.""")
+@cli_util.option('--application-keys', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The application keys from which the label should be removed.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--deployed-application-keys', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The deployed application keys from which the label should be removed.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the ETag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the ETag you provide matches the resource's current ETag value.""")
+@json_skeleton_utils.get_cli_json_input_option({'application-keys': {'module': 'jms', 'class': 'list[string]'}, 'deployed-application-keys': {'module': 'jms', 'class': 'list[string]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'application-keys': {'module': 'jms', 'class': 'list[string]'}, 'deployed-application-keys': {'module': 'jms', 'class': 'list[string]'}})
+@cli_util.wrap_exceptions
+def unassign_label(ctx, from_json, fleet_id, label_key, application_keys, deployed_application_keys, if_match):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['labelKey'] = label_key
+
+    if application_keys is not None:
+        _details['applicationKeys'] = cli_util.parse_json_parameter("application_keys", application_keys)
+
+    if deployed_application_keys is not None:
+        _details['deployedApplicationKeys'] = cli_util.parse_json_parameter("deployed_application_keys", deployed_application_keys)
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.unassign_label(
+        fleet_id=fleet_id,
+        unassign_label_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @fleet_group.command(name=cli_util.override('jms.update_drs_file.command_name', 'update-drs-file'), help=u"""Request to perform validation of the DRS file and update the existing file in the Object Storage. \n[Command Reference](updateDrsFile)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--bucket-name', required=True, help=u"""The Object Storage bucket name where the DRS file is located.""")
@@ -5632,11 +6091,11 @@ def update_drs_file(ctx, from_json, wait_for_state, max_wait_seconds, wait_inter
     cli_util.render_response(result, ctx)
 
 
-@export_setting_group.command(name=cli_util.override('jms.update_export_setting.command_name', 'update'), help=u"""Updates existing export setting for the specified fleet. \n[Command Reference](updateExportSetting)""")
+@export_setting_group.command(name=cli_util.override('jms.update_export_setting.command_name', 'update'), help=u"""Updates existing export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT \n[Command Reference](updateExportSetting)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--is-enabled', required=True, type=click.BOOL, help=u"""ExportSetting flag to store enabled or disabled status.""")
 @cli_util.option('--export-duration', type=custom_types.CliCaseInsensitiveChoice(["LAST_30_DAYS", "LAST_60_DAYS", "LAST_90_DAYS"]), help=u"""The duration of data to be exported for fleets.""")
-@cli_util.option('--export-resources', type=custom_types.CliCaseInsensitiveChoice(["MANAGED_INSTANCE", "MANAGED_INSTANCE_PLUS_JAVA_RUNTIME", "MANAGED_INSTANCE_PLUS_JAVA_RUNTIME_PLUS_APPLICATION"]), help=u"""Resource to export data associated from the fleets.""")
+@cli_util.option('--export-resources', type=custom_types.CliCaseInsensitiveChoice(["MANAGED_INSTANCE", "MANAGED_INSTANCE_PLUS_JAVA_RUNTIME", "MANAGED_INSTANCE_PLUS_JAVA_RUNTIME_PLUS_APPLICATION", "MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY", "UNHEALTHY_MANAGED_INSTANCES"]), help=u"""Resource to export data associated from the fleets.""")
 @cli_util.option('--is-cross-region-acknowledged', type=click.BOOL, help=u"""Acknowledgement for cross region target bucket configuration.""")
 @cli_util.option('--target-bucket-name', help=u"""The name of the bucket where data will be exported.""")
 @cli_util.option('--target-bucket-namespace', help=u"""The namespace of the bucket where data will be exported.""")
@@ -6038,6 +6497,59 @@ def update_jms_plugin(ctx, from_json, force, wait_for_state, max_wait_seconds, w
     cli_util.render_response(result, ctx)
 
 
+@label_group.command(name=cli_util.override('jms.update_label.command_name', 'update'), help=u"""Updates a label with the specified identifier. \n[Command Reference](updateLabel)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--label-key', required=True, help=u"""The unique identifier of the label.""")
+@cli_util.option('--display-name', help=u"""The name of the label. The name must be unique within the fleet and must not contain a comma.""")
+@cli_util.option('--description', help=u"""The description of the label.""")
+@cli_util.option('--rule-sets', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The label matching rule sets. If null, this label is manually assigned. If the existing label already has rule sets, they cannot be removed. If the existing label is manually assigned, rule sets cannot be added.
+
+This option is a JSON list with items of type LabelRuleSet.  For documentation on LabelRuleSet please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/javamanagementservice/20210610/datatypes/LabelRuleSet.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the ETag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the ETag you provide matches the resource's current ETag value.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@json_skeleton_utils.get_cli_json_input_option({'rule-sets': {'module': 'jms', 'class': 'list[LabelRuleSet]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'rule-sets': {'module': 'jms', 'class': 'list[LabelRuleSet]'}}, output_type={'module': 'jms', 'class': 'Label'})
+@cli_util.wrap_exceptions
+def update_label(ctx, from_json, force, fleet_id, label_key, display_name, description, rule_sets, if_match):
+
+    if isinstance(fleet_id, six.string_types) and len(fleet_id.strip()) == 0:
+        raise click.UsageError('Parameter --fleet-id cannot be whitespace or empty string')
+
+    if isinstance(label_key, six.string_types) and len(label_key.strip()) == 0:
+        raise click.UsageError('Parameter --label-key cannot be whitespace or empty string')
+    if not force:
+        if rule_sets:
+            if not click.confirm("WARNING: Updates to rule-sets will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+
+    if display_name is not None:
+        _details['displayName'] = display_name
+
+    if description is not None:
+        _details['description'] = description
+
+    if rule_sets is not None:
+        _details['ruleSets'] = cli_util.parse_json_parameter("rule_sets", rule_sets)
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.update_label(
+        fleet_id=fleet_id,
+        label_key=label_key,
+        update_label_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @task_schedule_group.command(name=cli_util.override('jms.update_task_schedule.command_name', 'update'), help=u"""Update the task schedule for the given task type. \n[Command Reference](updateTaskSchedule)""")
 @cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
 @cli_util.option('--execution-recurrences', required=True, help=u"""Recurrence specification for the task schedule execution (formatted according to [RFC-5545]). To run daily for 10 occurrences starts on September 2, 2024 09:00 UTC, it should be 'DTSTART=20240902T090000Z; RRULE:FREQ=DAILY;COUNT=10'. To run every 3 hours from 9:00 AM to 5:00 PM on August 5, 2024 UTC, it should be 'DTSTART=20240805T090000Z;RRULE:FREQ=HOURLY;INTERVAL=3;UNTIL=20240805T170000Z'.""")
@@ -6269,6 +6781,72 @@ def update_task_schedule_crypto_task_details(ctx, from_json, wait_for_state, max
         _details['taskDetails']['cryptoTaskRequest'] = cli_util.parse_json_parameter("task_details_crypto_task_request", task_details_crypto_task_request)
 
     _details['taskDetails']['taskType'] = 'CRYPTO'
+
+    client = cli_util.build_client('jms', 'java_management_service', ctx)
+    result = client.update_task_schedule(
+        task_schedule_id=task_schedule_id,
+        update_task_schedule_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_task_schedule') and callable(getattr(client, 'get_task_schedule')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+
+                click.echo('Action completed. Waiting until the resource has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_task_schedule(result.data.id), 'lifecycle_state', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the resource entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for resource to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the resource to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@task_schedule_group.command(name=cli_util.override('jms.update_task_schedule_export_data_task_details.command_name', 'update-task-schedule-export-data-task-details'), help=u"""Update the task schedule for the given task type. \n[Command Reference](updateTaskSchedule)""")
+@cli_util.option('--fleet-id', required=True, help=u"""The [OCID] of the Fleet.""")
+@cli_util.option('--execution-recurrences', required=True, help=u"""Recurrence specification for the task schedule execution (formatted according to [RFC-5545]). To run daily for 10 occurrences starts on September 2, 2024 09:00 UTC, it should be 'DTSTART=20240902T090000Z; RRULE:FREQ=DAILY;COUNT=10'. To run every 3 hours from 9:00 AM to 5:00 PM on August 5, 2024 UTC, it should be 'DTSTART=20240805T090000Z;RRULE:FREQ=HOURLY;INTERVAL=3;UNTIL=20240805T170000Z'.""")
+@cli_util.option('--task-schedule-id', required=True, help=u"""The [OCID] to identify this task schedule.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the ETag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the ETag you provide matches the resource's current ETag value.""")
+@cli_util.option('--task-details-export-data-task-request', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACTIVE", "INACTIVE"]), multiple=True, help="""This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACTIVE --wait-for-state INACTIVE would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the resource to reach the lifecycle state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the resource has reached the lifecycle state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({'task-details-export-data-task-request': {'module': 'jms', 'class': 'ExportDataDetails'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'task-details-export-data-task-request': {'module': 'jms', 'class': 'ExportDataDetails'}}, output_type={'module': 'jms', 'class': 'TaskSchedule'})
+@cli_util.wrap_exceptions
+def update_task_schedule_export_data_task_details(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, fleet_id, execution_recurrences, task_schedule_id, if_match, task_details_export_data_task_request):
+
+    if isinstance(task_schedule_id, six.string_types) and len(task_schedule_id.strip()) == 0:
+        raise click.UsageError('Parameter --task-schedule-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['taskDetails'] = {}
+    _details['fleetId'] = fleet_id
+    _details['executionRecurrences'] = execution_recurrences
+
+    if task_details_export_data_task_request is not None:
+        _details['taskDetails']['exportDataTaskRequest'] = cli_util.parse_json_parameter("task_details_export_data_task_request", task_details_export_data_task_request)
+
+    _details['taskDetails']['taskType'] = 'EXPORT_DATA'
 
     client = cli_util.build_client('jms', 'java_management_service', ctx)
     result = client.update_task_schedule(

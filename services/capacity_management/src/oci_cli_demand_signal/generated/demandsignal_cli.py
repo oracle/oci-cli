@@ -22,9 +22,9 @@ def demand_signal_root_group():
     pass
 
 
-@click.command(cli_util.override('demand_signal.occm_demand_signal_item_group.command_name', 'occm-demand-signal-item'), cls=CommandGroupWithAlias, help="""An occm demand signal item is a resource that is used to communicate the forecasting need for a particular resource with OCI. It's a sub-resource and need to be grouped inside a demand signal.""")
+@click.command(cli_util.override('demand_signal.occm_demand_signal_delivery_fulfillment_group.command_name', 'occm-demand-signal-delivery-fulfillment'), cls=CommandGroupWithAlias, help="""The fulfillment summary for one exact demand signal delivery version.""")
 @cli_util.help_option_group
-def occm_demand_signal_item_group():
+def occm_demand_signal_delivery_fulfillment_group():
     pass
 
 
@@ -34,23 +34,100 @@ def occm_demand_signal_group():
     pass
 
 
-@click.command(cli_util.override('demand_signal.occm_demand_signal_catalog_resource_group.command_name', 'occm-demand-signal-catalog-resource'), cls=CommandGroupWithAlias, help="""A model containing information about the details of a demand signal catalog resource.""")
-@cli_util.help_option_group
-def occm_demand_signal_catalog_resource_group():
-    pass
-
-
 @click.command(cli_util.override('demand_signal.occm_demand_signal_delivery_collection_group.command_name', 'occm-demand-signal-delivery-collection'), cls=CommandGroupWithAlias, help="""A list containing detailed delivery information about different resource demanded as part of the demand signal.""")
 @cli_util.help_option_group
 def occm_demand_signal_delivery_collection_group():
     pass
 
 
+@click.command(cli_util.override('demand_signal.occm_demand_signal_item_fulfillment_group.command_name', 'occm-demand-signal-item-fulfillment'), cls=CommandGroupWithAlias, help="""The fulfillment summary for one exact demand signal item version.""")
+@cli_util.help_option_group
+def occm_demand_signal_item_fulfillment_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_demand_signal_delivery_holding_availability_collection_group.command_name', 'occm-demand-signal-delivery-holding-availability-collection'), cls=CommandGroupWithAlias, help="""A page of holding availability entries. An empty result contains an empty items array.""")
+@cli_util.help_option_group
+def occm_demand_signal_delivery_holding_availability_collection_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_capacity_move_request_collection_group.command_name', 'occm-capacity-move-request-collection'), cls=CommandGroupWithAlias, help="""A page of capacity movement requests. An empty result contains an empty items array.""")
+@cli_util.help_option_group
+def occm_capacity_move_request_collection_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_demand_signal_delivery_resource_collection_group.command_name', 'occm-demand-signal-delivery-resource-collection'), cls=CommandGroupWithAlias, help="""A page of confirmed delivered resources. An empty result contains an empty items array.""")
+@cli_util.help_option_group
+def occm_demand_signal_delivery_resource_collection_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_capacity_move_request_group.command_name', 'occm-capacity-move-request'), cls=CommandGroupWithAlias, help="""An item-level movement instruction and current progress. Resource history is read through ListOccmDemandSignalDeliveryResources rather than an unbounded embedded resource array. The instruction is fully created and immediately readable before submission returns; partner acceptance and physical movement are subsequent business lifecycle transitions.""")
+@cli_util.help_option_group
+def occm_capacity_move_request_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_demand_signal_item_group.command_name', 'occm-demand-signal-item'), cls=CommandGroupWithAlias, help="""An occm demand signal item is a resource that is used to communicate the forecasting need for a particular resource with OCI. It's a sub-resource and need to be grouped inside a demand signal.""")
+@cli_util.help_option_group
+def occm_demand_signal_item_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_demand_signal_delivery_fulfillment_collection_group.command_name', 'occm-demand-signal-delivery-fulfillment-collection'), cls=CommandGroupWithAlias, help="""A page of current fulfillment summaries. An empty result has an empty items array.""")
+@cli_util.help_option_group
+def occm_demand_signal_delivery_fulfillment_collection_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_demand_signal_notification_conf_group.command_name', 'occm-demand-signal-notification-conf'), cls=CommandGroupWithAlias, help="""An occm demand signal notification configuration saves what kind of notification shall be sent to target topic.""")
+@cli_util.help_option_group
+def occm_demand_signal_notification_conf_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.test_notification_group.command_name', 'test-notification'), cls=CommandGroupWithAlias, help="""A model saves test notification metadata.""")
+@cli_util.help_option_group
+def test_notification_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_demand_signal_item_fulfillment_collection_group.command_name', 'occm-demand-signal-item-fulfillment-collection'), cls=CommandGroupWithAlias, help="""A page of current fulfillment summaries. An empty result has an empty items array.""")
+@cli_util.help_option_group
+def occm_demand_signal_item_fulfillment_collection_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_demand_signal_catalog_resource_group.command_name', 'occm-demand-signal-catalog-resource'), cls=CommandGroupWithAlias, help="""A model containing information about the details of a demand signal catalog resource.""")
+@cli_util.help_option_group
+def occm_demand_signal_catalog_resource_group():
+    pass
+
+
+@click.command(cli_util.override('demand_signal.occm_customer_group_config_collection_group.command_name', 'occm-customer-group-config-collection'), cls=CommandGroupWithAlias, help="""Configuration entries for the customer group, with one entry per stored top-level key.""")
+@cli_util.help_option_group
+def occm_customer_group_config_collection_group():
+    pass
+
+
 capacity_management_service_cli.capacity_management_service_group.add_command(demand_signal_root_group)
-demand_signal_root_group.add_command(occm_demand_signal_item_group)
+demand_signal_root_group.add_command(occm_demand_signal_delivery_fulfillment_group)
 demand_signal_root_group.add_command(occm_demand_signal_group)
-demand_signal_root_group.add_command(occm_demand_signal_catalog_resource_group)
 demand_signal_root_group.add_command(occm_demand_signal_delivery_collection_group)
+demand_signal_root_group.add_command(occm_demand_signal_item_fulfillment_group)
+demand_signal_root_group.add_command(occm_demand_signal_delivery_holding_availability_collection_group)
+demand_signal_root_group.add_command(occm_capacity_move_request_collection_group)
+demand_signal_root_group.add_command(occm_demand_signal_delivery_resource_collection_group)
+demand_signal_root_group.add_command(occm_capacity_move_request_group)
+demand_signal_root_group.add_command(occm_demand_signal_item_group)
+demand_signal_root_group.add_command(occm_demand_signal_delivery_fulfillment_collection_group)
+demand_signal_root_group.add_command(occm_demand_signal_notification_conf_group)
+demand_signal_root_group.add_command(test_notification_group)
+demand_signal_root_group.add_command(occm_demand_signal_item_fulfillment_collection_group)
+demand_signal_root_group.add_command(occm_demand_signal_catalog_resource_group)
+demand_signal_root_group.add_command(occm_customer_group_config_collection_group)
 
 
 @occm_demand_signal_item_group.command(name=cli_util.override('demand_signal.bulk_create_occm_demand_signal_item.command_name', 'bulk-create'), help=u"""This API will help in bulk creation of demand signal items. This API is atomic i.e either all the demand signal item resources will be created or none will be created. \n[Command Reference](bulkCreateOccmDemandSignalItem)""")
@@ -226,7 +303,74 @@ def create_occm_demand_signal_item(ctx, from_json, wait_for_state, max_wait_seco
     cli_util.render_response(result, ctx)
 
 
-@occm_demand_signal_group.command(name=cli_util.override('demand_signal.delete_occm_demand_signal.command_name', 'delete'), help=u"""This is a DELETE API which deletes a demand signal with the provided demand signal ocid. \n[Command Reference](deleteOccmDemandSignal)""")
+@occm_demand_signal_notification_conf_group.command(name=cli_util.override('demand_signal.create_occm_demand_signal_notification_conf.command_name', 'create'), help=u"""This is a post API to create occm demand signal notification configuration. compartmentId is the immutable owning compartment or tenancy and is used for authorization. topicCompartmentId identifies the destination ONS topic's compartment and does not set ownership. \n[Command Reference](createOccmDemandSignalNotificationConf)""")
+@cli_util.option('--compartment-id', required=True, help=u"""The OCID of the compartment or tenancy that will own this notification configuration. Required for authorization and immutable after creation. This is separate from topicCompartmentId, which identifies the destination ONS topic's compartment.""")
+@cli_util.option('--region-parameterconflict', required=True, help=u"""Customer topic region""")
+@cli_util.option('--topic-compartment-id', required=True, help=u"""The OCID of the compartment containing the destination ONS topic. This is separate from the notification configuration's owning tenancy.""")
+@cli_util.option('--topic-id', required=True, help=u"""Customer topic OCID""")
+@cli_util.option('--notification-type', required=True, help=u"""Notification type
+
+CAPACITY_AVAILABLE -> Notification about capacity availability changes DELIVERY_SCHEDULE_UPDATES -> Notification about delivery schedule updates DEMAND_SIGNAL_ITEM_UPDATES -> Notifications about demand signal item updates DEMAND_SIGNAL_UPDATES -> Notifications about demand signal updates""")
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACTIVE", "CREATING", "DELETED"]), multiple=True, help="""This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACTIVE --wait-for-state DELETED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the resource to reach the lifecycle state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the resource has reached the lifecycle state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalNotificationConf'})
+@cli_util.wrap_exceptions
+def create_occm_demand_signal_notification_conf(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, compartment_id, region_parameterconflict, topic_compartment_id, topic_id, notification_type, freeform_tags, defined_tags):
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['compartmentId'] = compartment_id
+    _details['region'] = region_parameterconflict
+    _details['topicCompartmentId'] = topic_compartment_id
+    _details['topicId'] = topic_id
+    _details['notificationType'] = notification_type
+
+    if freeform_tags is not None:
+        _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
+
+    if defined_tags is not None:
+        _details['definedTags'] = cli_util.parse_json_parameter("defined_tags", defined_tags)
+
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.create_occm_demand_signal_notification_conf(
+        create_occm_demand_signal_notification_conf_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_occm_demand_signal_notification_conf') and callable(getattr(client, 'get_occm_demand_signal_notification_conf')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+
+                click.echo('Action completed. Waiting until the resource has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_occm_demand_signal_notification_conf(result.data.id), 'lifecycle_state', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the resource entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for resource to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the resource to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_group.command(name=cli_util.override('demand_signal.delete_occm_demand_signal.command_name', 'delete'), help=u"""Marks the latest demand signal version as deleted. The demand signal, its version history, demand signal items, and delivery schedules are retained. \n[Command Reference](deleteOccmDemandSignal)""")
 @cli_util.option('--ds-id', required=True, help=u"""The OCID of the demand signal.""")
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.confirm_delete_option
@@ -354,6 +498,111 @@ def delete_occm_demand_signal_item(ctx, from_json, wait_for_state, max_wait_seco
     cli_util.render_response(result, ctx)
 
 
+@occm_demand_signal_notification_conf_group.command(name=cli_util.override('demand_signal.delete_occm_demand_signal_notification_conf.command_name', 'delete'), help=u"""Marks the demand signal notification configuration as deleted. \n[Command Reference](deleteOccmDemandSignalNotificationConf)""")
+@cli_util.option('--occm-demand-signal-notification-conf-id', required=True, help=u"""The OCID of the demand signal notification configuration.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
+@cli_util.confirm_delete_option
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACTIVE", "CREATING", "DELETED"]), multiple=True, help="""This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACTIVE --wait-for-state DELETED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the resource to reach the lifecycle state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the resource has reached the lifecycle state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={})
+@cli_util.wrap_exceptions
+def delete_occm_demand_signal_notification_conf(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, occm_demand_signal_notification_conf_id, if_match):
+
+    if isinstance(occm_demand_signal_notification_conf_id, six.string_types) and len(occm_demand_signal_notification_conf_id.strip()) == 0:
+        raise click.UsageError('Parameter --occm-demand-signal-notification-conf-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.delete_occm_demand_signal_notification_conf(
+        occm_demand_signal_notification_conf_id=occm_demand_signal_notification_conf_id,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_occm_demand_signal_notification_conf') and callable(getattr(client, 'get_occm_demand_signal_notification_conf')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+
+                click.echo('Action completed. Waiting until the resource has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                oci.wait_until(client, client.get_occm_demand_signal_notification_conf(occm_demand_signal_notification_conf_id), 'lifecycle_state', wait_for_state, succeed_on_not_found=True, **wait_period_kwargs)
+            except oci.exceptions.ServiceError as e:
+                # We make an initial service call so we can pass the result to oci.wait_until(), however if we are waiting on the
+                # outcome of a delete operation it is possible that the resource is already gone and so the initial service call
+                # will result in an exception that reflects a HTTP 404. In this case, we can exit with success (rather than raising
+                # the exception) since this would have been the behaviour in the waiter anyway (as for delete we provide the argument
+                # succeed_on_not_found=True to the waiter).
+                #
+                # Any non-404 should still result in the exception being thrown.
+                if e.status == 404:
+                    pass
+                else:
+                    raise
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the resource entered the specified state. Please retrieve the resource to find its current state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for resource to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the resource to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@occm_capacity_move_request_group.command(name=cli_util.override('demand_signal.get_occm_capacity_move_request.command_name', 'get'), help=u"""Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound. \n[Command Reference](getOccmCapacityMoveRequest)""")
+@cli_util.option('--occm-capacity-move-request-id', required=True, help=u"""The identifier of the saved capacity movement request.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmCapacityMoveRequest'})
+@cli_util.wrap_exceptions
+def get_occm_capacity_move_request(ctx, from_json, occm_capacity_move_request_id):
+
+    if isinstance(occm_capacity_move_request_id, six.string_types) and len(occm_capacity_move_request_id.strip()) == 0:
+        raise click.UsageError('Parameter --occm-capacity-move-request-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.get_occm_capacity_move_request(
+        occm_capacity_move_request_id=occm_capacity_move_request_id,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@occm_customer_group_config_collection_group.command(name=cli_util.override('demand_signal.get_occm_customer_group_config.command_name', 'get-occm-customer-group-config'), help=u"""Gets all configuration entries for the customer group associated with the specified compartment. Each top-level key in the stored configuration is returned as a separate item. This is a read-only configuration endpoint; the configuration has no separate resource OCID. \n[Command Reference](getOccmCustomerGroupConfig)""")
+@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmCustomerGroupConfigCollection'})
+@cli_util.wrap_exceptions
+def get_occm_customer_group_config(ctx, from_json, compartment_id):
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.get_occm_customer_group_config(
+        compartment_id=compartment_id,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @occm_demand_signal_group.command(name=cli_util.override('demand_signal.get_occm_demand_signal.command_name', 'get'), help=u"""This is a GET API which gets the detailed information about a specific demand signal. \n[Command Reference](getOccmDemandSignal)""")
 @cli_util.option('--ds-id', required=True, help=u"""The OCID of the demand signal.""")
 @json_skeleton_utils.get_cli_json_input_option({})
@@ -371,6 +620,28 @@ def get_occm_demand_signal(ctx, from_json, ds_id):
     client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
     result = client.get_occm_demand_signal(
         occm_demand_signal_id=ds_id,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_delivery_fulfillment_group.command(name=cli_util.override('demand_signal.get_occm_demand_signal_delivery_fulfillment.command_name', 'get'), help=u"""Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership from the saved resource identified by the path parameter, never from caller-supplied ownership claims. Allow every existing authorized resource. Missing and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery API contracts are unchanged. Return every summary property with explicit null for an unknown value, never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned. \n[Command Reference](getOccmDemandSignalDeliveryFulfillment)""")
+@cli_util.option('--ds-delivery-id', required=True, help=u"""The OCID of the demand signal delivery.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalDeliveryFulfillment'})
+@cli_util.wrap_exceptions
+def get_occm_demand_signal_delivery_fulfillment(ctx, from_json, ds_delivery_id):
+
+    if isinstance(ds_delivery_id, six.string_types) and len(ds_delivery_id.strip()) == 0:
+        raise click.UsageError('Parameter --ds-delivery-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.get_occm_demand_signal_delivery_fulfillment(
+        occm_demand_signal_delivery_id=ds_delivery_id,
         **kwargs
     )
     cli_util.render_response(result, ctx)
@@ -395,6 +666,121 @@ def get_occm_demand_signal_item(ctx, from_json, ds_item_id):
         occm_demand_signal_item_id=ds_item_id,
         **kwargs
     )
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_item_fulfillment_group.command(name=cli_util.override('demand_signal.get_occm_demand_signal_item_fulfillment.command_name', 'get'), help=u"""Get the aggregate fulfillment summary for this exact demand signal item version. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership from the saved resource identified by the path parameter, never from caller-supplied ownership claims. Allow every existing authorized resource. Missing and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery API contracts are unchanged. Return every summary property with explicit null for an unknown value, never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned. \n[Command Reference](getOccmDemandSignalItemFulfillment)""")
+@cli_util.option('--ds-item-id', required=True, help=u"""The OCID of the demand signal item.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalItemFulfillment'})
+@cli_util.wrap_exceptions
+def get_occm_demand_signal_item_fulfillment(ctx, from_json, ds_item_id):
+
+    if isinstance(ds_item_id, six.string_types) and len(ds_item_id.strip()) == 0:
+        raise click.UsageError('Parameter --ds-item-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.get_occm_demand_signal_item_fulfillment(
+        occm_demand_signal_item_id=ds_item_id,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_notification_conf_group.command(name=cli_util.override('demand_signal.get_occm_demand_signal_notification_conf.command_name', 'get'), help=u"""This is a GET API which gets the detailed information about a specific demand signal notification configuration. \n[Command Reference](getOccmDemandSignalNotificationConf)""")
+@cli_util.option('--occm-demand-signal-notification-conf-id', required=True, help=u"""The OCID of the demand signal notification configuration.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalNotificationConf'})
+@cli_util.wrap_exceptions
+def get_occm_demand_signal_notification_conf(ctx, from_json, occm_demand_signal_notification_conf_id):
+
+    if isinstance(occm_demand_signal_notification_conf_id, six.string_types) and len(occm_demand_signal_notification_conf_id.strip()) == 0:
+        raise click.UsageError('Parameter --occm-demand-signal-notification-conf-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.get_occm_demand_signal_notification_conf(
+        occm_demand_signal_notification_conf_id=occm_demand_signal_notification_conf_id,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@occm_capacity_move_request_collection_group.command(name=cli_util.override('demand_signal.list_occm_capacity_move_requests.command_name', 'list'), help=u"""List saved capacity movement instructions and their current progress. Supply compartmentId for collection listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId. Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement. For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the same INSPECT permission there; this ownership lookup does not require the caller's DELIVERY_READ permission. Return only the inspect-safe summary collection, not the full GET representation. All supplied filters apply together against persisted customer ownership and saved demand/item relationships. When compartmentId is supplied, a request from another compartment does not match. Query filters never grant access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized scope, no matching request returns 200 with an empty items array. Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId, compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity. Each entry represents one movement request with request-wide quantities, even when the request is fulfilled across multiple delivery schedules. Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone; date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps or a From bound after To return 400. Compare full instants, including offsets and fractional seconds. Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values do not match an explicit bound; omitting a range preserves the existing view and does not set a default window. \n[Command Reference](listOccmCapacityMoveRequests)""")
+@cli_util.option('--compartment-id', help=u"""The OCID of the compartment or tenancy in which movement requests are to be listed. Required unless capacityMoveRequestId is supplied. For an ID-only lookup, authorization uses the request's saved owning compartment. When both filters are supplied, the request must belong to the specified compartment.""")
+@cli_util.option('--capacity-move-request-id', help=u"""Filter by the saved capacity movement request identifier.""")
+@cli_util.option('--occm-demand-signal-id', help=u"""Filter by the exact demand signal OCID.""")
+@cli_util.option('--ds-item-id', help=u"""A query parameter to filter the list of demand signal items based on it's OCID.""")
+@cli_util.option('--lifecycle-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "PARTIALLY_SUCCEEDED", "FAILED"]), help=u"""Filter by the current capacity movement instruction lifecycle state. Values match OccmCapacityMoveRequestSummary.lifecycleState.""")
+@cli_util.option('--time-created-from', type=custom_types.CLI_DATETIME, help=u"""Inclusive lower bound on the original durable movement-request creation time; match timeCreated at or after this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. An unknown timeCreated does not match an explicit bound. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--time-created-to', type=custom_types.CLI_DATETIME, help=u"""Inclusive upper bound on the original durable movement-request creation time; match timeCreated at or before this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. An unknown timeCreated does not match an explicit bound. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["timeCreated"]), help=u"""Sort by the original record creation time. Equal values use a stable record tie-breaker.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmCapacityMoveRequestCollection'})
+@cli_util.wrap_exceptions
+def list_occm_capacity_move_requests(ctx, from_json, all_pages, page_size, compartment_id, capacity_move_request_id, occm_demand_signal_id, ds_item_id, lifecycle_state, time_created_from, time_created_to, limit, page, sort_order, sort_by):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    kwargs = {}
+    if compartment_id is not None:
+        kwargs['compartment_id'] = compartment_id
+    if capacity_move_request_id is not None:
+        kwargs['capacity_move_request_id'] = capacity_move_request_id
+    if occm_demand_signal_id is not None:
+        kwargs['occm_demand_signal_id'] = occm_demand_signal_id
+    if ds_item_id is not None:
+        kwargs['occm_demand_signal_item_id'] = ds_item_id
+    if lifecycle_state is not None:
+        kwargs['lifecycle_state'] = lifecycle_state
+    if time_created_from is not None:
+        kwargs['time_created_from'] = time_created_from
+    if time_created_to is not None:
+        kwargs['time_created_to'] = time_created_to
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_occm_capacity_move_requests,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_occm_capacity_move_requests,
+            limit,
+            page_size,
+            **kwargs
+        )
+    else:
+        result = client.list_occm_capacity_move_requests(
+            **kwargs
+        )
     cli_util.render_response(result, ctx)
 
 
@@ -518,6 +904,300 @@ def list_occm_demand_signal_deliveries(ctx, from_json, all_pages, page_size, com
     cli_util.render_response(result, ctx)
 
 
+@occm_demand_signal_delivery_fulfillment_collection_group.command(name=cli_util.override('demand_signal.list_occm_demand_signal_delivery_fulfillments.command_name', 'list'), help=u"""List one coherent current fulfillment summary per matching delivery. Supply compartmentId for collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId. Omitting both returns MissingParameter; other filters do not replace this scope requirement. For an ID-only lookup, resolve the persisted owning compartment internally and authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require the caller's DELIVERY_READ permission and returns only an inspect-safe summary collection. With no demand, item or delivery ID filter, include only resources from the latest demand signal versions. Each supplied ID selects that exact saved version, including historical versions; never substitute an ID from a newer version. All filters intersect the saved compartment, customer ownership and relationships. Mismatched relationships do not match. An item filter selects all that item's deliveries; an exact delivery filter returns at most one row. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT. Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound. When compartmentId is supplied, a resource from another compartment does not match. Filters never grant access; an authorized scope with no matches returns 200 with an empty items array. An exact delivery filter is applied before pagination and returns at most one summary without an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items, demandSignalDeliveryId for deliveries). Each row is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET. Delivery quantities are informational; customers request movement only against an item. For resource-ID sorting, each request examines at most 1000 candidates after the cursor and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer results, including zero, and still include opc-next-page. Continue until that header is absent. Quantity sorting calculates and sorts the complete matching result on every request, then applies offset pagination. Unknown quantities sort last in both directions; equal quantities use resource OCID ascending. This can increase latency for large collections. Pages reflect current data rather than a frozen snapshot, so changing quantities may shift rows between pages. Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable. Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range against the latest saved commitment date; timestamps use their UTC calendar date. Either bound may be supplied alone. Reject invalid dates or a from bound after the to bound. Item lists match if any nondeleted delivery falls within the complete range, without narrowing the item's returned quantities. Delivery lists match the selected delivery only. Missing or invalid saved dates do not match an active date filter. Date bounds also bind continuation tokens and intersect all existing filters. \n[Command Reference](listOccmDemandSignalDeliveryFulfillments)""")
+@cli_util.option('--compartment-id', help=u"""The owning compartment or tenancy OCID. Required unless occmDemandSignalDeliveryId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.""")
+@cli_util.option('--occm-demand-signal-id', help=u"""Filter by the exact saved demand signal version OCID.""")
+@cli_util.option('--ds-item-id', help=u"""A query parameter to filter the list of demand signal items based on it's OCID.""")
+@cli_util.option('--occm-demand-signal-delivery-id', help=u"""Filter by the exact saved demand signal delivery OCID.""")
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["NOT_COMMITTED", "NOT_SUPPLIED", "PARTIALLY_SUPPLIED", "SUPPLIED"]), help=u"""Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.""")
+@cli_util.option('--oci-committed-date-from', help=u"""Include commitments on or after this inclusive UTC calendar date (YYYY-MM-DD). Compare against the latest saved delivery timeDelivered. Either bound may be omitted; when both are supplied, ociCommittedDateFrom must not be after ociCommittedDateTo. Item lists match when at least one nondeleted delivery is within the complete range; returned item quantities still cover all deliveries. Unknown or invalid saved dates do not match an active date filter. Delivery lists compare the selected delivery's date.""")
+@cli_util.option('--oci-committed-date-to', help=u"""Include commitments on or before this inclusive UTC calendar date (YYYY-MM-DD). Compare against the latest saved delivery timeDelivered. Either bound may be omitted; when both are supplied, ociCommittedDateFrom must not be after ociCommittedDateTo. Item lists match when at least one nondeleted delivery is within the complete range; returned item quantities still cover all deliveries. Unknown or invalid saved dates do not match an active date filter. Delivery lists compare the selected delivery's date.""")
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["demandSignalDeliveryId", "ociCommittedQuantity", "requestableQuantity", "pendingSupplyQuantity", "suppliedQuantity", "remainingQuantity", "delayedQuantity", "overdueQuantity"]), help=u"""Sort by the selected resource OCID or a fulfillment quantity. Quantity sorts use numeric order, place unknown values last for ASC and DESC, and break ties by resource OCID ascending. Quantity sorts calculate the full matching result on each page; prefer ID sorting for lower latency. The default sort order is DESC.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalDeliveryFulfillmentCollection'})
+@cli_util.wrap_exceptions
+def list_occm_demand_signal_delivery_fulfillments(ctx, from_json, all_pages, page_size, compartment_id, occm_demand_signal_id, ds_item_id, occm_demand_signal_delivery_id, status, oci_committed_date_from, oci_committed_date_to, limit, page, sort_order, sort_by):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    kwargs = {}
+    if compartment_id is not None:
+        kwargs['compartment_id'] = compartment_id
+    if occm_demand_signal_id is not None:
+        kwargs['occm_demand_signal_id'] = occm_demand_signal_id
+    if ds_item_id is not None:
+        kwargs['occm_demand_signal_item_id'] = ds_item_id
+    if occm_demand_signal_delivery_id is not None:
+        kwargs['occm_demand_signal_delivery_id'] = occm_demand_signal_delivery_id
+    if status is not None:
+        kwargs['status'] = status
+    if oci_committed_date_from is not None:
+        kwargs['oci_committed_date_from'] = oci_committed_date_from
+    if oci_committed_date_to is not None:
+        kwargs['oci_committed_date_to'] = oci_committed_date_to
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_occm_demand_signal_delivery_fulfillments,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_occm_demand_signal_delivery_fulfillments,
+            limit,
+            page_size,
+            **kwargs
+        )
+    else:
+        result = client.list_occm_demand_signal_delivery_fulfillments(
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_delivery_holding_availability_collection_group.command(name=cli_util.override('demand_signal.list_occm_demand_signal_delivery_holding_availabilities.command_name', 'list'), help=u"""List physical holding entries with positive holdingQuantity, including expired entries that still contain capacity. Pending and requestable balances are provided by fulfillment; customers request movement against an item, not a holding entry. Read current allocation quantity, physical arrival, source location, reported update time and stored expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival and commitment and the stored expiry, discarding partial days; missing inputs produce null. Return stored expiry directly without applying a 30/45-day formula. compartmentId is required. With no item or delivery filter, return all matching entries in that compartment. An item filter includes entries across that item's deliveries; a delivery filter selects entries for that delivery. Supplied demand, item and delivery filters all apply together to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled customer groups receive NotAuthorizedOrNotFound. All scopes use the same paginated response. Bind continuation tokens to the authorized scope, filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null. Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone; date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps or a From bound after To return 400. Compare full instants, including offsets and fractional seconds. Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window. \n[Command Reference](listOccmDemandSignalDeliveryHoldingAvailabilities)""")
+@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
+@cli_util.option('--occm-demand-signal-id', help=u"""Filter by the exact saved demand signal OCID. Intersects every other filter.""")
+@cli_util.option('--ds-item-id', help=u"""A query parameter to filter the list of demand signal items based on it's OCID.""")
+@cli_util.option('--occm-demand-signal-delivery-id', help=u"""Filter by the exact saved delivery OCID. Intersects every other filter.""")
+@cli_util.option('--time-available-from', type=custom_types.CLI_DATETIME, help=u"""Inclusive lower bound on the actual physical holding arrival time; match timeAvailable at or after this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. A missing saved timeAvailable is an internal data error and returns 500. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--time-available-to', type=custom_types.CLI_DATETIME, help=u"""Inclusive upper bound on the actual physical holding arrival time; match timeAvailable at or before this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. A missing saved timeAvailable is an internal data error and returns 500. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--time-expires-from', type=custom_types.CLI_DATETIME, help=u"""Inclusive lower bound on the customer acceptance cutoff; match timeExpires at or after this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. An unknown timeExpires does not match an explicit bound. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--time-expires-to', type=custom_types.CLI_DATETIME, help=u"""Inclusive upper bound on the customer acceptance cutoff; match timeExpires at or before this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. An unknown timeExpires does not match an explicit bound. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""Sort direction. Defaults to ascending so the earliest expirations appear first. Unknown values sort last in both directions.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["timeAvailable", "timeExpires", "timeUpdated", "timeOciCommitted", "holdingQuantity"]), help=u"""Sort by a customer-visible holding timestamp or holdingQuantity. Defaults to earliest expiry first. Unknown values sort last in either direction; equal values use a stable internal entry tie-breaker.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalDeliveryHoldingAvailabilityCollection'})
+@cli_util.wrap_exceptions
+def list_occm_demand_signal_delivery_holding_availabilities(ctx, from_json, all_pages, page_size, compartment_id, occm_demand_signal_id, ds_item_id, occm_demand_signal_delivery_id, time_available_from, time_available_to, time_expires_from, time_expires_to, limit, page, sort_order, sort_by):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    kwargs = {}
+    if occm_demand_signal_id is not None:
+        kwargs['occm_demand_signal_id'] = occm_demand_signal_id
+    if ds_item_id is not None:
+        kwargs['occm_demand_signal_item_id'] = ds_item_id
+    if occm_demand_signal_delivery_id is not None:
+        kwargs['occm_demand_signal_delivery_id'] = occm_demand_signal_delivery_id
+    if time_available_from is not None:
+        kwargs['time_available_from'] = time_available_from
+    if time_available_to is not None:
+        kwargs['time_available_to'] = time_available_to
+    if time_expires_from is not None:
+        kwargs['time_expires_from'] = time_expires_from
+    if time_expires_to is not None:
+        kwargs['time_expires_to'] = time_expires_to
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_occm_demand_signal_delivery_holding_availabilities,
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_occm_demand_signal_delivery_holding_availabilities,
+            limit,
+            page_size,
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    else:
+        result = client.list_occm_demand_signal_delivery_holding_availabilities(
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_delivery_resource_collection_group.command(name=cli_util.override('demand_signal.list_occm_demand_signal_delivery_resources.command_name', 'list'), help=u"""List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity. Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker. Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone; date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps or a From bound after To return 400. Compare full instants, including offsets and fractional seconds. Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window. \n[Command Reference](listOccmDemandSignalDeliveryResources)""")
+@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
+@cli_util.option('--occm-demand-signal-id', help=u"""Filter by the exact saved demand signal OCID, intersecting compartment and all other filters.""")
+@cli_util.option('--ds-item-id', help=u"""A query parameter to filter the list of demand signal items based on it's OCID.""")
+@cli_util.option('--occm-demand-signal-delivery-id', help=u"""Filter by the exact demand signal delivery OCID attributed to the supplied resource.""")
+@cli_util.option('--capacity-move-request-id', help=u"""Filter by the saved capacity movement request identifier.""")
+@cli_util.option('--region-parameterconflict', help=u"""Filter by the exact region where the resource became available to the customer.""")
+@cli_util.option('--availability-domain', help=u"""Filter by the exact customer-visible availability domain of the supplied resource.""")
+@cli_util.option('--time-supplied-from', type=custom_types.CLI_DATETIME, help=u"""Inclusive lower bound on the actual time a resource became available to the customer; match timeSupplied at or after this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. A missing saved timeSupplied is an internal data error and returns 500. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--time-supplied-to', type=custom_types.CLI_DATETIME, help=u"""Inclusive upper bound on the actual time a resource became available to the customer; match timeSupplied at or before this instant. Supply an RFC 3339 timestamp with a timezone. Date-only values are invalid. Either bound may be omitted; equal bounds are valid. An invalid timestamp or a From bound after To returns 400. Compare timestamp instants before pagination. A missing saved timeSupplied is an internal data error and returns 500. Continuation tokens bind both bounds.""" + custom_types.CLI_DATETIME.VALID_DATETIME_CLI_HELP_MESSAGE)
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["timeSupplied"]), help=u"""Sort by the actual time the resource became available to the customer. Equal values use a stable internal record tie-breaker.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalDeliveryResourceCollection'})
+@cli_util.wrap_exceptions
+def list_occm_demand_signal_delivery_resources(ctx, from_json, all_pages, page_size, compartment_id, occm_demand_signal_id, ds_item_id, occm_demand_signal_delivery_id, capacity_move_request_id, region_parameterconflict, availability_domain, time_supplied_from, time_supplied_to, limit, page, sort_order, sort_by):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+    if sort_by and not availability_domain and not all_pages:
+        raise click.UsageError('You must provide an --availability-domain when doing a --sort-by, unless you specify the --all parameter')
+
+    kwargs = {}
+    if occm_demand_signal_id is not None:
+        kwargs['occm_demand_signal_id'] = occm_demand_signal_id
+    if ds_item_id is not None:
+        kwargs['occm_demand_signal_item_id'] = ds_item_id
+    if occm_demand_signal_delivery_id is not None:
+        kwargs['occm_demand_signal_delivery_id'] = occm_demand_signal_delivery_id
+    if capacity_move_request_id is not None:
+        kwargs['capacity_move_request_id'] = capacity_move_request_id
+    if region_parameterconflict is not None:
+        kwargs['region'] = region_parameterconflict
+    if availability_domain is not None:
+        kwargs['availability_domain'] = availability_domain
+    if time_supplied_from is not None:
+        kwargs['time_supplied_from'] = time_supplied_from
+    if time_supplied_to is not None:
+        kwargs['time_supplied_to'] = time_supplied_to
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_occm_demand_signal_delivery_resources,
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_occm_demand_signal_delivery_resources,
+            limit,
+            page_size,
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    else:
+        result = client.list_occm_demand_signal_delivery_resources(
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_item_fulfillment_collection_group.command(name=cli_util.override('demand_signal.list_occm_demand_signal_item_fulfillments.command_name', 'list'), help=u"""List one coherent current fulfillment summary per matching item. Supply compartmentId for collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId. Omitting both returns MissingParameter; other filters do not replace this scope requirement. For an ID-only lookup, resolve the persisted owning compartment internally and authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require the caller's DELIVERY_READ permission and returns only an inspect-safe summary collection. With no demand, item or delivery ID filter, include only resources from the latest demand signal versions. Each supplied ID selects that exact saved version, including historical versions; never substitute an ID from a newer version. All filters intersect the saved compartment, customer ownership and relationships. Mismatched relationships do not match. An exact item filter returns at most one row. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT. Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound. When compartmentId is supplied, a resource from another compartment does not match. Filters never grant access; an authorized scope with no matches returns 200 with an empty items array. An exact item filter is applied before pagination and returns at most one summary without an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items, demandSignalDeliveryId for deliveries). Each row is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET. Delivery quantities are informational; customers request movement only against an item. For resource-ID sorting, each request examines at most 1000 candidates after the cursor and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer results, including zero, and still include opc-next-page. Continue until that header is absent. Quantity sorting calculates and sorts the complete matching result on every request, then applies offset pagination. Unknown quantities sort last in both directions; equal quantities use resource OCID ascending. This can increase latency for large collections. Pages reflect current data rather than a frozen snapshot, so changing quantities may shift rows between pages. Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable. Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range against the latest saved commitment date; timestamps use their UTC calendar date. Either bound may be supplied alone. Reject invalid dates or a from bound after the to bound. Item lists match if any nondeleted delivery falls within the complete range, without narrowing the item's returned quantities. Delivery lists match the selected delivery only. Missing or invalid saved dates do not match an active date filter. Date bounds also bind continuation tokens and intersect all existing filters. \n[Command Reference](listOccmDemandSignalItemFulfillments)""")
+@cli_util.option('--compartment-id', help=u"""The owning compartment or tenancy OCID. Required unless occmDemandSignalItemId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.""")
+@cli_util.option('--occm-demand-signal-id', help=u"""Filter by the exact saved demand signal version OCID.""")
+@cli_util.option('--ds-item-id', help=u"""A query parameter to filter the list of demand signal items based on it's OCID.""")
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["NOT_COMMITTED", "NOT_SUPPLIED", "PARTIALLY_SUPPLIED", "SUPPLIED"]), help=u"""Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.""")
+@cli_util.option('--oci-committed-date-from', help=u"""Include commitments on or after this inclusive UTC calendar date (YYYY-MM-DD). Compare against the latest saved delivery timeDelivered. Either bound may be omitted; when both are supplied, ociCommittedDateFrom must not be after ociCommittedDateTo. Item lists match when at least one nondeleted delivery is within the complete range; returned item quantities still cover all deliveries. Unknown or invalid saved dates do not match an active date filter. Delivery lists compare the selected delivery's date.""")
+@cli_util.option('--oci-committed-date-to', help=u"""Include commitments on or before this inclusive UTC calendar date (YYYY-MM-DD). Compare against the latest saved delivery timeDelivered. Either bound may be omitted; when both are supplied, ociCommittedDateFrom must not be after ociCommittedDateTo. Item lists match when at least one nondeleted delivery is within the complete range; returned item quantities still cover all deliveries. Unknown or invalid saved dates do not match an active date filter. Delivery lists compare the selected delivery's date.""")
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["demandSignalItemId", "ociCommittedQuantity", "requestableQuantity", "pendingSupplyQuantity", "suppliedQuantity", "remainingQuantity", "delayedQuantity", "overdueQuantity"]), help=u"""Sort by the selected resource OCID or a fulfillment quantity. Quantity sorts use numeric order, place unknown values last for ASC and DESC, and break ties by resource OCID ascending. Quantity sorts calculate the full matching result on each page; prefer ID sorting for lower latency. The default sort order is DESC.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalItemFulfillmentCollection'})
+@cli_util.wrap_exceptions
+def list_occm_demand_signal_item_fulfillments(ctx, from_json, all_pages, page_size, compartment_id, occm_demand_signal_id, ds_item_id, status, oci_committed_date_from, oci_committed_date_to, limit, page, sort_order, sort_by):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    kwargs = {}
+    if compartment_id is not None:
+        kwargs['compartment_id'] = compartment_id
+    if occm_demand_signal_id is not None:
+        kwargs['occm_demand_signal_id'] = occm_demand_signal_id
+    if ds_item_id is not None:
+        kwargs['occm_demand_signal_item_id'] = ds_item_id
+    if status is not None:
+        kwargs['status'] = status
+    if oci_committed_date_from is not None:
+        kwargs['oci_committed_date_from'] = oci_committed_date_from
+    if oci_committed_date_to is not None:
+        kwargs['oci_committed_date_to'] = oci_committed_date_to
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_occm_demand_signal_item_fulfillments,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_occm_demand_signal_item_fulfillments,
+            limit,
+            page_size,
+            **kwargs
+        )
+    else:
+        result = client.list_occm_demand_signal_item_fulfillments(
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
 @occm_demand_signal_item_group.command(name=cli_util.override('demand_signal.list_occm_demand_signal_items.command_name', 'list'), help=u"""This API will list the detailed information about the resources demanded as part of the demand signal. \n[Command Reference](listOccmDemandSignalItems)""")
 @cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
 @cli_util.option('--ds-id', help=u"""A query parameter to filter the list of demand signal items based on a demand signal id.""")
@@ -581,10 +1261,73 @@ def list_occm_demand_signal_items(ctx, from_json, all_pages, page_size, compartm
     cli_util.render_response(result, ctx)
 
 
+@occm_demand_signal_notification_conf_group.command(name=cli_util.override('demand_signal.list_occm_demand_signal_notification_confs.command_name', 'list'), help=u"""Lists notification configurations in the required owning compartment or tenancy, compartmentId. Authorize INSPECT against compartmentId and return only configurations with that saved ownership. Other filters, including topicId, intersect with this scope and do not grant access. topicCompartmentId is the destination topic's compartment, not the configuration's ownership scope. Configurations have no user-assigned name or displayName, so name-based filtering is not exposed. Use the topicId filter to select configurations within the required owning compartment. notificationType describes the events the configuration publishes. Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters. \n[Command Reference](listOccmDemandSignalNotificationConfs)""")
+@cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
+@cli_util.option('--topic-id', help=u"""Filter notification configurations by the notification topic OCID.""")
+@cli_util.option('--notification-type', type=custom_types.CliCaseInsensitiveChoice(["CAPACITY_AVAILABLE", "DELIVERY_SCHEDULE_UPDATES", "DEMAND_SIGNAL_ITEM_UPDATES", "DEMAND_SIGNAL_UPDATES"]), help=u"""Filter notification configurations by the notification type.""")
+@cli_util.option('--lifecycle-state', type=custom_types.CliCaseInsensitiveChoice(["ACTIVE", "CREATING", "DELETED"]), help=u"""Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.""")
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["timeCreated", "timeUpdated"]), help=u"""The field to sort by. Defaults to timeCreated. The default sort order for either timestamp is DESC, newest first.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalNotificationConfCollection'})
+@cli_util.wrap_exceptions
+def list_occm_demand_signal_notification_confs(ctx, from_json, all_pages, page_size, compartment_id, topic_id, notification_type, lifecycle_state, limit, page, sort_order, sort_by):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    kwargs = {}
+    if topic_id is not None:
+        kwargs['topic_id'] = topic_id
+    if notification_type is not None:
+        kwargs['notification_type'] = notification_type
+    if lifecycle_state is not None:
+        kwargs['lifecycle_state'] = lifecycle_state
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_occm_demand_signal_notification_confs,
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_occm_demand_signal_notification_confs,
+            limit,
+            page_size,
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    else:
+        result = client.list_occm_demand_signal_notification_confs(
+            compartment_id=compartment_id,
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
 @occm_demand_signal_group.command(name=cli_util.override('demand_signal.list_occm_demand_signals.command_name', 'list'), help=u"""This GET call is used to list all demand signals within the compartment passed as a query parameter. \n[Command Reference](listOccmDemandSignals)""")
 @cli_util.option('--compartment-id', required=True, help=u"""The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.""")
 @cli_util.option('--id', help=u"""A query parameter to filter the list of demand signals based on it's OCID.""")
-@cli_util.option('--lifecycle-details', help=u"""A query parameter to filter the list of demand signals based on its state.""")
+@cli_util.option('--lifecycle-details', help=u"""Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.""")
 @cli_util.option('--display-name', help=u"""A filter to return only the resources that match the entire display name. The match is not case sensitive.""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from `opc-next-page` header field of a previous response.""")
@@ -641,6 +1384,64 @@ def list_occm_demand_signals(ctx, from_json, all_pages, page_size, compartment_i
             compartment_id=compartment_id,
             **kwargs
         )
+    cli_util.render_response(result, ctx)
+
+
+@occm_capacity_move_request_group.command(name=cli_util.override('demand_signal.request_occm_capacity_move.command_name', 'request-capacity-move'), help=u"""Synchronously create a durable movement instruction for a positive quantity against one existing demand signal item. Atomically persist the immutable instruction, protected claim and recoverable dispatch intent before returning 201. Reconstruct the original creation response from immutable saved facts for equivalent retries. The instruction is fully created and immediately readable through GetOccmCapacityMoveRequest when the response is returned. Return its complete resource representation and absolute resource URI in Location and Content-Location. Creation does not wait for partner acceptance or physical movement, which are subsequent business lifecycle transitions. Use the handover SLA defined in the existing allocation tables. Track business progress using capacityMoveRequestId and the instruction GET API. At admission, recompute the authoritative item-level requestableQuantity using current eligibility, expiry and every saved outstanding claim, including claims awaiting CCMS attribution. Check requestedQuantity against that value and protect it in the same transaction as instruction creation. Raw holdingQuantity totals and only the known delivery requestable totals are not admission limits. Reject excessive requests in full without creating a request or clipping quantity. Saving the claim immediately contributes to the item's pendingSupplyQuantity and reduces its requestableQuantity, before partner acceptance. Other unclaimed item capacity remains requestable. Same-token equivalent retries return the original 201 response, resource representation, resource URI, ETag, ID and creation time; changed instructions conflict. Echo the current opc-request-id for each attempt. Never release protection on timeout or uncertain outcomes. Persisted ownership and the operation's authorization are required. Return every response field, using JSON null for unknown optional values. The client cannot choose schedules, PORs, destination overrides or dates. \n[Command Reference](requestOccmCapacityMove)""")
+@cli_util.option('--ds-item-id', required=True, help=u"""The OCID of the demand signal item.""")
+@cli_util.option('--requested-quantity', required=True, type=click.INT, help=u"""The exact positive quantity to move. Requests exceeding eligible capacity are rejected in full rather than reduced.""")
+@cli_util.option('--if-match', help=u"""Optional strong ETag from GetOccmDemandSignalItem covering the unchanged demand signal item representation. This ETag does not represent fulfillment availability. A stale new submission fails with NoEtagMatch. Revalidate current eligible holding quantity and protected claims atomically at admission, whether or not this header is supplied. Resolve equivalent retry identity before applying a new admission precondition, with current authorization rechecked.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'OccmCapacityMoveRequest'})
+@cli_util.wrap_exceptions
+def request_occm_capacity_move(ctx, from_json, ds_item_id, requested_quantity, if_match):
+
+    if isinstance(ds_item_id, six.string_types) and len(ds_item_id.strip()) == 0:
+        raise click.UsageError('Parameter --ds-item-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['requestedQuantity'] = requested_quantity
+
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.request_occm_capacity_move(
+        occm_demand_signal_item_id=ds_item_id,
+        request_occm_capacity_move_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@test_notification_group.command(name=cli_util.override('demand_signal.send_test_notification.command_name', 'send'), help=u"""Sends a test notification to the destination topic saved in the specified notification configuration. Requires CONTROL_CENTER_DEMAND_SIGNAL_NOTIFICATION_CONF_READ in the configuration's saved compartmentId. Reads the saved configuration without modifying it; sending a test notification does not require UPDATE permission. Resolve ownership internally and check READ against that saved owner. Derive the target-tenancyId header from the same saved owner. Request-supplied compartment or topic values do not change the authorization scope. A missing configuration or unresolvable owner returns NotAuthorizedOrNotFound. Publishing to the configured ONS topic is a downstream service operation, not a cross-tenancy grant to the caller. \n[Command Reference](sendTestNotification)""")
+@cli_util.option('--occm-demand-signal-notification-conf-id', required=True, help=u"""Notification configuration OCID""")
+@cli_util.option('--message', help=u"""The message to send to the configured topic. When omitted, sends \"This is a test notification.\"""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'capacity_management', 'class': 'TestNotification'})
+@cli_util.wrap_exceptions
+def send_test_notification(ctx, from_json, occm_demand_signal_notification_conf_id, message):
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['occmDemandSignalNotificationConfId'] = occm_demand_signal_notification_conf_id
+
+    if message is not None:
+        _details['message'] = message
+
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.send_test_notification(
+        send_test_notification_details=_details,
+        **kwargs
+    )
     cli_util.render_response(result, ctx)
 
 
@@ -808,6 +1609,94 @@ def update_occm_demand_signal_item(ctx, from_json, force, wait_for_state, max_wa
 
                 click.echo('Action completed. Waiting until the resource has entered state: {}'.format(wait_for_state), file=sys.stderr)
                 result = oci.wait_until(client, client.get_occm_demand_signal_item(result.data.id), 'lifecycle_state', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the resource entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for resource to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the resource to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@occm_demand_signal_notification_conf_group.command(name=cli_util.override('demand_signal.update_occm_demand_signal_notification_conf.command_name', 'update'), help=u"""This is a PUT API which shall be used to update the metadata of the demand signal notification configuration. Authorize against the saved compartmentId. The owning compartment or tenancy is immutable. Updating the destination topic does not change ownership. \n[Command Reference](updateOccmDemandSignalNotificationConf)""")
+@cli_util.option('--occm-demand-signal-notification-conf-id', required=True, help=u"""The OCID of the demand signal notification configuration.""")
+@cli_util.option('--region-parameterconflict', help=u"""Use this field to update customer topic region in the demand signal notification configuration.""")
+@cli_util.option('--topic-id', help=u"""Use this field to update customer topic id in demand signal notification configuration.""")
+@cli_util.option('--topic-compartment-id', help=u"""The OCID of the compartment containing the destination ONS topic. Updating this field changes the topic reference, not the configuration's owning tenancy.""")
+@cli_util.option('--notification-type', help=u"""Use this field to update notification type of the demand signal notification configuration
+
+Notification type
+
+CAPACITY_AVAILABLE -> Notification about capacity availability changes DELIVERY_SCHEDULE_UPDATES -> Notification about delivery schedule updates DEMAND_SIGNAL_ITEM_UPDATES -> Notifications about demand signal item updates DEMAND_SIGNAL_UPDATES -> Notifications about demand signal updates""")
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{\"bar-key\": \"value\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{\"foo-namespace\": {\"bar-key\": \"value\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACTIVE", "CREATING", "DELETED"]), multiple=True, help="""This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACTIVE --wait-for-state DELETED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the resource to reach the lifecycle state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the resource has reached the lifecycle state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'capacity_management', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'capacity_management', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'capacity_management', 'class': 'OccmDemandSignalNotificationConf'})
+@cli_util.wrap_exceptions
+def update_occm_demand_signal_notification_conf(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, occm_demand_signal_notification_conf_id, region_parameterconflict, topic_id, topic_compartment_id, notification_type, freeform_tags, defined_tags, if_match):
+
+    if isinstance(occm_demand_signal_notification_conf_id, six.string_types) and len(occm_demand_signal_notification_conf_id.strip()) == 0:
+        raise click.UsageError('Parameter --occm-demand-signal-notification-conf-id cannot be whitespace or empty string')
+    if not force:
+        if freeform_tags or defined_tags:
+            if not click.confirm("WARNING: Updates to freeform-tags and defined-tags will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+
+    if region_parameterconflict is not None:
+        _details['region'] = region_parameterconflict
+
+    if topic_id is not None:
+        _details['topicId'] = topic_id
+
+    if topic_compartment_id is not None:
+        _details['topicCompartmentId'] = topic_compartment_id
+
+    if notification_type is not None:
+        _details['notificationType'] = notification_type
+
+    if freeform_tags is not None:
+        _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
+
+    if defined_tags is not None:
+        _details['definedTags'] = cli_util.parse_json_parameter("defined_tags", defined_tags)
+
+    client = cli_util.build_client('capacity_management', 'demand_signal', ctx)
+    result = client.update_occm_demand_signal_notification_conf(
+        occm_demand_signal_notification_conf_id=occm_demand_signal_notification_conf_id,
+        update_occm_demand_signal_notification_conf_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_occm_demand_signal_notification_conf') and callable(getattr(client, 'get_occm_demand_signal_notification_conf')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+
+                click.echo('Action completed. Waiting until the resource has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_occm_demand_signal_notification_conf(result.data.id), 'lifecycle_state', wait_for_state, **wait_period_kwargs)
             except oci.exceptions.MaximumWaitTimeExceeded as e:
                 # If we fail, we should show an error, but we should still provide the information to the customer
                 click.echo('Failed to wait until the resource entered the specified state. Outputting last known resource state', file=sys.stderr)

@@ -6,6 +6,121 @@ All notable changes to this project will be documented in this file.
 
 The format is based on `Keep a Changelog <http://keepachangelog.com/>`__.
 
+3.99.0 - 2026-12-15
+===================
+
+Added
+~~~~~
+
+* Capacity Management service
+
+  * Support for new demand signal commands
+
+    * ``oci capacity-management demand-signal customer-group-config get``
+    * ``oci capacity-management demand-signal notification-config create``
+    * ``oci capacity-management demand-signal notification-config delete``
+    * ``oci capacity-management demand-signal notification-config get``
+    * ``oci capacity-management demand-signal notification-config list``
+    * ``oci capacity-management demand-signal notification-config update``
+    * ``oci capacity-management demand-signal occm-capacity-move-request get``
+    * ``oci capacity-management demand-signal occm-capacity-move-request request-capacity-move``
+    * ``oci capacity-management demand-signal occm-capacity-move-request-collection list``
+    * ``oci capacity-management demand-signal occm-demand-signal-delivery-fulfillment get``
+    * ``oci capacity-management demand-signal occm-demand-signal-delivery-fulfillment-collection list``
+    * ``oci capacity-management demand-signal occm-demand-signal-delivery-holding-availability-collection list``
+    * ``oci capacity-management demand-signal occm-demand-signal-delivery-resource-collection list``
+    * ``oci capacity-management demand-signal occm-demand-signal-item-fulfillment get``
+    * ``oci capacity-management demand-signal occm-demand-signal-item-fulfillment-collection list``
+    * ``oci capacity-management demand-signal test-notification send``
+
+  * Support for the new optional ``--config`` parameter
+
+    * ``oci capacity-management occ-customer-group create --config``
+    * ``oci capacity-management occ-customer-group update --config``
+
+* Support for a new optional parameter ``--opc-genai-preferred-routing-regions`` for specifying preferred regions on inference requests in the Generative AI Interface service
+
+  * ``oci generative-ai-inference apply-guardrails-result apply-guardrails --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference apply-guardrails-result apply-guardrails-guardrails-image-input --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference apply-guardrails-result apply-guardrails-guardrails-text-input --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference chat-result chat --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference chat-result chat-cohere-chat-request --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference chat-result chat-cohere-chat-request-v2 --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference chat-result chat-dedicated-serving-mode --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference chat-result chat-generic-chat-request --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference chat-result chat-on-demand-serving-mode --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference embed-text-result embed-text --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference rerank-text-result rerank-text --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference rerank-text-result rerank-text-dedicated-serving-mode --opc-genai-preferred-routing-regions``
+  * ``oci generative-ai-inference rerank-text-result rerank-text-on-demand-serving-mode --opc-genai-preferred-routing-regions``
+
+* Java Management Service
+
+  * Support for managing application labels, including assignment, unassignment, import and export
+
+    * ``oci jms label``
+
+  * Support for a new optional parameter ``--labels-contains`` for filtering application usage by labels
+
+    * ``oci jms application-usage summarize --labels-contains``
+    * ``oci jms deployed-application-usage summarize --labels-contains``
+    * ``oci jms application-installation-usage-summary summarize-application-installation-usage --labels-contains``
+    * ``oci jms deployed-application-installation-usage-summary summarize-deployed-application-installation-usage --labels-contains``
+
+  * Support for scheduled data exports and enhanced fleet data export configuration
+
+    * ``oci jms task-schedule create-task-schedule-export-data-task-details``
+    * ``oci jms task-schedule update-task-schedule-export-data-task-details``
+
+  * Support for a new optional parameter ``--work-request-id`` for filtering analysis results by work request
+
+    * ``oci jms crypto-analysis-result list --work-request-id``
+    * ``oci jms java-migration-analysis-result list --work-request-id``
+    * ``oci jms performance-tuning-analysis-result list --work-request-id``
+
+* Support for a new optional parameter ``--logging-config`` for configuring cluster and pipeline service logging in OCI Search in the OpenSearch service
+
+  * ``oci opensearch cluster create --logging-config``
+  * ``oci opensearch cluster update --logging-config``
+  * ``oci opensearch pipeline create --logging-config``
+  * ``oci opensearch pipeline update --logging-config``
+
+* Support for IPv6 dual stack endpoints in OCI Cache Service
+
+* Usage service
+
+  * Support for new optional parameters ``-output-options``, ``--report-type`` and ``--time-schedule-ended``
+
+    * ``oci usage-api schedule create --output-options --report-type --time-schedule-ended``
+    * ``oci usage-api schedule update --output-options --report-type --time-schedule-ended``
+
+  * Support for a new optional parameter ``--invoice-id`` for filtering and grouping usage by invoice ID
+
+    * ``oci usage-api schedule create --invoice-id``
+
+* Support for a new optional parameter ``--service-lb-subnet-sets`` Portable Subnet Selection for Public and Private Kubernetes Load Balancers in the Kubernetes Engine service
+
+  * ``oci ce cluster create --service-lb-subnet-sets``
+
+* Support for lists the supported release versions in the Exadata Fleet Update service
+
+  * ``oci fleet-software-update release-version list``
+
+Changed
+~~~~~~~
+
+* [BREAKING] Removed internal-only demand signal commands in the Capacity Management service
+
+  * ``oci capacity-management internal-demand-signal``
+  * ``oci capacity-management occ-availability-catalog-collection list-internal``
+  * ``oci capacity-management occ-capacity-request patch-internal``
+  * ``oci capacity-management occ-capacity-request update-internal``
+  * ``oci capacity-management occ-capacity-request-collection list-internal``
+  * ``oci capacity-management occ-handover-resource-block-collection list-internal``
+  * ``oci capacity-management occ-handover-resource-block-detail-collection list-internal``
+  * ``oci capacity-management occ-overview-collection list-internal-namespace-occ-overviews``
+
+
 3.98.0 - 2026-12-08
 ===================
 

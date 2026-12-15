@@ -5,7 +5,7 @@
 from .pooled_multipart_object_assembler import PooledMultipartObjectAssembler
 from .work_pool_task import WorkPoolTask
 from oci_cli import cli_util
-from oci.retry import RetryStrategyBuilder
+from oci.retry import NoneRetryStrategy, RetryStrategyBuilder
 
 
 # A task which prepares a multipart upload by:
@@ -44,17 +44,21 @@ class MultipartUploadProcessorTask(WorkPoolTask):
 
         ma.new_upload()
 
-        # max_attempts retries - with exponential sleep time and a max wait of 60 secs.
-        retry_strategy = RetryStrategyBuilder(retry_max_wait_between_calls_seconds=60).add_max_attempts(self.max_retries)\
-            .no_total_elapsed_time() \
-            .add_service_error_check() \
-            .get_retry_strategy()
+        # Each part gets its own attempt budget. The assembler reopens the part
+        # on every attempt; its underlying SDK request must not also retry.
+        if isinstance(self.object_storage_client.retry_strategy, NoneRetryStrategy):
+            retry_strategy = self.object_storage_client.retry_strategy
+        else:
+            retry_strategy = RetryStrategyBuilder(retry_max_wait_between_calls_seconds=60).add_max_attempts(self.max_retries)\
+                .no_total_elapsed_time() \
+                .add_service_error_check() \
+                .get_retry_strategy()
 
         ma.add_parts_from_file(self.file_path)
+        upload_kwargs = {'retry_strategy': retry_strategy}
         if self.multipart_part_completion_callback:
-            ma.upload(progress_callback=self.multipart_part_completion_callback)
-        else:
-            ma.upload(retry_strategy=retry_strategy)
+            upload_kwargs['progress_callback'] = self.multipart_part_completion_callback
+        ma.upload(**upload_kwargs)
         response = ma.commit()
 
         multipart_hash = cli_util.verify_checksum(self.file_path, no_multipart=False, ma=ma) if self.verify_checksum else None

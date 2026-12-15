@@ -5,7 +5,6 @@ from oci.object_storage import UploadManager
 
 from oci_cli import cli_util
 from .work_pool_task import WorkPoolTask
-from oci.retry import DEFAULT_RETRY_STRATEGY
 
 
 # A task which uploads a single empty object to Object Storage
@@ -32,6 +31,5 @@ class SingleEmptyObjectUploadTask(WorkPoolTask):
         return self._make_retrying_upload_stream_call(), multipart_hash
 
     def _make_retrying_upload_stream_call(self):
-        self.kwargs["retry_strategy"] = DEFAULT_RETRY_STRATEGY
         upload_manager = UploadManager(self.object_storage_client, allow_multipart_uploads=False)
         return upload_manager.upload_stream(self.namespace_name, self.bucket_name, self.object_name, self.input_stream, **self.kwargs)

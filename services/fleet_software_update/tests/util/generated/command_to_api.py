@@ -42,6 +42,7 @@ SDK_client_map = {
     "fleet_software_update.list_fsu_job_outputs": "oci.fleet_software_update.FleetSoftwareUpdateClient.list_fsu_job_outputs",
     "fleet_software_update.list_fsu_jobs": "oci.fleet_software_update.FleetSoftwareUpdateClient.list_fsu_jobs",
     "fleet_software_update.list_fsu_readiness_checks": "oci.fleet_software_update.FleetSoftwareUpdateClient.list_fsu_readiness_checks",
+    "fleet_software_update.list_release_versions": "oci.fleet_software_update.FleetSoftwareUpdateClient.list_release_versions",
     "fleet_software_update.list_work_request_errors": "oci.fleet_software_update.FleetSoftwareUpdateClient.list_work_request_errors",
     "fleet_software_update.list_work_request_logs": "oci.fleet_software_update.FleetSoftwareUpdateClient.list_work_request_logs",
     "fleet_software_update.list_work_requests": "oci.fleet_software_update.FleetSoftwareUpdateClient.list_work_requests",
