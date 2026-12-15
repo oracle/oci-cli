@@ -98,7 +98,12 @@ containerengine_cli.cluster_group.add_command(generate_token)
 @containerengine_cli.cluster_group.command(name=cli_util.override('create_cluster.command_name', 'create'),
                                            help="""Create a new cluster.""")
 @cli_util.option('--service-lb-subnet-ids', type=custom_types.CLI_COMPLEX_TYPE, help="""The two subnets\
- configured to host load balancers in a Kubernetes cluster.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+ configured to host load balancers in a Kubernetes cluster. Deprecated. Use --service-lb-subnet-sets instead.\
+ Cannot be specified with --service-lb-subnet-sets.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--service-lb-subnet-sets', type=custom_types.CLI_COMPLEX_TYPE, help="""Ordered default subnet selections for Kubernetes Service load balancers.\
+ Allows at most one PUBLIC item and one PRIVATE item. Each item contains a visibility and subnetIds,\
+ with one regional subnet or an ordered pair of AD-local subnets. Network Load Balancers use the first subnet.\
+ Cannot be specified with --service-lb-subnet-ids.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--dashboard-enabled', type=click.BOOL, help="""Select if you want to use the Kubernetes Dashboard to\
  deploy and troubleshoot containerized applications, and to manage Kubernetes resources. Default value is false.""")
 @cli_util.option('--tiller-enabled', type=click.BOOL, help="""Select if you want Tiller (the server portion of Helm)\
@@ -143,6 +148,7 @@ containerengine_cli.cluster_group.add_command(generate_token)
     {'defined-tags': {'module': 'container_engine', 'class': 'dict(str, dict(str, object))'},
      'freeform-tags': {'module': 'container_engine', 'class': 'dict(str, string)'},
      'service-lb-subnet-ids': {'module': 'container_engine', 'class': 'list[string]'},
+     'service-lb-subnet-sets': {'module': 'container_engine', 'class': 'list[LoadBalancerSubnetSetDetails]'},
      'endpoint-nsg-ids': {'module': 'container_engine', 'class': 'list[string]'},
      'endpoint-security-attributes': {'module': 'container_engine', 'class': 'dict(str, dict(str, object))'},
      'service-lb-defined-tags': {'module': 'container_engine', 'class': 'dict(str, dict(str, object))'},
@@ -160,6 +166,7 @@ containerengine_cli.cluster_group.add_command(generate_token)
     input_params_to_complex_types={'defined-tags': {'module': 'container_engine', 'class': 'dict(str, dict(str, object))'},
                                    'freeform-tags': {'module': 'container_engine', 'class': 'dict(str, string)'},
                                    'service-lb-subnet-ids': {'module': 'container_engine', 'class': 'list[string]'},
+                                   'service-lb-subnet-sets': {'module': 'container_engine', 'class': 'list[LoadBalancerSubnetSetDetails]'},
                                    'endpoint-nsg-ids': {'module': 'container_engine', 'class': 'list[string]'},
                                    'endpoint-security-attributes': {'module': 'container_engine', 'class': 'dict(str, dict(str, object))'},
                                    'service-lb-defined-tags': {'module': 'container_engine', 'class': 'dict(str, dict(str, object))'},
@@ -174,6 +181,9 @@ containerengine_cli.cluster_group.add_command(generate_token)
                                    'ip-families': {'module': 'container_engine', 'class': 'list[string]'}})
 @cli_util.wrap_exceptions
 def create_cluster(ctx, **kwargs):
+    if kwargs.get('service_lb_subnet_ids') is not None and kwargs.get('service_lb_subnet_sets') is not None:
+        raise click.UsageError('Cannot specify --service-lb-subnet-sets with --service-lb-subnet-ids')
+
     kwargs['options'] = {}
     if 'service_lb_subnet_ids' in kwargs and kwargs['service_lb_subnet_ids'] is not None:
         kwargs['options']['serviceLbSubnetIds'] = cli_util.parse_json_parameter("service_lb_subnet_ids", kwargs['service_lb_subnet_ids'])
@@ -297,6 +307,12 @@ def create_cluster(ctx, **kwargs):
             kwargs['options']['serviceLbConfig'] = {}
         kwargs['options']['serviceLbConfig']['definedTags'] = cli_util.parse_json_parameter("service_lb_defined_tags", kwargs['service_lb_defined_tags'])
     kwargs.pop('service_lb_defined_tags', None)
+
+    if 'service_lb_subnet_sets' in kwargs and kwargs['service_lb_subnet_sets'] is not None:
+        if 'serviceLbConfig' not in kwargs['options']:
+            kwargs['options']['serviceLbConfig'] = {}
+        kwargs['options']['serviceLbConfig']['loadBalancerSubnetSets'] = cli_util.parse_json_parameter("service_lb_subnet_sets", kwargs['service_lb_subnet_sets'])
+    kwargs.pop('service_lb_subnet_sets', None)
 
     if kwargs.get('endpoint_nsg_ids') and not kwargs.get('endpoint_subnet_id'):
         raise click.UsageError(

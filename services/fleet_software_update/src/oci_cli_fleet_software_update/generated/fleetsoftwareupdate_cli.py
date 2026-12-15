@@ -53,6 +53,12 @@ def fsu_readiness_check_group():
     pass
 
 
+@click.command(cli_util.override('fleet_software_update.release_version_summary_group.command_name', 'release-version-summary'), cls=CommandGroupWithAlias, help="""Customer-facing release version catalog entry.""")
+@cli_util.help_option_group
+def release_version_summary_group():
+    pass
+
+
 @click.command(cli_util.override('fleet_software_update.fsu_action_group.command_name', 'fsu-action'), cls=CommandGroupWithAlias, help="""Exadata Fleet Update Action resource details.""")
 @cli_util.help_option_group
 def fsu_action_group():
@@ -136,6 +142,7 @@ fleet_software_update_root_group.add_command(fsu_job_summary_group)
 fleet_software_update_root_group.add_command(target_summary_collection_group)
 fleet_software_update_root_group.add_command(fsu_cycle_group)
 fleet_software_update_root_group.add_command(fsu_readiness_check_group)
+fleet_software_update_root_group.add_command(release_version_summary_group)
 fleet_software_update_root_group.add_command(fsu_action_group)
 fleet_software_update_root_group.add_command(fsu_job_output_summary_group)
 fleet_software_update_root_group.add_command(fsu_cycle_summary_group)
@@ -3477,6 +3484,57 @@ def list_fsu_readiness_checks(ctx, from_json, all_pages, page_size, compartment_
     else:
         result = client.list_fsu_readiness_checks(
             compartment_id=compartment_id,
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
+@release_version_summary_group.command(name=cli_util.override('fleet_software_update.list_release_versions.command_name', 'list-release-versions'), help=u"""Lists release version tokens. \n[Command Reference](listReleaseVersions)""")
+@cli_util.option('--version-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["EXADATA_RELEASE_VERSION"]), help=u"""Release version category to return.""")
+@cli_util.option('--major-family', help=u"""A filter to return only release versions that belong to the specified major version family.""")
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from the `opc-next-page` header field of a previous response.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'fleet_software_update', 'class': 'ReleaseVersionCollection'})
+@cli_util.wrap_exceptions
+def list_release_versions(ctx, from_json, all_pages, page_size, version_type, major_family, limit, page):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    kwargs = {}
+    if major_family is not None:
+        kwargs['major_family'] = major_family
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('fleet_software_update', 'fleet_software_update', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_release_versions,
+            version_type=version_type,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_release_versions,
+            limit,
+            page_size,
+            version_type=version_type,
+            **kwargs
+        )
+    else:
+        result = client.list_release_versions(
+            version_type=version_type,
             **kwargs
         )
     cli_util.render_response(result, ctx)

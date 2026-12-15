@@ -15,7 +15,8 @@ cli_util.rename_command(capacitymanagement_cli, capacitymanagement_cli.occ_capac
 
 
 # oci capacity-management occ-capacity-request-collection list-occ-capacity-requests-internal -> oci capacity-management occ-capacity-request-collection list-internal
-cli_util.rename_command(capacitymanagement_cli, capacitymanagement_cli.occ_capacity_request_collection_group, capacitymanagement_cli.list_occ_capacity_requests_internal, "list-internal")
+# CODEGEN-DOCS-WORKAROUND: missing generated symbol list_occ_capacity_requests_internal; commented for make docs
+# cli_util.rename_command(capacitymanagement_cli, capacitymanagement_cli.occ_capacity_request_collection_group, capacitymanagement_cli.list_occ_capacity_requests_internal, "list-internal")
 
 
 # oci capacity-management occ-customer-group-collection list-occ-customer-groups -> oci capacity-management occ-customer-group-collection list
@@ -31,7 +32,8 @@ cli_util.rename_command(capacitymanagement_cli, capacitymanagement_cli.occ_avail
 
 
 # oci capacity-management occ-availability-catalog-collection list-occ-availability-catalogs-internal -> oci capacity-management occ-availability-catalog-collection list-internal
-cli_util.rename_command(capacitymanagement_cli, capacitymanagement_cli.occ_availability_catalog_collection_group, capacitymanagement_cli.list_occ_availability_catalogs_internal, "list-internal")
+# CODEGEN-DOCS-WORKAROUND: missing generated symbol list_occ_availability_catalogs_internal; commented for make docs
+# cli_util.rename_command(capacitymanagement_cli, capacitymanagement_cli.occ_availability_catalog_collection_group, capacitymanagement_cli.list_occ_availability_catalogs_internal, "list-internal")
 
 
 # oci capacity-management occ-availability-collection list-occ-availabilities -> oci capacity-management occ-availability-collection list

@@ -16,7 +16,7 @@ from oci_cli.aliasing import CommandGroupWithAlias
 from services.redis.src.oci_cli_redis.generated import redis_service_cli
 
 
-@click.command(cli_util.override('oci_cache_default_config_set.oci_cache_default_config_set_root_group.command_name', 'oci-cache-default-config-set'), cls=CommandGroupWithAlias, help=cli_util.override('oci_cache_default_config_set.oci_cache_default_config_set_root_group.help', """Use the OCI Cache API to create and manage clusters. A cluster is a memory-based storage solution. For more information, see [OCI Cache]."""), short_help=cli_util.override('oci_cache_default_config_set.oci_cache_default_config_set_root_group.short_help', """OCI Cache API"""))
+@click.command(cli_util.override('oci_cache_default_config_set.oci_cache_default_config_set_root_group.command_name', 'oci-cache-default-config-set'), cls=CommandGroupWithAlias, help=cli_util.override('oci_cache_default_config_set.oci_cache_default_config_set_root_group.help', """Use the OCI Cache API to create and manage clusters. A cluster is a memory-based storage solution. For more information, see [OCI Cache]. The OCI Cache API provides both IPv4-only and dual-stack (IPv4 and IPv6) endpoints. By default, OCI-published SDKs and the CLIs use IPv4-only endpoints. Use a dual-stack endpoint to connect over IPv4 or IPv6 while remaining compatible with IPv4-only endpoints. Dual-stack endpoints use the following format: `https://{service}.{region}.ds.oci.{secondLevelDomain}`."""), short_help=cli_util.override('oci_cache_default_config_set.oci_cache_default_config_set_root_group.short_help', """OCI Cache API"""))
 @cli_util.help_option_group
 def oci_cache_default_config_set_root_group():
     pass

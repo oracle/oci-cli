@@ -93,14 +93,17 @@ generative_ai_inference_root_group.add_command(chat_result_group)
 
 This option is a JSON list with items of type GuardrailsInput.  For documentation on GuardrailsInput please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/generativeaiinference/20231130/datatypes/GuardrailsInput.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--guardrail-version-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'input': {'module': 'generative_ai_inference', 'class': 'GuardrailsInput'}, 'multimodal-input': {'module': 'generative_ai_inference', 'class': 'list[GuardrailsInput]'}, 'guardrail-configs': {'module': 'generative_ai_inference', 'class': 'GuardrailConfigs'}, 'guardrail-version-config': {'module': 'generative_ai_inference', 'class': 'GuardrailVersionConfig'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'input': {'module': 'generative_ai_inference', 'class': 'GuardrailsInput'}, 'multimodal-input': {'module': 'generative_ai_inference', 'class': 'list[GuardrailsInput]'}, 'guardrail-configs': {'module': 'generative_ai_inference', 'class': 'GuardrailConfigs'}, 'guardrail-version-config': {'module': 'generative_ai_inference', 'class': 'GuardrailVersionConfig'}}, output_type={'module': 'generative_ai_inference', 'class': 'ApplyGuardrailsResult'})
 @cli_util.wrap_exceptions
-def apply_guardrails(ctx, from_json, guardrail_configs, compartment_id, input, multimodal_input, guardrail_version_config):
+def apply_guardrails(ctx, from_json, guardrail_configs, compartment_id, input, multimodal_input, guardrail_version_config, opc_genai_preferred_routing_regions):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -131,6 +134,7 @@ def apply_guardrails(ctx, from_json, guardrail_configs, compartment_id, input, m
 
 This option is a JSON list with items of type GuardrailsInput.  For documentation on GuardrailsInput please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/generativeaiinference/20231130/datatypes/GuardrailsInput.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--guardrail-version-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @cli_util.option('--input-content', help=u"""The actual input data.""")
 @cli_util.option('--input-language-code', help=u"""The language code of the input text. example - en | es | en-US | zh-CN""")
 @json_skeleton_utils.get_cli_json_input_option({'multimodal-input': {'module': 'generative_ai_inference', 'class': 'list[GuardrailsInput]'}, 'guardrail-configs': {'module': 'generative_ai_inference', 'class': 'GuardrailConfigs'}, 'guardrail-version-config': {'module': 'generative_ai_inference', 'class': 'GuardrailVersionConfig'}})
@@ -138,9 +142,11 @@ This option is a JSON list with items of type GuardrailsInput.  For documentatio
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'multimodal-input': {'module': 'generative_ai_inference', 'class': 'list[GuardrailsInput]'}, 'guardrail-configs': {'module': 'generative_ai_inference', 'class': 'GuardrailConfigs'}, 'guardrail-version-config': {'module': 'generative_ai_inference', 'class': 'GuardrailVersionConfig'}}, output_type={'module': 'generative_ai_inference', 'class': 'ApplyGuardrailsResult'})
 @cli_util.wrap_exceptions
-def apply_guardrails_guardrails_text_input(ctx, from_json, guardrail_configs, compartment_id, multimodal_input, guardrail_version_config, input_content, input_language_code):
+def apply_guardrails_guardrails_text_input(ctx, from_json, guardrail_configs, compartment_id, multimodal_input, guardrail_version_config, opc_genai_preferred_routing_regions, input_content, input_language_code):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -177,15 +183,18 @@ def apply_guardrails_guardrails_text_input(ctx, from_json, guardrail_configs, co
 
 This option is a JSON list with items of type GuardrailsInput.  For documentation on GuardrailsInput please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/generativeaiinference/20231130/datatypes/GuardrailsInput.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--guardrail-version-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @cli_util.option('--input-image-url', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @json_skeleton_utils.get_cli_json_input_option({'multimodal-input': {'module': 'generative_ai_inference', 'class': 'list[GuardrailsInput]'}, 'guardrail-configs': {'module': 'generative_ai_inference', 'class': 'GuardrailConfigs'}, 'guardrail-version-config': {'module': 'generative_ai_inference', 'class': 'GuardrailVersionConfig'}, 'input-image-url': {'module': 'generative_ai_inference', 'class': 'GuardrailsImageUrl'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'multimodal-input': {'module': 'generative_ai_inference', 'class': 'list[GuardrailsInput]'}, 'guardrail-configs': {'module': 'generative_ai_inference', 'class': 'GuardrailConfigs'}, 'guardrail-version-config': {'module': 'generative_ai_inference', 'class': 'GuardrailVersionConfig'}, 'input-image-url': {'module': 'generative_ai_inference', 'class': 'GuardrailsImageUrl'}}, output_type={'module': 'generative_ai_inference', 'class': 'ApplyGuardrailsResult'})
 @cli_util.wrap_exceptions
-def apply_guardrails_guardrails_image_input(ctx, from_json, guardrail_configs, compartment_id, multimodal_input, guardrail_version_config, input_image_url):
+def apply_guardrails_guardrails_image_input(ctx, from_json, guardrail_configs, compartment_id, multimodal_input, guardrail_version_config, opc_genai_preferred_routing_regions, input_image_url):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -217,16 +226,19 @@ def apply_guardrails_guardrails_image_input(ctx, from_json, guardrail_configs, c
 @cli_util.option('--serving-mode', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--chat-request', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--opc-guardrail-metadata', help=u"""Optional JSON metadata used to select a Guardrails system version, for example `{\"guardrailVersion\":\"1.1.2\"}`.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}, 'chat-request': {'module': 'generative_ai_inference', 'class': 'BaseChatRequest'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}, 'chat-request': {'module': 'generative_ai_inference', 'class': 'BaseChatRequest'}}, output_type={'module': 'generative_ai_inference', 'class': 'ChatResult'})
 @cli_util.wrap_exceptions
-def chat(ctx, from_json, compartment_id, serving_mode, chat_request, opc_guardrail_metadata):
+def chat(ctx, from_json, compartment_id, serving_mode, chat_request, opc_guardrail_metadata, opc_genai_preferred_routing_regions):
 
     kwargs = {}
     if opc_guardrail_metadata is not None:
         kwargs['opc_guardrail_metadata'] = opc_guardrail_metadata
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -247,16 +259,19 @@ def chat(ctx, from_json, compartment_id, serving_mode, chat_request, opc_guardra
 @cli_util.option('--chat-request', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--serving-mode-endpoint-id', required=True, help=u"""The OCID of the endpoint to use.""")
 @cli_util.option('--opc-guardrail-metadata', help=u"""Optional JSON metadata used to select a Guardrails system version, for example `{\"guardrailVersion\":\"1.1.2\"}`.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'chat-request': {'module': 'generative_ai_inference', 'class': 'BaseChatRequest'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'chat-request': {'module': 'generative_ai_inference', 'class': 'BaseChatRequest'}}, output_type={'module': 'generative_ai_inference', 'class': 'ChatResult'})
 @cli_util.wrap_exceptions
-def chat_dedicated_serving_mode(ctx, from_json, compartment_id, chat_request, serving_mode_endpoint_id, opc_guardrail_metadata):
+def chat_dedicated_serving_mode(ctx, from_json, compartment_id, chat_request, serving_mode_endpoint_id, opc_guardrail_metadata, opc_genai_preferred_routing_regions):
 
     kwargs = {}
     if opc_guardrail_metadata is not None:
         kwargs['opc_guardrail_metadata'] = opc_guardrail_metadata
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -284,16 +299,19 @@ For Chat, EmbedText, and RerankText, a region-only routing profile requires `<ro
 
 Use a model-bound routing profile's OCID without a model suffix to select its stored model. A region-only profile without a model suffix, a model-bound profile with a model suffix, an empty suffix, and a suffix referencing another routing profile or a dedicated endpoint are invalid. The compound form is supported for Chat, EmbedText, and RerankText only; it does not enable unsupported API/model combinations or other operations using this serving mode. The profile's allowed regions constrain every execution attempt. Providing both a routing profile and the opc-genai-preferred-routing-regions header returns HTTP 400, even if their regions match. Existing profile READ and operation-specific model authorization still apply; the inference compartment is not replaced by the profile's compartment.""")
 @cli_util.option('--opc-guardrail-metadata', help=u"""Optional JSON metadata used to select a Guardrails system version, for example `{\"guardrailVersion\":\"1.1.2\"}`.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'chat-request': {'module': 'generative_ai_inference', 'class': 'BaseChatRequest'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'chat-request': {'module': 'generative_ai_inference', 'class': 'BaseChatRequest'}}, output_type={'module': 'generative_ai_inference', 'class': 'ChatResult'})
 @cli_util.wrap_exceptions
-def chat_on_demand_serving_mode(ctx, from_json, compartment_id, chat_request, serving_mode_model_id, opc_guardrail_metadata):
+def chat_on_demand_serving_mode(ctx, from_json, compartment_id, chat_request, serving_mode_model_id, opc_guardrail_metadata, opc_genai_preferred_routing_regions):
 
     kwargs = {}
     if opc_guardrail_metadata is not None:
         kwargs['opc_guardrail_metadata'] = opc_guardrail_metadata
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -317,6 +335,7 @@ def chat_on_demand_serving_mode(ctx, from_json, compartment_id, chat_request, se
 @cli_util.option('--serving-mode', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--chat-request-messages', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""A list of chat messages in chronological order, representing a conversation between the user and the model.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--opc-guardrail-metadata', help=u"""Optional JSON metadata used to select a Guardrails system version, for example `{\"guardrailVersion\":\"1.1.2\"}`.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @cli_util.option('--chat-request-documents', type=custom_types.CLI_COMPLEX_TYPE, help=u"""A list of relevant documents that the model can refer to for generating grounded responses to the user's requests. Some example keys that you can add to the dictionary are \"text\", \"author\", and \"date\". Keep the total word count of the strings in the dictionary to 300 words or less.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--chat-request-citation-options', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--chat-request-tools-choice', type=custom_types.CliCaseInsensitiveChoice(["REQUIRED", "NONE"]), help=u"""Used to control whether or not the model will be forced to use a tool when answering. When REQUIRED is specified, the model will be forced to use at least one of the user-defined tools, and the tools parameter must be passed in the request. When NONE is specified, the model will be forced not to use one of the specified tools, and give a direct response. If tool_choice isn\u2019t specified, then the model is free to choose whether to use the specified tools or not. Note:This parameter is only compatible with models Command-r7b and newer.""")
@@ -352,11 +371,13 @@ Similar to frequency penalty, a penalty is applied to previously present tokens,
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}, 'chat-request-messages': {'module': 'generative_ai_inference', 'class': 'list[CohereMessageV2]'}, 'chat-request-documents': {'module': 'generative_ai_inference', 'class': 'list[object]'}, 'chat-request-citation-options': {'module': 'generative_ai_inference', 'class': 'CitationOptionsV2'}, 'chat-request-tools': {'module': 'generative_ai_inference', 'class': 'list[CohereToolV2]'}, 'chat-request-thinking': {'module': 'generative_ai_inference', 'class': 'CohereThinkingV2'}, 'chat-request-response-format': {'module': 'generative_ai_inference', 'class': 'CohereResponseFormat'}, 'chat-request-stream-options': {'module': 'generative_ai_inference', 'class': 'StreamOptions'}, 'chat-request-stop-sequences': {'module': 'generative_ai_inference', 'class': 'list[string]'}}, output_type={'module': 'generative_ai_inference', 'class': 'ChatResult'})
 @cli_util.wrap_exceptions
-def chat_cohere_chat_request_v2(ctx, from_json, compartment_id, serving_mode, chat_request_messages, opc_guardrail_metadata, chat_request_documents, chat_request_citation_options, chat_request_tools_choice, chat_request_tools, chat_request_is_strict_tools_enabled, chat_request_is_log_probs_enabled, chat_request_thinking, chat_request_response_format, chat_request_is_search_queries_only, chat_request_stream_options, chat_request_is_stream, chat_request_max_tokens, chat_request_temperature, chat_request_top_k, chat_request_top_p, chat_request_frequency_penalty, chat_request_presence_penalty, chat_request_seed, chat_request_stop_sequences, chat_request_priority, chat_request_is_raw_prompting, chat_request_safety_mode):
+def chat_cohere_chat_request_v2(ctx, from_json, compartment_id, serving_mode, chat_request_messages, opc_guardrail_metadata, opc_genai_preferred_routing_regions, chat_request_documents, chat_request_citation_options, chat_request_tools_choice, chat_request_tools, chat_request_is_strict_tools_enabled, chat_request_is_log_probs_enabled, chat_request_thinking, chat_request_response_format, chat_request_is_search_queries_only, chat_request_stream_options, chat_request_is_stream, chat_request_max_tokens, chat_request_temperature, chat_request_top_k, chat_request_top_p, chat_request_frequency_penalty, chat_request_presence_penalty, chat_request_seed, chat_request_stop_sequences, chat_request_priority, chat_request_is_raw_prompting, chat_request_safety_mode):
 
     kwargs = {}
     if opc_guardrail_metadata is not None:
         kwargs['opc_guardrail_metadata'] = opc_guardrail_metadata
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -445,6 +466,7 @@ def chat_cohere_chat_request_v2(ctx, from_json, compartment_id, serving_mode, ch
 @cli_util.option('--compartment-id', required=True, help=u"""The OCID of compartment in which to call the Generative AI service to chat.""")
 @cli_util.option('--serving-mode', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--opc-guardrail-metadata', help=u"""Optional JSON metadata used to select a Guardrails system version, for example `{\"guardrailVersion\":\"1.1.2\"}`.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @cli_util.option('--chat-request-messages', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The series of messages in a chat request. Includes the previous messages in a conversation. Each message includes a role (`USER` or the `CHATBOT`) and content.
 
 This option is a JSON list with items of type Message.  For documentation on Message please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/generativeaiinference/20231130/datatypes/Message.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -494,11 +516,13 @@ This option is a JSON list with items of type ToolDefinition.  For documentation
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}, 'chat-request-messages': {'module': 'generative_ai_inference', 'class': 'list[Message]'}, 'chat-request-metadata': {'module': 'generative_ai_inference', 'class': 'object'}, 'chat-request-stream-options': {'module': 'generative_ai_inference', 'class': 'StreamOptions'}, 'chat-request-stop': {'module': 'generative_ai_inference', 'class': 'list[string]'}, 'chat-request-logit-bias': {'module': 'generative_ai_inference', 'class': 'object'}, 'chat-request-prediction': {'module': 'generative_ai_inference', 'class': 'Prediction'}, 'chat-request-response-format': {'module': 'generative_ai_inference', 'class': 'ResponseFormat'}, 'chat-request-tool-choice': {'module': 'generative_ai_inference', 'class': 'ToolChoice'}, 'chat-request-tools': {'module': 'generative_ai_inference', 'class': 'list[ToolDefinition]'}, 'chat-request-web-search-options': {'module': 'generative_ai_inference', 'class': 'WebSearchOptions'}}, output_type={'module': 'generative_ai_inference', 'class': 'ChatResult'})
 @cli_util.wrap_exceptions
-def chat_generic_chat_request(ctx, from_json, compartment_id, serving_mode, opc_guardrail_metadata, chat_request_messages, chat_request_reasoning_effort, chat_request_verbosity, chat_request_metadata, chat_request_is_stream, chat_request_stream_options, chat_request_num_generations, chat_request_seed, chat_request_is_echo, chat_request_top_k, chat_request_top_p, chat_request_temperature, chat_request_frequency_penalty, chat_request_presence_penalty, chat_request_stop, chat_request_log_probs, chat_request_max_tokens, chat_request_max_completion_tokens, chat_request_logit_bias, chat_request_prediction, chat_request_response_format, chat_request_tool_choice, chat_request_is_parallel_tool_calls, chat_request_tools, chat_request_web_search_options, chat_request_service_tier):
+def chat_generic_chat_request(ctx, from_json, compartment_id, serving_mode, opc_guardrail_metadata, opc_genai_preferred_routing_regions, chat_request_messages, chat_request_reasoning_effort, chat_request_verbosity, chat_request_metadata, chat_request_is_stream, chat_request_stream_options, chat_request_num_generations, chat_request_seed, chat_request_is_echo, chat_request_top_k, chat_request_top_p, chat_request_temperature, chat_request_frequency_penalty, chat_request_presence_penalty, chat_request_stop, chat_request_log_probs, chat_request_max_tokens, chat_request_max_completion_tokens, chat_request_logit_bias, chat_request_prediction, chat_request_response_format, chat_request_tool_choice, chat_request_is_parallel_tool_calls, chat_request_tools, chat_request_web_search_options, chat_request_service_tier):
 
     kwargs = {}
     if opc_guardrail_metadata is not None:
         kwargs['opc_guardrail_metadata'] = opc_guardrail_metadata
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -599,6 +623,7 @@ def chat_generic_chat_request(ctx, from_json, compartment_id, serving_mode, opc_
 @cli_util.option('--serving-mode', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--chat-request-message', required=True, help=u"""The text that the user inputs for the model to respond to.""")
 @cli_util.option('--opc-guardrail-metadata', help=u"""Optional JSON metadata used to select a Guardrails system version, for example `{\"guardrailVersion\":\"1.1.2\"}`.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @cli_util.option('--chat-request-chat-history', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of previous messages between the user and the model. The chat history gives the model context for responding to the user's inputs.
 
 This option is a JSON list with items of type CohereMessage.  For documentation on CohereMessage please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/generativeaiinference/20231130/datatypes/CohereMessage.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -644,11 +669,13 @@ This option is a JSON list with items of type CohereToolResult.  For documentati
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}, 'chat-request-chat-history': {'module': 'generative_ai_inference', 'class': 'list[CohereMessage]'}, 'chat-request-documents': {'module': 'generative_ai_inference', 'class': 'list[object]'}, 'chat-request-response-format': {'module': 'generative_ai_inference', 'class': 'CohereResponseFormat'}, 'chat-request-stream-options': {'module': 'generative_ai_inference', 'class': 'StreamOptions'}, 'chat-request-tools': {'module': 'generative_ai_inference', 'class': 'list[CohereTool]'}, 'chat-request-tool-results': {'module': 'generative_ai_inference', 'class': 'list[CohereToolResult]'}, 'chat-request-stop-sequences': {'module': 'generative_ai_inference', 'class': 'list[string]'}}, output_type={'module': 'generative_ai_inference', 'class': 'ChatResult'})
 @cli_util.wrap_exceptions
-def chat_cohere_chat_request(ctx, from_json, compartment_id, serving_mode, chat_request_message, opc_guardrail_metadata, chat_request_chat_history, chat_request_documents, chat_request_response_format, chat_request_is_search_queries_only, chat_request_preamble_override, chat_request_is_stream, chat_request_stream_options, chat_request_max_tokens, chat_request_max_input_tokens, chat_request_temperature, chat_request_top_k, chat_request_top_p, chat_request_prompt_truncation, chat_request_frequency_penalty, chat_request_presence_penalty, chat_request_seed, chat_request_is_echo, chat_request_tools, chat_request_tool_results, chat_request_is_force_single_step, chat_request_stop_sequences, chat_request_is_raw_prompting, chat_request_citation_quality, chat_request_safety_mode):
+def chat_cohere_chat_request(ctx, from_json, compartment_id, serving_mode, chat_request_message, opc_guardrail_metadata, opc_genai_preferred_routing_regions, chat_request_chat_history, chat_request_documents, chat_request_response_format, chat_request_is_search_queries_only, chat_request_preamble_override, chat_request_is_stream, chat_request_stream_options, chat_request_max_tokens, chat_request_max_input_tokens, chat_request_temperature, chat_request_top_k, chat_request_top_p, chat_request_prompt_truncation, chat_request_frequency_penalty, chat_request_presence_penalty, chat_request_seed, chat_request_is_echo, chat_request_tools, chat_request_tool_results, chat_request_is_force_single_step, chat_request_stop_sequences, chat_request_is_raw_prompting, chat_request_citation_quality, chat_request_safety_mode):
 
     kwargs = {}
     if opc_guardrail_metadata is not None:
         kwargs['opc_guardrail_metadata'] = opc_guardrail_metadata
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -753,14 +780,17 @@ This option is a JSON list with items of type EmbedContent.  For documentation o
 @cli_util.option('--output-dimensions', type=click.INT, help=u"""The number of dimensions of the output embedding. This is only available for embed-v4 and newer models. Possible values are 256, 512, 1024, and 1536.""")
 @cli_util.option('--truncate', type=custom_types.CliCaseInsensitiveChoice(["NONE", "START", "END"]), help=u"""For an input that's longer than the maximum token length, specifies which part of the input text will be truncated.""")
 @cli_util.option('--input-type', type=custom_types.CliCaseInsensitiveChoice(["SEARCH_DOCUMENT", "SEARCH_QUERY", "CLASSIFICATION", "CLUSTERING", "IMAGE"]), help=u"""Specifies the input type.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'inputs': {'module': 'generative_ai_inference', 'class': 'list[string]'}, 'embed-contents': {'module': 'generative_ai_inference', 'class': 'list[EmbedContent]'}, 'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'inputs': {'module': 'generative_ai_inference', 'class': 'list[string]'}, 'embed-contents': {'module': 'generative_ai_inference', 'class': 'list[EmbedContent]'}, 'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}}, output_type={'module': 'generative_ai_inference', 'class': 'EmbedTextResult'})
 @cli_util.wrap_exceptions
-def embed_text(ctx, from_json, serving_mode, compartment_id, inputs, embed_contents, is_echo, embedding_types, output_dimensions, truncate, input_type):
+def embed_text(ctx, from_json, serving_mode, compartment_id, inputs, embed_contents, is_echo, embedding_types, output_dimensions, truncate, input_type, opc_genai_preferred_routing_regions):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -810,14 +840,17 @@ This option is a JSON list with items of type EmbedContent.  For documentation o
 @cli_util.option('--output-dimensions', type=click.INT, help=u"""The number of dimensions of the output embedding. This is only available for embed-v4 and newer models. Possible values are 256, 512, 1024, and 1536.""")
 @cli_util.option('--truncate', type=custom_types.CliCaseInsensitiveChoice(["NONE", "START", "END"]), help=u"""For an input that's longer than the maximum token length, specifies which part of the input text will be truncated.""")
 @cli_util.option('--input-type', type=custom_types.CliCaseInsensitiveChoice(["SEARCH_DOCUMENT", "SEARCH_QUERY", "CLASSIFICATION", "CLUSTERING", "IMAGE"]), help=u"""Specifies the input type.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'inputs': {'module': 'generative_ai_inference', 'class': 'list[string]'}, 'embed-contents': {'module': 'generative_ai_inference', 'class': 'list[EmbedContent]'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'inputs': {'module': 'generative_ai_inference', 'class': 'list[string]'}, 'embed-contents': {'module': 'generative_ai_inference', 'class': 'list[EmbedContent]'}}, output_type={'module': 'generative_ai_inference', 'class': 'EmbedTextResult'})
 @cli_util.wrap_exceptions
-def embed_text_dedicated_serving_mode(ctx, from_json, compartment_id, serving_mode_endpoint_id, inputs, embed_contents, is_echo, embedding_types, output_dimensions, truncate, input_type):
+def embed_text_dedicated_serving_mode(ctx, from_json, compartment_id, serving_mode_endpoint_id, inputs, embed_contents, is_echo, embedding_types, output_dimensions, truncate, input_type, opc_genai_preferred_routing_regions):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -874,14 +907,17 @@ This option is a JSON list with items of type EmbedContent.  For documentation o
 @cli_util.option('--output-dimensions', type=click.INT, help=u"""The number of dimensions of the output embedding. This is only available for embed-v4 and newer models. Possible values are 256, 512, 1024, and 1536.""")
 @cli_util.option('--truncate', type=custom_types.CliCaseInsensitiveChoice(["NONE", "START", "END"]), help=u"""For an input that's longer than the maximum token length, specifies which part of the input text will be truncated.""")
 @cli_util.option('--input-type', type=custom_types.CliCaseInsensitiveChoice(["SEARCH_DOCUMENT", "SEARCH_QUERY", "CLASSIFICATION", "CLUSTERING", "IMAGE"]), help=u"""Specifies the input type.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'inputs': {'module': 'generative_ai_inference', 'class': 'list[string]'}, 'embed-contents': {'module': 'generative_ai_inference', 'class': 'list[EmbedContent]'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'inputs': {'module': 'generative_ai_inference', 'class': 'list[string]'}, 'embed-contents': {'module': 'generative_ai_inference', 'class': 'list[EmbedContent]'}}, output_type={'module': 'generative_ai_inference', 'class': 'EmbedTextResult'})
 @cli_util.wrap_exceptions
-def embed_text_on_demand_serving_mode(ctx, from_json, compartment_id, serving_mode_model_id, inputs, embed_contents, is_echo, embedding_types, output_dimensions, truncate, input_type):
+def embed_text_on_demand_serving_mode(ctx, from_json, compartment_id, serving_mode_model_id, inputs, embed_contents, is_echo, embedding_types, output_dimensions, truncate, input_type, opc_genai_preferred_routing_regions):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -1245,14 +1281,17 @@ Rerank assigns an index and a relevance score to each document, indicating which
 @cli_util.option('--is-echo', type=click.BOOL, help=u"""Whether or not to return the documents in the response.""")
 @cli_util.option('--max-chunks-per-document', type=click.INT, help=u"""The maximum number of chunks to produce internally from a document.""")
 @cli_util.option('--max-tokens-per-document', type=click.INT, help=u"""Used to truncate the long documents with the specified no of tokens.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}, 'documents': {'module': 'generative_ai_inference', 'class': 'list[string]'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'serving-mode': {'module': 'generative_ai_inference', 'class': 'ServingMode'}, 'documents': {'module': 'generative_ai_inference', 'class': 'list[string]'}}, output_type={'module': 'generative_ai_inference', 'class': 'RerankTextResult'})
 @cli_util.wrap_exceptions
-def rerank_text(ctx, from_json, input, compartment_id, serving_mode, documents, top_n, is_echo, max_chunks_per_document, max_tokens_per_document):
+def rerank_text(ctx, from_json, input, compartment_id, serving_mode, documents, top_n, is_echo, max_chunks_per_document, max_tokens_per_document, opc_genai_preferred_routing_regions):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -1292,14 +1331,17 @@ Rerank assigns an index and a relevance score to each document, indicating which
 @cli_util.option('--is-echo', type=click.BOOL, help=u"""Whether or not to return the documents in the response.""")
 @cli_util.option('--max-chunks-per-document', type=click.INT, help=u"""The maximum number of chunks to produce internally from a document.""")
 @cli_util.option('--max-tokens-per-document', type=click.INT, help=u"""Used to truncate the long documents with the specified no of tokens.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'documents': {'module': 'generative_ai_inference', 'class': 'list[string]'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'documents': {'module': 'generative_ai_inference', 'class': 'list[string]'}}, output_type={'module': 'generative_ai_inference', 'class': 'RerankTextResult'})
 @cli_util.wrap_exceptions
-def rerank_text_dedicated_serving_mode(ctx, from_json, input, compartment_id, documents, serving_mode_endpoint_id, top_n, is_echo, max_chunks_per_document, max_tokens_per_document):
+def rerank_text_dedicated_serving_mode(ctx, from_json, input, compartment_id, documents, serving_mode_endpoint_id, top_n, is_echo, max_chunks_per_document, max_tokens_per_document, opc_genai_preferred_routing_regions):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}
@@ -1346,14 +1388,17 @@ Use a model-bound routing profile's OCID without a model suffix to select its st
 @cli_util.option('--is-echo', type=click.BOOL, help=u"""Whether or not to return the documents in the response.""")
 @cli_util.option('--max-chunks-per-document', type=click.INT, help=u"""The maximum number of chunks to produce internally from a document.""")
 @cli_util.option('--max-tokens-per-document', type=click.INT, help=u"""Used to truncate the long documents with the specified no of tokens.""")
+@cli_util.option('--opc-genai-preferred-routing-regions', help=u"""A comma-separated, unordered set of OCI public region identifiers that restricts model execution to the listed regions. Generative AI selects an eligible execution region only from this set, and all retries remain within the set. List order and duplicate identifiers do not specify priority, weight, or failover order. If no listed region is eligible, the request returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry region. The entry region receives, validates, and coordinates the request even when it is not listed, but model inference executes only in an eligible listed region. If the header is omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain no more than 64 ASCII characters and must belong to the same realm as the entry region. Invalid values or repeated physical occurrences of the header return HTTP 400. The complete raw header value must contain only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked before splitting, trimming, normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header does not require additional signature coverage. Existing authentication and authorization requirements continue to apply.""")
 @json_skeleton_utils.get_cli_json_input_option({'documents': {'module': 'generative_ai_inference', 'class': 'list[string]'}})
 @cli_util.help_option
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'documents': {'module': 'generative_ai_inference', 'class': 'list[string]'}}, output_type={'module': 'generative_ai_inference', 'class': 'RerankTextResult'})
 @cli_util.wrap_exceptions
-def rerank_text_on_demand_serving_mode(ctx, from_json, input, compartment_id, documents, serving_mode_model_id, top_n, is_echo, max_chunks_per_document, max_tokens_per_document):
+def rerank_text_on_demand_serving_mode(ctx, from_json, input, compartment_id, documents, serving_mode_model_id, top_n, is_echo, max_chunks_per_document, max_tokens_per_document, opc_genai_preferred_routing_regions):
 
     kwargs = {}
+    if opc_genai_preferred_routing_regions is not None:
+        kwargs['opc_genai_preferred_routing_regions'] = opc_genai_preferred_routing_regions
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
 
     _details = {}

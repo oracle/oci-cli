@@ -8,7 +8,7 @@ from oci_cli import cli_util
 from oci_cli.aliasing import CommandGroupWithAlias
 
 
-@cli.command(cli_util.override('internal_demand_signal.capacity_management_service_group.command_name', 'capacity-management'), cls=CommandGroupWithAlias, help=cli_util.override('internal_demand_signal.capacity_management_service_group.help', """OCI Control Center (OCC) Capacity Management enables you to manage capacity requests in realms where OCI Control Center Capacity Management is available. For more information, see [OCI Control Center]."""), short_help=cli_util.override('internal_demand_signal.capacity_management_service_group.short_help', """OCI Control Center Capacity Management API"""))
+@cli.command(cli_util.override('demand_signal.capacity_management_service_group.command_name', 'capacity-management'), cls=CommandGroupWithAlias, help=cli_util.override('demand_signal.capacity_management_service_group.help', """OCI Control Center (OCC) Capacity Management enables you to manage capacity requests in realms where OCI Control Center Capacity Management is available. For more information, see [OCI Control Center]."""), short_help=cli_util.override('demand_signal.capacity_management_service_group.short_help', """OCI Control Center Capacity Management API"""))
 @cli_util.help_option_group
 def capacity_management_service_group():
     pass
