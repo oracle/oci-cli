@@ -438,3 +438,36 @@ class TestDataIntegration(unittest.TestCase):
     def test_update_task_update_task_from_rest_task(self):
         result = util.invoke_command(['data-integration', 'task', 'update_task_update_task_from_rest_task'])
         assert "Error: No such command 'update_task_update_task_from_rest_task'." in result.output
+
+    def test_create_and_update_connection_extended_lakehouse_rest_siebel(self):
+        import inspect
+        from unittest import mock
+        from services.data_integration.src.oci_cli_data_integration import dataintegration_cli_extended
+
+        create_fn = inspect.unwrap(dataintegration_cli_extended.create_connection_extended.callback)
+        update_fn = inspect.unwrap(dataintegration_cli_extended.update_connection_extended.callback)
+        all_keys = set(dataintegration_cli_extended.create_connection_args)
+        all_keys.update(dataintegration_cli_extended.update_connection_args)
+        base_kwargs = {k: 'val' for k in all_keys}
+        base_kwargs.update({
+            'username': 'admin',
+            'password': 'secret',
+            'connection_properties': '[]',
+        })
+        cases = [
+            ('ORACLE_LAKEHOUSE_CONNECTION', 'create_connection_create_connection_from_lake', 'update_connection_update_connection_from_lake'),
+            ('ORACLE_REST_BASIC_AUTH_CONNECTION', 'create_connection_create_connection_from_rest_basic_auth', 'update_connection_update_connection_from_rest_basic_auth'),
+            ('ORACLE_REST_NO_AUTH_CONNECTION', 'create_connection_create_connection_from_rest_no_auth', 'update_connection_update_connection_from_rest_no_auth'),
+            ('ORACLE_SIEBEL_CONNECTION', 'create_connection_create_connection_from_oracle_siebel', 'update_connection_update_connection_from_oracle_siebel'),
+        ]
+        for model_type, create_attr, update_attr in cases:
+            ctx = mock.MagicMock()
+            kwargs = dict(base_kwargs, model_type=model_type)
+            create_fn(ctx, **kwargs)
+            assert ctx.invoke.call_count == 1
+            assert ctx.invoke.call_args[0][0] is getattr(dataintegration_cli_extended.dataintegration_cli, create_attr)
+
+            ctx.reset_mock()
+            update_fn(ctx, **kwargs)
+            assert ctx.invoke.call_count == 1
+            assert ctx.invoke.call_args[0][0] is getattr(dataintegration_cli_extended.dataintegration_cli, update_attr)
