@@ -22,9 +22,9 @@ class WorkPool():
         # We always want to release the semaphore at the end so that subsequent
         # tasks can start work
         release_semaphore_callback = WorkPoolTaskCallback(self._sempahore.release)
-        work_pool_task.add_completion_callback(release_semaphore_callback)
 
         try:
+            work_pool_task.add_completion_callback(release_semaphore_callback)
             # If this pool is closed for further tasks then we need to release the acquired semaphore else we will run
             # into deadlocks when apply_async throws an exception
             return WorkPoolFuture(self._inner_pool.apply_async(work_pool_task.do_work))
