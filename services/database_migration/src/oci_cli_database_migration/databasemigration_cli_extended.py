@@ -390,8 +390,8 @@ def create_connection_create_oracle_connection_details_extended(ctx, **kwargs):
         # if --wallet is a file, else it should be a base64 encoded string.
         if os.path.exists(kwargs['wallet']) and os.path.isfile(kwargs['wallet']):
             try:
-                binary_wallet_file = open(kwargs['wallet'], 'rb')
-                kwargs['wallet'] = base64.b64encode(binary_wallet_file.read()).decode('utf-8')
+                with open(kwargs['wallet'], 'rb') as binary_wallet_file:
+                    kwargs['wallet'] = base64.b64encode(binary_wallet_file.read()).decode('utf-8')
             except Exception as e:
                 raise click.ClickException(str(e))
 
