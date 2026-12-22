@@ -67,10 +67,10 @@ queue_service_cli.queue_service_group.add_command(put_message_group)
 queue_service_cli.queue_service_group.add_command(updated_message_group)
 
 
-@get_message_group.command(name=cli_util.override('queue.delete_message.command_name', 'delete-message'), help=u"""Deletes the message represented by the receipt from the queue. You must use the [messages endpoint] to delete messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](deleteMessage)""")
+@get_message_group.command(name=cli_util.override('queue.delete_message.command_name', 'delete-message'), help=u"""Deletes the message represented by the receipt from the queue. For FIFO queues, the receipt identifies the message and its ordering channel; no channel selector is required. You must use the [messages endpoint] to delete messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](deleteMessage)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
 @cli_util.option('--message-receipt', required=True, help=u"""The receipt of the message retrieved from a GetMessages call.""")
-@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group.""")
+@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.""")
 @cli_util.confirm_delete_option
 @json_skeleton_utils.get_cli_json_input_option({})
 @cli_util.help_option
@@ -101,7 +101,7 @@ def delete_message(ctx, from_json, queue_id, message_receipt, consumer_group_id)
 @get_message_group.command(name=cli_util.override('queue.delete_messages.command_name', 'delete-messages'), help=u"""Deletes multiple messages from the queue or the consumer group. Only messages from the same queue/consumer group can be deleted at once. You must use the [messages endpoint] to delete messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](deleteMessages)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
 @cli_util.option('--entries', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""The array of messages to delete from a queue.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group.""")
+@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.""")
 @json_skeleton_utils.get_cli_json_input_option({'entries': {'module': 'queue', 'class': 'list[DeleteMessagesDetailsEntry]'}})
 @cli_util.help_option
 @click.pass_context
@@ -129,17 +129,17 @@ def delete_messages(ctx, from_json, queue_id, entries, consumer_group_id):
     cli_util.render_response(result, ctx)
 
 
-@get_message_group.command(name=cli_util.override('queue.get_messages.command_name', 'get-messages'), help=u"""Consumes messages from the queue. You must use the [messages endpoint] to consume messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. GetMessages accepts optional channelFilter query parameter that can filter source channels of the messages. When channelFilter is present, service will return available messages from the channel which ID exactly matched the filter. When filter is not specified, messages will be returned from a random non-empty channel within a queue. \n[Command Reference](getMessages)""")
+@get_message_group.command(name=cli_util.override('queue.get_messages.command_name', 'get-messages'), help=u"""Consumes messages from the queue. You must use the [messages endpoint] to consume messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. GetMessages accepts optional channelFilter query parameter that can filter source channels of the messages. When channelFilter is present, service will return available messages from the channel which ID exactly matched the filter. When filter is not specified, messages will be returned from a random non-empty channel within a queue. For FIFO queues, channelFilter selects a single ordering channel by its exact channel ID. If omitted, messages are returned from a random channel with deliverable messages and no in-flight messages. A FIFO response contains up to limit messages from one channel in channel order. A channel can have only one receive batch in flight at a time, including single-message receives. If an explicitly selected FIFO channel has any in-flight messages, the request immediately returns HTTP 409 with error code ChannelBusy. This applies to both short polling and long polling, regardless of timeoutInSeconds; the request does not wait or switch to another channel. Checking whether a FIFO channel is idle and marking the returned messages in flight must be atomic, so concurrent receives cannot deliver overlapping batches from the same channel. Deleting only some messages in a batch does not allow another receive from that channel. All messages in the batch must leave the in-flight state before the channel can deliver another batch. Without channelFilter, busy FIFO channels are skipped. If no channel can deliver, short polling returns an empty response and long polling waits up to timeoutInSeconds using the normal timeout behavior. FIFO guarantees ordered delivery within a channel. Applications requiring ordered processing must process entries in a returned batch sequentially. Visibility expiry can cause redelivery. FIFO queues do not support consumer groups. \n[Command Reference](getMessages)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
 @cli_util.option('--visibility-in-seconds', type=click.INT, help=u"""If the `visibilityInSeconds` parameter is set, messages will be hidden for `visibilityInSeconds` seconds and won't be consumable by other consumers during that time. If it isn't set it defaults to the value set at the queue level.
 
 Using a `visibilityInSeconds` value of 0 effectively acts as a peek functionality. Messages retrieved that way aren't meant to be deleted because they will most likely be delivered to another consumer as their visibility won't change, but will still increase the delivery count by one.""")
 @cli_util.option('--timeout-in-seconds', type=click.INT, help=u"""If the `timeoutInSeconds parameter` isn't set or it is set to a value greater than 0, the request is using the long-polling mode and will only return when a message is available for consumption (it does not wait for limit messages but still only returns at-most limit messages) or after `timeoutInSeconds` seconds (in which case it will return an empty response), whichever comes first.
 
-If the parameter is set to 0, the request is using the short-polling mode and immediately returns whether messages have been retrieved or not. In same rare-cases a long-polling request could be interrupted (returned with empty response) before the end of the timeout.""")
-@cli_util.option('--limit', type=click.INT, help=u"""The limit parameter controls how many messages is returned at-most.""")
-@cli_util.option('--channel-filter', help=u"""Optional parameter to filter the channels.""")
-@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group.""")
+If the parameter is set to 0, the request is using the short-polling mode and immediately returns whether messages have been retrieved or not. In same rare-cases a long-polling request could be interrupted (returned with empty response) before the end of the timeout. For FIFO queues, a channel selected explicitly using channelFilter that has any in-flight messages causes an immediate 409 ChannelBusy response, regardless of timeoutInSeconds.""")
+@cli_util.option('--limit', type=click.INT, help=u"""The limit parameter controls how many messages is returned at-most. For FIFO queues, a receive can return one ordered batch of up to limit messages from a single channel, even when limit exceeds maxInflightPerChannel. No additional messages can be received from that channel while any message from the batch remains in flight.""")
+@cli_util.option('--channel-filter', help=u"""Optional parameter to filter the channels. For FIFO GetMessages, this value selects exactly one channel by its channel ID. If omitted, the service selects a random channel with deliverable messages and no in-flight messages.""")
+@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.""")
 @json_skeleton_utils.get_cli_json_input_option({})
 @cli_util.help_option
 @click.pass_context
@@ -173,7 +173,7 @@ def get_messages(ctx, from_json, queue_id, visibility_in_seconds, timeout_in_sec
 @queue_stats_group.command(name=cli_util.override('queue.get_stats.command_name', 'get-stats'), help=u"""Gets the statistics for the queue and its dead letter queue. You must use the [messages endpoint] to get a queue's statistics. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](getStats)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
 @cli_util.option('--channel-id', help=u"""Id to specify channel.""")
-@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group.""")
+@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.""")
 @json_skeleton_utils.get_cli_json_input_option({})
 @cli_util.help_option
 @click.pass_context
@@ -200,10 +200,10 @@ def get_stats(ctx, from_json, queue_id, channel_id, consumer_group_id):
 
 @channel_collection_group.command(name=cli_util.override('queue.list_channels.command_name', 'list-channels'), help=u"""Gets the list of IDs of non-empty channels. It will return an approximate list of IDs of non-empty channels. That information is based on the queue level statistics. API supports optional channelFilter parameter which will filter the returned results according to the specified filter. List of channel IDs is approximate, because statistics is refreshed once per-second, and that list represents a snapshot of the past information. API is paginated. \n[Command Reference](listChannels)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
-@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group.""")
+@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.""")
 @cli_util.option('--limit', type=click.INT, help=u"""For list pagination. The maximum number of results per page, or items to return in a paginated \"List\" call. For important details about how pagination works, see [List Pagination].""")
 @cli_util.option('--page', help=u"""For list pagination. The value of the opc-next-page response header from the previous \"List\" call. For important details about how pagination works, see [List Pagination].""")
-@cli_util.option('--channel-filter', help=u"""Optional parameter to filter the channels.""")
+@cli_util.option('--channel-filter', help=u"""Optional parameter to filter the channels. For FIFO GetMessages, this value selects exactly one channel by its channel ID. If omitted, the service selects a random channel with deliverable messages and no in-flight messages.""")
 @cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
 @cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
 @json_skeleton_utils.get_cli_json_input_option({})
@@ -255,9 +255,9 @@ def list_channels(ctx, from_json, all_pages, page_size, queue_id, consumer_group
     cli_util.render_response(result, ctx)
 
 
-@put_message_group.command(name=cli_util.override('queue.put_messages.command_name', 'put-messages'), help=u"""Puts messages into the queue. You must use the [messages endpoint] to produce messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](putMessages)""")
+@put_message_group.command(name=cli_util.override('queue.put_messages.command_name', 'put-messages'), help=u"""Puts messages into the queue. You must use the [messages endpoint] to produce messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. For FIFO queues, each message entry must include metadata.channelId. The channel ID is the ordering key within the queue. FIFO queues support batch publishing. All message entries in a single FIFO request must use the same metadata.channelId; a missing channel ID or a batch containing different channel IDs is invalid. For FIFO queues, each entry can include messageDeduplicationId. Deduplication is scoped to the queue and channel and evaluated per message in request order. A successful FIFO batch request can contain mixed per-message outcomes, where some messages are newly inserted and others are deduplicated against existing queue messages. FIFO queues do not support consumer groups. \n[Command Reference](putMessages)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
-@cli_util.option('--messages', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""The array of messages to put into a queue.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--messages', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""The array of messages to put into a queue. For FIFO queues, every entry must include metadata.channelId, and all entries must use the same channel ID.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @json_skeleton_utils.get_cli_json_input_option({'messages': {'module': 'queue', 'class': 'list[PutMessagesDetailsEntry]'}})
 @cli_util.help_option
 @click.pass_context
@@ -283,11 +283,11 @@ def put_messages(ctx, from_json, queue_id, messages):
     cli_util.render_response(result, ctx)
 
 
-@updated_message_group.command(name=cli_util.override('queue.update_message.command_name', 'update-message'), help=u"""Updates the visibility of the message represented by the receipt. You must use the [messages endpoint] to update messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](updateMessage)""")
+@updated_message_group.command(name=cli_util.override('queue.update_message.command_name', 'update-message'), help=u"""Updates the visibility of the message represented by the receipt. For FIFO queues, the receipt identifies the message and its ordering channel; no channel selector is required. You must use the [messages endpoint] to update messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](updateMessage)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
 @cli_util.option('--message-receipt', required=True, help=u"""The receipt of the message retrieved from a GetMessages call.""")
 @cli_util.option('--visibility-in-seconds', required=True, type=click.INT, help=u"""The new visibility of the message relative to the current time (as-per the clock of the server receiving the request).""")
-@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group.""")
+@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.""")
 @json_skeleton_utils.get_cli_json_input_option({})
 @cli_util.help_option
 @click.pass_context
@@ -322,7 +322,7 @@ def update_message(ctx, from_json, queue_id, message_receipt, visibility_in_seco
 @get_message_group.command(name=cli_util.override('queue.update_messages.command_name', 'update-messages'), help=u"""Updates multiple messages in the queue or the consumer group. Only messages from the same queue/consumer group can be updated at once. You must use the [messages endpoint] to update messages. The messages endpoint may be different for different queues. Use [`GetQueue`] to find the queue's `messagesEndpoint`. \n[Command Reference](updateMessages)""")
 @cli_util.option('--queue-id', required=True, help=u"""The unique queue identifier.""")
 @cli_util.option('--entries', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""The array of messages to update in a queue.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group.""")
+@cli_util.option('--consumer-group-id', help=u"""Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.""")
 @json_skeleton_utils.get_cli_json_input_option({'entries': {'module': 'queue', 'class': 'list[UpdateMessagesDetailsEntry]'}})
 @cli_util.help_option
 @click.pass_context

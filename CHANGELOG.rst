@@ -6,6 +6,92 @@ All notable changes to this project will be documented in this file.
 
 The format is based on `Keep a Changelog <http://keepachangelog.com/>`__.
 
+3.99.1 - 2026-12-22
+===================
+
+Added
+~~~~~
+
+* Queue Service
+
+    * Support for new parameters to add First In First Out queues in OCI Queue Service
+
+        * ``oci queue queue-admin queue create --fifo-config, --queue-type``
+        * ``oci queue queue-admin queue update --fifo-config, --queue-type``
+
+* Redis Service
+
+    * Support for a new value in `software-version` parameter
+
+        * ``oci redis oci-cache-config-set oci-cache-config-set-summary list-oci-cache-config-sets --software-version VALKEY_9_2``
+
+* Data Science Service
+
+    * Support for custom ingress config for datascience notebook sessions
+
+        * ``oci data-science notebook-session create --ingress-config-details``
+        * ``oci data-science notebook-session update --ingress-config-details``
+
+* Fusion Service
+
+    * Support for the EPM and EPM_APPMAN service attachment types in Fusion Applications
+
+        * ``oci fusion-apps service-attachment list --service-instance-type EPM``
+        * ``oci fusion-apps service-attachment list --service-instance-type EPM_APPMAN``
+
+* Compute Service
+
+    * Support for viewing RDMA fabric type, IPv6 enablement, and plane count for Compute HPC islands
+
+        * ``oci compute capacity-topology hpc-island list``
+
+* Email Service
+
+    * Support for new optional parameters in the email
+
+        * ``oci email sender create --domain-id``
+        * ``oci email sender list --domain-id``
+        * ``oci email sender update --domain-id``
+
+* Network Firewall Service
+
+    * Support for managing URL filtering profiles in Network Firewall policies
+
+        * ``oci network-firewall url-filtering-profile create``
+        * ``oci network-firewall url-filtering-profile update``
+        * ``oci network-firewall url-filtering-profile get``
+        * ``oci network-firewall url-filtering-profile list``
+        * ``oci network-firewall url-filtering-profile delete``
+        * ``oci network-firewall url-filtering-profile bulk-upload``
+
+    * Support for setting inspection profiles on security rules
+
+        * ``oci network-firewall security-rule create --inspection-profiles``
+        * ``oci network-firewall security-rule update --inspection-profiles``
+
+    * Support for filtering URL lists by type
+
+        * ``oci network-firewall url-list list --url-list-type``
+
+* DIF service
+
+    * Support for OCI Cache, OCI Database with PostgreSQL, OCI Search with OpenSearch, OCI Streaming with Apache Kafka, OCI Data Integration, and Enterprise AI in the Data Intelligence Foundation service
+
+        * ``oci dif stack add --cache, --dataintegration, --enterpriseai, --managedkafka, --opensearch, --postgresql``
+        * ``oci dif stack create --cache, --dataintegration, --enterpriseai, --managedkafka, --opensearch, --postgresql``
+        * ``oci dif stack update --cache, --enterpriseai, --managedkafka, --opensearch, --postgresql``
+        * ``oci dif stack deploy-artifacts --dataintegration, --enterpriseai, --managedkafka, --postgresql``
+
+    * Support for updating Oracle Kubernetes Engine and Oracle Managed Kubernetes resources and deploying AI Data Platform artifacts in the Data Intelligence Foundation service
+
+        * ``oci dif stack update --oke, --omk``
+        * ``oci dif stack deploy-artifacts --aidataplatform, --archive-bucket-instance-id``
+
+    * Support for retrying stack operations in the Data Intelligence Foundation service
+
+        * ``oci dif stack retry``
+
+
 3.99.0 - 2026-12-15
 ===================
 

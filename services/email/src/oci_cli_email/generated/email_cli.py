@@ -932,6 +932,7 @@ def create_email_return_path(ctx, from_json, wait_for_state, max_wait_seconds, w
 @cli_util.option('--compartment-id', required=True, help=u"""The OCID of the compartment that contains the sender.""")
 @cli_util.option('--email-address', required=True, help=u"""The email address of the sender.""")
 @cli_util.option('--email-ip-pool-id', help=u"""An optional field. The IpPool [OCID] used to submit an email by Email Delivery when sent from this sender.""")
+@cli_util.option('--email-domain-id', help=u"""The email domain [OCID].""")
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags].
 
 Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -946,7 +947,7 @@ Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_comp
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'email', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'email', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'email', 'class': 'Sender'})
 @cli_util.wrap_exceptions
-def create_sender(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, compartment_id, email_address, email_ip_pool_id, freeform_tags, defined_tags):
+def create_sender(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, compartment_id, email_address, email_ip_pool_id, email_domain_id, freeform_tags, defined_tags):
 
     kwargs = {}
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
@@ -957,6 +958,9 @@ def create_sender(ctx, from_json, wait_for_state, max_wait_seconds, wait_interva
 
     if email_ip_pool_id is not None:
         _details['emailIpPoolId'] = email_ip_pool_id
+
+    if email_domain_id is not None:
+        _details['emailDomainId'] = email_domain_id
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
@@ -1851,6 +1855,7 @@ def list_email_return_paths(ctx, from_json, all_pages, page_size, compartment_id
 
 @sender_group.command(name=cli_util.override('email.list_senders.command_name', 'list'), help=u"""Gets a collection of approved sender email addresses and sender IDs. \n[Command Reference](listSenders)""")
 @cli_util.option('--compartment-id', required=True, help=u"""The OCID for the compartment.""")
+@cli_util.option('--email-domain-id', help=u"""A filter to only return resources that match the given email domain resource exactly.""")
 @cli_util.option('--lifecycle-state', type=custom_types.CliCaseInsensitiveChoice(["CREATING", "ACTIVE", "NEEDS_ATTENTION", "INACTIVE", "FAILED", "DELETING", "DELETED", "UPDATING"]), help=u"""The current state of a sender.""")
 @cli_util.option('--domain', help=u"""A filter to only return resources that match the given domain exactly.""")
 @cli_util.option('--email-address', help=u"""The email address of the approved sender.""")
@@ -1866,12 +1871,14 @@ def list_email_return_paths(ctx, from_json, all_pages, page_size, compartment_id
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'email', 'class': 'list[SenderSummary]'})
 @cli_util.wrap_exceptions
-def list_senders(ctx, from_json, all_pages, page_size, compartment_id, lifecycle_state, domain, email_address, email_ip_pool_id, page, limit, sort_by, sort_order):
+def list_senders(ctx, from_json, all_pages, page_size, compartment_id, email_domain_id, lifecycle_state, domain, email_address, email_ip_pool_id, page, limit, sort_by, sort_order):
 
     if all_pages and limit:
         raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
 
     kwargs = {}
+    if email_domain_id is not None:
+        kwargs['email_domain_id'] = email_domain_id
     if lifecycle_state is not None:
         kwargs['lifecycle_state'] = lifecycle_state
     if domain is not None:
@@ -2804,6 +2811,7 @@ def update_email_return_path(ctx, from_json, force, wait_for_state, max_wait_sec
 @sender_group.command(name=cli_util.override('email.update_sender.command_name', 'update'), help=u"""Replaces the set of tags for a sender with the tags provided. If either freeform or defined tags are omitted, the tags for that set remain the same. Each set must include the full set of tags for the sender, partial updates are not permitted. For more information about tagging, see [Resource Tags]. \n[Command Reference](updateSender)""")
 @cli_util.option('--sender-id', required=True, help=u"""The unique OCID of the sender.""")
 @cli_util.option('--email-ip-pool-id', help=u"""The IpPool [OCID] used to submit an email by Email Delivery when sent from this sender.""")
+@cli_util.option('--email-domain-id', help=u"""The email domain [OCID].""")
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags].
 
 Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -2821,7 +2829,7 @@ Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_comp
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'email', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'email', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'email', 'class': 'Sender'})
 @cli_util.wrap_exceptions
-def update_sender(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, sender_id, email_ip_pool_id, freeform_tags, defined_tags, if_match, is_lock_override):
+def update_sender(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, sender_id, email_ip_pool_id, email_domain_id, freeform_tags, defined_tags, if_match, is_lock_override):
 
     if isinstance(sender_id, six.string_types) and len(sender_id.strip()) == 0:
         raise click.UsageError('Parameter --sender-id cannot be whitespace or empty string')
@@ -2841,6 +2849,9 @@ def update_sender(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_
 
     if email_ip_pool_id is not None:
         _details['emailIpPoolId'] = email_ip_pool_id
+
+    if email_domain_id is not None:
+        _details['emailDomainId'] = email_domain_id
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)

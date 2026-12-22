@@ -1363,3 +1363,63 @@ dbmanagement_cli.external_db_system_connector_group.commands.pop(dbmanagement_cl
 
 # Remove update from oci database-management external-db-system-connector
 dbmanagement_cli.external_db_system_connector_group.commands.pop(dbmanagement_cli.update_external_db_system_connector.name)
+
+# Remove add-data-files-tablespace-admin-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.add_data_files_tablespace_admin_password_credential_details.name)
+
+# Remove add-data-files-tablespace-admin-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.add_data_files_tablespace_admin_secret_credential_details.name)
+
+# Remove add-data-files-database-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.add_data_files_database_secret_credential_details.name)
+
+# Remove add-data-files-database-named-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.add_data_files_database_named_credential_details.name)
+
+# Remove add-data-files-database-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.add_data_files_database_password_credential_details.name)
+
+# Remove create-tablespace-tablespace-admin-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.create_tablespace_tablespace_admin_password_credential_details.name)
+
+# Remove create-tablespace-tablespace-admin-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.create_tablespace_tablespace_admin_secret_credential_details.name)
+
+# Remove create-tablespace-database-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.create_tablespace_database_secret_credential_details.name)
+
+# Remove create-tablespace-database-named-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.create_tablespace_database_named_credential_details.name)
+
+# Remove create-tablespace-database-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.create_tablespace_database_password_credential_details.name)
+
+# Remove resize-data-file-database-named-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.resize_data_file_database_named_credential_details.name)
+
+# Remove resize-data-file-database-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.resize_data_file_database_password_credential_details.name)
+
+# Remove resize-data-file-database-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.resize_data_file_database_secret_credential_details.name)
+
+# Remove resize-data-file-tablespace-admin-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.resize_data_file_tablespace_admin_password_credential_details.name)
+
+# Remove resize-data-file-tablespace-admin-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.resize_data_file_tablespace_admin_secret_credential_details.name)
+
+# Remove update-tablespace-database-named-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.update_tablespace_database_named_credential_details.name)
+
+# Remove update-tablespace-database-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.update_tablespace_database_password_credential_details.name)
+
+# Remove update-tablespace-database-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.update_tablespace_database_secret_credential_details.name)
+
+# Remove update-tablespace-tablespace-admin-password-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.update_tablespace_tablespace_admin_password_credential_details.name)
+
+# Remove update-tablespace-tablespace-admin-secret-credential-details from oci database-management tablespace
+dbmanagement_cli.tablespace_group.commands.pop(dbmanagement_cli.update_tablespace_tablespace_admin_secret_credential_details.name)

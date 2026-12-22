@@ -14,5 +14,6 @@ SDK_client_map = {
     "dif.list_work_request_errors": "oci.dif.StackClient.list_work_request_errors",
     "dif.list_work_request_logs": "oci.dif.StackClient.list_work_request_logs",
     "dif.list_work_requests": "oci.dif.StackClient.list_work_requests",
+    "dif.retry_stack": "oci.dif.StackClient.retry_stack",
     "dif.update_stack": "oci.dif.StackClient.update_stack",
 }

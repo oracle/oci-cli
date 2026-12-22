@@ -229,3 +229,9 @@ cli_util.rename_command(dataflow_cli, dataflow_cli.statement_collection_group, d
 # oci data-flow statement-collection -> oci data-flow statement
 dataflow_cli.data_flow_root_group.commands.pop(dataflow_cli.statement_collection_group.name)
 dataflow_cli.statement_group.add_command(dataflow_cli.list_statements)
+
+# Remove create-sql-endpoint-sql-endpoint-vcn-config from oci data-flow sql-endpoint
+dataflow_cli.sql_endpoint_group.commands.pop(dataflow_cli.create_sql_endpoint_sql_endpoint_vcn_config.name)
+
+# Remove create-sql-endpoint-sql-endpoint-secure-access-config from oci data-flow sql-endpoint
+dataflow_cli.sql_endpoint_group.commands.pop(dataflow_cli.create_sql_endpoint_sql_endpoint_secure_access_config.name)

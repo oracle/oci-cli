@@ -344,7 +344,9 @@ def cli_json_input_callback(ctx, param, value):
     if hasattr(param, 'type') and isinstance(param.type, CliFromJson):
         ctx.obj['input_params_to_complex_types'] = param.type.json_input_metadata
 
-    parsed_json = cli_util.parse_json_parameter('from-json', value)
+    # Only the top-level keys in --from-json identify CLI parameters. Nested
+    # keys may be customer/model-defined JSON and must not be camelized.
+    parsed_json = cli_util.parse_json_parameter('from-json', value, camelize_keys=False)
     if parsed_json:
         # We need to have some sort of key-value mapping at the top level in order to work propery.
         # If someone passes us an array of JSON objects, that's valid JSON and will parse successfully but
