@@ -34,6 +34,12 @@ def network_firewall_group():
     pass
 
 
+@click.command(cli_util.override('network_firewall.url_filtering_profile_group.command_name', 'url-filtering-profile'), cls=CommandGroupWithAlias, help="""URL filtering profile for the Network Firewall Policy.""")
+@cli_util.help_option_group
+def url_filtering_profile_group():
+    pass
+
+
 @click.command(cli_util.override('network_firewall.network_firewall_policy_group.command_name', 'network-firewall-policy'), cls=CommandGroupWithAlias, help="""Description of NetworkFirewall Policy.""")
 @cli_util.help_option_group
 def network_firewall_policy_group():
@@ -132,6 +138,7 @@ def security_rule_group():
 
 network_firewall_root_group.add_command(tunnel_inspection_rule_group)
 network_firewall_root_group.add_command(network_firewall_group)
+network_firewall_root_group.add_command(url_filtering_profile_group)
 network_firewall_root_group.add_command(network_firewall_policy_group)
 network_firewall_root_group.add_command(url_list_group)
 network_firewall_root_group.add_command(work_request_log_entry_group)
@@ -884,6 +891,67 @@ def bulk_upload_tunnel_inspection_rules(ctx, from_json, wait_for_state, max_wait
     cli_util.render_response(result, ctx)
 
 
+@url_filtering_profile_group.command(name=cli_util.override('network_firewall.bulk_upload_url_filtering_profiles.command_name', 'bulk-upload'), help=u"""Creates URL filtering profiles in bulk for the Network Firewall Policy. Each profile in the uploaded content is subject to the same validation as `CreateUrlFilteringProfileDetails`. \n[Command Reference](bulkUploadUrlFilteringProfiles)""")
+@cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
+@cli_util.option('--bulk-upload-url-filtering-profiles-details', required=True, help=u"""Binary content containing the URL filtering profiles to create.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "FAILED", "SUCCEEDED", "NEEDS_ATTENTION", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={})
+@cli_util.wrap_exceptions
+def bulk_upload_url_filtering_profiles(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, network_firewall_policy_id, bulk_upload_url_filtering_profiles_details, if_match):
+
+    if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
+        raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    # do not automatically retry operations with binary inputs
+    kwargs['retry_strategy'] = oci.retry.NoneRetryStrategy()
+
+    client = cli_util.build_client('network_firewall', 'network_firewall', ctx)
+    result = client.bulk_upload_url_filtering_profiles(
+        network_firewall_policy_id=network_firewall_policy_id,
+        bulk_upload_url_filtering_profiles_details=bulk_upload_url_filtering_profiles_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_work_request') and callable(getattr(client, 'get_work_request')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+                if 'opc-work-request-id' not in result.headers:
+                    click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state')
+                    cli_util.render_response(result, ctx)
+                    return
+
+                click.echo('Action completed. Waiting until the work request has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_work_request(result.headers['opc-work-request-id']), 'status', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the work request entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the work request to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
 @url_list_group.command(name=cli_util.override('network_firewall.bulk_upload_url_lists.command_name', 'bulk-upload'), help=u"""Creates a new Url Lists at bulk for the Network Firewall Policy. \n[Command Reference](bulkUploadUrlLists)""")
 @cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
 @cli_util.option('--bulk-upload-url-lists-details', required=True, help=u"""Request Details to create the Url Lists for the Network Firewall Policy Resource.""")
@@ -1063,7 +1131,7 @@ def change_network_firewall_policy_compartment(ctx, from_json, network_firewall_
     cli_util.render_response(result, ctx)
 
 
-@network_firewall_policy_group.command(name=cli_util.override('network_firewall.clone_network_firewall_policy.command_name', 'clone'), help=u"""Clones a NetworkFirewallPolicy resource from an existing Network Firewall Policy. When provided, If-Match is checked against ETag values of the resource. \n[Command Reference](cloneNetworkFirewallPolicy)""")
+@network_firewall_policy_group.command(name=cli_util.override('network_firewall.clone_network_firewall_policy.command_name', 'clone'), help=u"""Clones a NetworkFirewallPolicy resource from an existing Network Firewall Policy. When provided, If-Match is checked against ETag values of the resource. Clone requires user to be authorised for both - reading existing policy and creation of new policy in the target compartment. \n[Command Reference](cloneNetworkFirewallPolicy)""")
 @cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
 @cli_util.option('--display-name', help=u"""A user-friendly optional name for the cloned firewall policy. Avoid entering confidential information.""")
 @cli_util.option('--compartment-id', help=u"""The [OCID] of the compartment containing the NetworkFirewall Policy.""")
@@ -1711,9 +1779,7 @@ def create_nat_rule_create_nat_v4_rule_details(ctx, from_json, network_firewall_
 @cli_util.option('--shape', help=u"""The shape of a firewall to determine the bandwidth that the firewall allows.""")
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags]. Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--security-attributes', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Security attributes for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags].
-
-Example: {\"Oracle-ZPR\": {\"MaxEgressCount\": {\"value\": \"42\", \"mode\": \"enforce\"}}}""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--security-attributes', type=custom_types.CLI_COMPLEX_TYPE, help=u"""[Security attributes] are labels for a resource that can be referenced in a [Zero Trust Packet Routing (ZPR)] policy to control access to ZPR-supported resources.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "FAILED", "SUCCEEDED", "NEEDS_ATTENTION", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
@@ -1876,14 +1942,15 @@ def create_network_firewall_policy(ctx, from_json, wait_for_state, max_wait_seco
 @cli_util.option('--inspection', type=custom_types.CliCaseInsensitiveChoice(["INTRUSION_DETECTION", "INTRUSION_PREVENTION"]), help=u"""Type of inspection to affect the Traffic flow. This is only applicable if action is INSPECT.
 
   * INTRUSION_DETECTION - Intrusion Detection.   * INTRUSION_PREVENTION - Intrusion Detection and Prevention. Traffic classified as potentially malicious will be rejected as described in `type`.""")
+@cli_util.option('--inspection-profiles', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--position', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--description', help=u"""The description of the security rule. This field can be used to add additional info.""")
-@json_skeleton_utils.get_cli_json_input_option({'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}})
+@json_skeleton_utils.get_cli_json_input_option({'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'inspection-profiles': {'module': 'network_firewall', 'class': 'SecurityRuleInspectionProfiles'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}}, output_type={'module': 'network_firewall', 'class': 'SecurityRule'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'inspection-profiles': {'module': 'network_firewall', 'class': 'SecurityRuleInspectionProfiles'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}}, output_type={'module': 'network_firewall', 'class': 'SecurityRule'})
 @cli_util.wrap_exceptions
-def create_security_rule(ctx, from_json, network_firewall_policy_id, name, condition, action, inspection, position, description):
+def create_security_rule(ctx, from_json, network_firewall_policy_id, name, condition, action, inspection, inspection_profiles, position, description):
 
     if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
         raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
@@ -1898,6 +1965,9 @@ def create_security_rule(ctx, from_json, network_firewall_policy_id, name, condi
 
     if inspection is not None:
         _details['inspection'] = inspection
+
+    if inspection_profiles is not None:
+        _details['inspectionProfiles'] = cli_util.parse_json_parameter("inspection_profiles", inspection_profiles)
 
     if position is not None:
         _details['position'] = cli_util.parse_json_parameter("position", position)
@@ -2147,6 +2217,52 @@ def create_tunnel_inspection_rule_create_vxlan_inspection_rule_details(ctx, from
     result = client.create_tunnel_inspection_rule(
         network_firewall_policy_id=network_firewall_policy_id,
         create_tunnel_inspection_rule_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@url_filtering_profile_group.command(name=cli_util.override('network_firewall.create_url_filtering_profile.command_name', 'create'), help=u"""Creates a URL filtering profile for the Network Firewall Policy. \n[Command Reference](createUrlFilteringProfile)""")
+@cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
+@cli_util.option('--name', required=True, help=u"""Unique name to identify the URL filtering profile within the Network Firewall Policy.""")
+@cli_util.option('--actions', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""URL category actions configured in this profile. A profile can contain at most 25 distinct URL_LIST entries and entries for all supported predefined URL categories. Duplicate `(type, name)` pairs are rejected. When URL_LIST and PRE_DEFINED_CATEGORY entries match the same URL, the URL_LIST entry takes precedence.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-log-container-page-only', type=click.BOOL, help=u"""Indicates whether to log only the container page.""")
+@cli_util.option('--log-http-headers', type=custom_types.CliCaseInsensitiveChoice(["User-Agent", "Referer", "X-Forwarded-For"]), multiple=True, help=u"""HTTP request headers to log. When supplied, specify one or more unique supported headers.""")
+@cli_util.option('--safe-search-enabled', type=click.BOOL, help=u"""Many search engines have a safe search setting that filters out adult images and videos in search query return traffic. When you select the setting to Enable Safe Search Enforcement, the firewall blocks search results if the end user is not using the strictest safe search settings in the search query. The firewall can enforce safe search for the following search providers: Google, Yahoo, Bing, Yandex, and YouTube. This is a best-effort setting and is not guaranteed by the search providers to work with every website.""")
+@cli_util.option('--description', help=u"""The description of the URL filtering profile. This field can be used to add additional information.""")
+@json_skeleton_utils.get_cli_json_input_option({'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'}}, output_type={'module': 'network_firewall', 'class': 'UrlFilteringProfile'})
+@cli_util.wrap_exceptions
+def create_url_filtering_profile(ctx, from_json, network_firewall_policy_id, name, actions, is_log_container_page_only, log_http_headers, safe_search_enabled, description):
+
+    if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
+        raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['name'] = name
+    _details['actions'] = cli_util.parse_json_parameter("actions", actions)
+
+    if is_log_container_page_only is not None:
+        _details['isLogContainerPageOnly'] = is_log_container_page_only
+
+    if log_http_headers is not None:
+        _details['logHttpHeaders'] = cli_util.parse_json_parameter("log_http_headers", log_http_headers)
+
+    if safe_search_enabled is not None:
+        _details['safeSearchEnabled'] = safe_search_enabled
+
+    if description is not None:
+        _details['description'] = description
+
+    client = cli_util.build_client('network_firewall', 'network_firewall', ctx)
+    result = client.create_url_filtering_profile(
+        network_firewall_policy_id=network_firewall_policy_id,
+        create_url_filtering_profile_details=_details,
         **kwargs
     )
     cli_util.render_response(result, ctx)
@@ -2639,6 +2755,37 @@ def delete_tunnel_inspection_rule(ctx, from_json, network_firewall_policy_id, tu
     cli_util.render_response(result, ctx)
 
 
+@url_filtering_profile_group.command(name=cli_util.override('network_firewall.delete_url_filtering_profile.command_name', 'delete'), help=u"""Deletes a URL filtering profile by name in the context of a Network Firewall Policy. The service rejects the request with a 409 response when a Security Rule references the profile; remove all Security Rule references before deleting it. \n[Command Reference](deleteUrlFilteringProfile)""")
+@cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
+@cli_util.option('--url-filtering-profile-name', required=True, help=u"""Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
+@cli_util.confirm_delete_option
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={})
+@cli_util.wrap_exceptions
+def delete_url_filtering_profile(ctx, from_json, network_firewall_policy_id, url_filtering_profile_name, if_match):
+
+    if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
+        raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
+
+    if isinstance(url_filtering_profile_name, six.string_types) and len(url_filtering_profile_name.strip()) == 0:
+        raise click.UsageError('Parameter --url-filtering-profile-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('network_firewall', 'network_firewall', ctx)
+    result = client.delete_url_filtering_profile(
+        network_firewall_policy_id=network_firewall_policy_id,
+        url_filtering_profile_name=url_filtering_profile_name,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @url_list_group.command(name=cli_util.override('network_firewall.delete_url_list.command_name', 'delete'), help=u"""Deletes a Url List resource with the given identifier. \n[Command Reference](deleteUrlList)""")
 @cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
 @cli_util.option('--url-list-name', required=True, help=u"""Unique name identifier for url lists in the scope of Network Firewall Policy.""")
@@ -3052,6 +3199,33 @@ def get_tunnel_inspection_rule(ctx, from_json, network_firewall_policy_id, tunne
     result = client.get_tunnel_inspection_rule(
         network_firewall_policy_id=network_firewall_policy_id,
         tunnel_inspection_rule_name=tunnel_inspection_rule_name,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@url_filtering_profile_group.command(name=cli_util.override('network_firewall.get_url_filtering_profile.command_name', 'get'), help=u"""Gets a URL filtering profile by name in the context of a Network Firewall Policy. \n[Command Reference](getUrlFilteringProfile)""")
+@cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
+@cli_util.option('--url-filtering-profile-name', required=True, help=u"""Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'network_firewall', 'class': 'UrlFilteringProfile'})
+@cli_util.wrap_exceptions
+def get_url_filtering_profile(ctx, from_json, network_firewall_policy_id, url_filtering_profile_name):
+
+    if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
+        raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
+
+    if isinstance(url_filtering_profile_name, six.string_types) and len(url_filtering_profile_name.strip()) == 0:
+        raise click.UsageError('Parameter --url-filtering-profile-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('network_firewall', 'network_firewall', ctx)
+    result = client.get_url_filtering_profile(
+        network_firewall_policy_id=network_firewall_policy_id,
+        url_filtering_profile_name=url_filtering_profile_name,
         **kwargs
     )
     cli_util.render_response(result, ctx)
@@ -3912,7 +4086,7 @@ def list_tunnel_inspection_rules(ctx, from_json, all_pages, page_size, network_f
     cli_util.render_response(result, ctx)
 
 
-@url_list_group.command(name=cli_util.override('network_firewall.list_url_lists.command_name', 'list'), help=u"""Returns a list of URL lists for the Network Firewall Policy. \n[Command Reference](listUrlLists)""")
+@url_filtering_profile_group.command(name=cli_util.override('network_firewall.list_url_filtering_profiles.command_name', 'list'), help=u"""Returns a list of URL filtering profile summaries for the Network Firewall Policy. \n[Command Reference](listUrlFilteringProfiles)""")
 @cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
 @cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
 @cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from the `opc-next-page` or `opc-prev-page` header field of a previous response.""")
@@ -3924,9 +4098,9 @@ def list_tunnel_inspection_rules(ctx, from_json, all_pages, page_size, network_f
 @json_skeleton_utils.get_cli_json_input_option({})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'network_firewall', 'class': 'UrlListSummaryCollection'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'network_firewall', 'class': 'UrlFilteringProfileSummaryCollection'})
 @cli_util.wrap_exceptions
-def list_url_lists(ctx, from_json, all_pages, page_size, network_firewall_policy_id, limit, page, sort_order, sort_by, display_name):
+def list_url_filtering_profiles(ctx, from_json, all_pages, page_size, network_firewall_policy_id, limit, page, sort_order, sort_by, display_name):
 
     if all_pages and limit:
         raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
@@ -3945,6 +4119,69 @@ def list_url_lists(ctx, from_json, all_pages, page_size, network_firewall_policy
         kwargs['sort_by'] = sort_by
     if display_name is not None:
         kwargs['display_name'] = display_name
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('network_firewall', 'network_firewall', ctx)
+    if all_pages:
+        if page_size:
+            kwargs['limit'] = page_size
+
+        result = cli_util.list_call_get_all_results(
+            client.list_url_filtering_profiles,
+            network_firewall_policy_id=network_firewall_policy_id,
+            **kwargs
+        )
+    elif limit is not None:
+        result = cli_util.list_call_get_up_to_limit(
+            client.list_url_filtering_profiles,
+            limit,
+            page_size,
+            network_firewall_policy_id=network_firewall_policy_id,
+            **kwargs
+        )
+    else:
+        result = client.list_url_filtering_profiles(
+            network_firewall_policy_id=network_firewall_policy_id,
+            **kwargs
+        )
+    cli_util.render_response(result, ctx)
+
+
+@url_list_group.command(name=cli_util.override('network_firewall.list_url_lists.command_name', 'list'), help=u"""Returns a list of URL lists for the Network Firewall Policy. By default, returns custom URL lists. Set urlListType to PREDEFINED to return active, read-only predefined URL categories. PREDEFINED URL lists do not count toward URL list quotas. \n[Command Reference](listUrlLists)""")
+@cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
+@cli_util.option('--limit', type=click.INT, help=u"""The maximum number of items to return.""")
+@cli_util.option('--page', help=u"""A token representing the position at which to start retrieving results. This must come from the `opc-next-page` or `opc-prev-page` header field of a previous response.""")
+@cli_util.option('--sort-order', type=custom_types.CliCaseInsensitiveChoice(["ASC", "DESC"]), help=u"""The sort order to use, either 'ASC' or 'DESC'.""")
+@cli_util.option('--sort-by', type=custom_types.CliCaseInsensitiveChoice(["timeCreated", "displayName"]), help=u"""The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by default. For PREDEFINED, only displayName is supported and is used when sortBy is omitted, with ascending order by default. Sorting by displayName uses ascending order by default for either list type.""")
+@cli_util.option('--display-name', help=u"""A filter to return only resources that match the entire display name given.""")
+@cli_util.option('--url-list-type', type=custom_types.CliCaseInsensitiveChoice(["CUSTOM", "PREDEFINED"]), help=u"""The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.""")
+@cli_util.option('--all', 'all_pages', is_flag=True, help="""Fetches all pages of results. If you provide this option, then you cannot provide the --limit option.""")
+@cli_util.option('--page-size', type=click.INT, help="""When fetching results, the number of results to fetch per call. Only valid when used with --all or --limit, and ignored otherwise.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'network_firewall', 'class': 'UrlListSummaryCollection'})
+@cli_util.wrap_exceptions
+def list_url_lists(ctx, from_json, all_pages, page_size, network_firewall_policy_id, limit, page, sort_order, sort_by, display_name, url_list_type):
+
+    if all_pages and limit:
+        raise click.UsageError('If you provide the --all option you cannot provide the --limit option')
+
+    if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
+        raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if limit is not None:
+        kwargs['limit'] = limit
+    if page is not None:
+        kwargs['page'] = page
+    if sort_order is not None:
+        kwargs['sort_order'] = sort_order
+    if sort_by is not None:
+        kwargs['sort_by'] = sort_by
+    if display_name is not None:
+        kwargs['display_name'] = display_name
+    if url_list_type is not None:
+        kwargs['url_list_type'] = url_list_type
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
     client = cli_util.build_client('network_firewall', 'network_firewall', ctx)
     if all_pages:
@@ -4957,9 +5194,7 @@ def update_nat_rule_update_nat_v4_rule_details(ctx, from_json, force, network_fi
 @cli_util.option('--shape', help=u"""The shape of a firewall to determine the bandwidth that the firewall allows.""")
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags]. Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
-@cli_util.option('--security-attributes', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Security attributes for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags].
-
-Example: {\"Oracle-ZPR\": {\"MaxEgressCount\": {\"value\": \"42\", \"mode\": \"enforce\"}}}""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--security-attributes', type=custom_types.CLI_COMPLEX_TYPE, help=u"""[Security attributes] are labels for a resource that can be referenced in a [Zero Trust Packet Routing (ZPR)] policy to control access to ZPR-supported resources.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "FAILED", "SUCCEEDED", "NEEDS_ATTENTION", "CANCELING", "CANCELED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
@@ -5136,16 +5371,17 @@ def update_network_firewall_policy(ctx, from_json, force, wait_for_state, max_wa
 @cli_util.option('--inspection', type=custom_types.CliCaseInsensitiveChoice(["INTRUSION_DETECTION", "INTRUSION_PREVENTION"]), help=u"""Type of inspection to affect the Traffic flow. This is only applicable if action is INSPECT.
 
   * INTRUSION_DETECTION - Intrusion Detection.   * INTRUSION_PREVENTION - Intrusion Detection and Prevention. Traffic classified as potentially malicious will be rejected as described in `type`.""")
+@cli_util.option('--inspection-profiles', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--position', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--description', help=u"""The description of the security rule. This field can be used to add additional info.""")
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
-@json_skeleton_utils.get_cli_json_input_option({'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}})
+@json_skeleton_utils.get_cli_json_input_option({'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'inspection-profiles': {'module': 'network_firewall', 'class': 'SecurityRuleInspectionProfiles'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}}, output_type={'module': 'network_firewall', 'class': 'SecurityRule'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'condition': {'module': 'network_firewall', 'class': 'SecurityRuleMatchCriteria'}, 'inspection-profiles': {'module': 'network_firewall', 'class': 'SecurityRuleInspectionProfiles'}, 'position': {'module': 'network_firewall', 'class': 'RulePosition'}}, output_type={'module': 'network_firewall', 'class': 'SecurityRule'})
 @cli_util.wrap_exceptions
-def update_security_rule(ctx, from_json, force, network_firewall_policy_id, security_rule_name, condition, action, inspection, position, description, if_match):
+def update_security_rule(ctx, from_json, force, network_firewall_policy_id, security_rule_name, condition, action, inspection, inspection_profiles, position, description, if_match):
 
     if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
         raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
@@ -5153,8 +5389,8 @@ def update_security_rule(ctx, from_json, force, network_firewall_policy_id, secu
     if isinstance(security_rule_name, six.string_types) and len(security_rule_name.strip()) == 0:
         raise click.UsageError('Parameter --security-rule-name cannot be whitespace or empty string')
     if not force:
-        if condition or position:
-            if not click.confirm("WARNING: Updates to condition and position will replace any existing values. Are you sure you want to continue?"):
+        if condition or inspection_profiles or position:
+            if not click.confirm("WARNING: Updates to condition and inspection-profiles and position will replace any existing values. Are you sure you want to continue?"):
                 ctx.abort()
 
     kwargs = {}
@@ -5168,6 +5404,9 @@ def update_security_rule(ctx, from_json, force, network_firewall_policy_id, secu
 
     if inspection is not None:
         _details['inspection'] = inspection
+
+    if inspection_profiles is not None:
+        _details['inspectionProfiles'] = cli_util.parse_json_parameter("inspection_profiles", inspection_profiles)
 
     if position is not None:
         _details['position'] = cli_util.parse_json_parameter("position", position)
@@ -5477,6 +5716,63 @@ def update_tunnel_inspection_rule_update_vxlan_inspection_rule_details(ctx, from
         network_firewall_policy_id=network_firewall_policy_id,
         tunnel_inspection_rule_name=tunnel_inspection_rule_name,
         update_tunnel_inspection_rule_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@url_filtering_profile_group.command(name=cli_util.override('network_firewall.update_url_filtering_profile.command_name', 'update'), help=u"""Updates a URL filtering profile by name in the context of a Network Firewall Policy. \n[Command Reference](updateUrlFilteringProfile)""")
+@cli_util.option('--network-firewall-policy-id', required=True, help=u"""Unique Network Firewall Policy identifier""")
+@cli_util.option('--url-filtering-profile-name', required=True, help=u"""Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.""")
+@cli_util.option('--actions', required=True, type=custom_types.CLI_COMPLEX_TYPE, help=u"""URL category actions configured in this profile. A profile can contain at most 25 distinct URL_LIST entries and entries for all supported predefined URL categories. Duplicate `(type, name)` pairs are rejected. When URL_LIST and PRE_DEFINED_CATEGORY entries match the same URL, the URL_LIST entry takes precedence.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-log-container-page-only', type=click.BOOL, help=u"""Indicates whether to log only the container page.""")
+@cli_util.option('--log-http-headers', type=custom_types.CliCaseInsensitiveChoice(["User-Agent", "Referer", "X-Forwarded-For"]), multiple=True, help=u"""HTTP request headers to log. When supplied, specify one or more unique supported headers.""")
+@cli_util.option('--safe-search-enabled', type=click.BOOL, help=u"""Many search engines have a safe search setting that filters out adult images and videos in search query return traffic. When you select the setting to Enable Safe Search Enforcement, the firewall blocks search results if the end user is not using the strictest safe search settings in the search query. The firewall can enforce safe search for the following search providers: Google, Yahoo, Bing, Yandex, and YouTube. This is a best-effort setting and is not guaranteed by the search providers to work with every website.""")
+@cli_util.option('--description', help=u"""The description of the URL filtering profile. This field can be used to add additional information.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@json_skeleton_utils.get_cli_json_input_option({'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'}}, output_type={'module': 'network_firewall', 'class': 'UrlFilteringProfile'})
+@cli_util.wrap_exceptions
+def update_url_filtering_profile(ctx, from_json, force, network_firewall_policy_id, url_filtering_profile_name, actions, is_log_container_page_only, log_http_headers, safe_search_enabled, description, if_match):
+
+    if isinstance(network_firewall_policy_id, six.string_types) and len(network_firewall_policy_id.strip()) == 0:
+        raise click.UsageError('Parameter --network-firewall-policy-id cannot be whitespace or empty string')
+
+    if isinstance(url_filtering_profile_name, six.string_types) and len(url_filtering_profile_name.strip()) == 0:
+        raise click.UsageError('Parameter --url-filtering-profile-name cannot be whitespace or empty string')
+    if not force:
+        if actions or log_http_headers:
+            if not click.confirm("WARNING: Updates to actions and log-http-headers will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['actions'] = cli_util.parse_json_parameter("actions", actions)
+
+    if is_log_container_page_only is not None:
+        _details['isLogContainerPageOnly'] = is_log_container_page_only
+
+    if log_http_headers is not None:
+        _details['logHttpHeaders'] = cli_util.parse_json_parameter("log_http_headers", log_http_headers)
+
+    if safe_search_enabled is not None:
+        _details['safeSearchEnabled'] = safe_search_enabled
+
+    if description is not None:
+        _details['description'] = description
+
+    client = cli_util.build_client('network_firewall', 'network_firewall', ctx)
+    result = client.update_url_filtering_profile(
+        network_firewall_policy_id=network_firewall_policy_id,
+        url_filtering_profile_name=url_filtering_profile_name,
+        update_url_filtering_profile_details=_details,
         **kwargs
     )
     cli_util.render_response(result, ctx)

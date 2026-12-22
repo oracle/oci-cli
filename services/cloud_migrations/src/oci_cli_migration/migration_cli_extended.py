@@ -144,7 +144,7 @@ def create_target_asset(ctx, from_json, wait_for_state, max_wait_seconds, wait_i
     cli_util.render_response(result, ctx)
 
 
-@cli_util.copy_params_from_generated_command(migration_cli.update_target_asset, params_to_exclude=[''])
+@cli_util.copy_params_from_generated_command(migration_cli.update_target_asset, params_to_exclude=[''], copy_from_json=False)
 @migration_cli.target_asset_group.command(
     name=cli_util.override('cloud_migrations.update_target_asset.command_name', 'update'),
     help=u"""Updates the target asset. \n[Command Reference](updateTargetAsset)""")

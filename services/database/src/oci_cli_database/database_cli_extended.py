@@ -4722,3 +4722,21 @@ database_cli.database_group.add_command(database_cli.delete_database_snapshot)
 database_cli.database_group.add_command(database_cli.get_database_snapshot)
 database_cli.database_group.add_command(database_cli.list_database_snapshots)
 database_cli.database_group.add_command(database_cli.update_database_snapshot)
+
+# Remove update-autonomous-database-okv-key-details from oci db autonomous-database
+database_cli.autonomous_database_group.commands.pop(database_cli.update_autonomous_database_okv_key_details.name)
+
+# Remove update-autonomous-database-aws-key-details from oci db autonomous-database
+database_cli.autonomous_database_group.commands.pop(database_cli.update_autonomous_database_aws_key_details.name)
+
+# Remove update-autonomous-database-azure-key-details from oci db autonomous-database
+database_cli.autonomous_database_group.commands.pop(database_cli.update_autonomous_database_azure_key_details.name)
+
+# Remove update-autonomous-database-oci-key-details from oci db autonomous-database
+database_cli.autonomous_database_group.commands.pop(database_cli.update_autonomous_database_oci_key_details.name)
+
+# Remove update-autonomous-database-oracle-managed-key-details from oci db autonomous-database
+database_cli.autonomous_database_group.commands.pop(database_cli.update_autonomous_database_oracle_managed_key_details.name)
+
+# Remove update-autonomous-database-gcp-key-details from oci db autonomous-database
+database_cli.autonomous_database_group.commands.pop(database_cli.update_autonomous_database_gcp_key_details.name)

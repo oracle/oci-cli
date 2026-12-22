@@ -80,3 +80,48 @@ def update_email_ip_pool_extended(ctx, **kwargs):
         kwargs.pop('last_ip_drain_period')
 
     ctx.invoke(email_cli.update_email_ip_pool, **kwargs)
+
+
+@cli_util.copy_params_from_generated_command(email_cli.create_sender, params_to_exclude=['email_domain_id'])
+@email_cli.sender_group.command(name=email_cli.create_sender.name, help=email_cli.create_sender.help)
+@cli_util.option('--domain-id', help=u"""The email domain [OCID].""")
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'email', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'email', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'email', 'class': 'Sender'})
+@cli_util.wrap_exceptions
+def create_sender_extended(ctx, **kwargs):
+
+    if 'domain_id' in kwargs:
+        kwargs['email_domain_id'] = kwargs['domain_id']
+        kwargs.pop('domain_id')
+
+    ctx.invoke(email_cli.create_sender, **kwargs)
+
+
+@cli_util.copy_params_from_generated_command(email_cli.list_senders, params_to_exclude=['email_domain_id'])
+@email_cli.sender_group.command(name=email_cli.list_senders.name, help=email_cli.list_senders.help)
+@cli_util.option('--domain-id', help=u"""A filter to only return resources that match the given email domain resource exactly.""")
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={}, output_type={'module': 'email', 'class': 'list[SenderSummary]'})
+@cli_util.wrap_exceptions
+def list_senders_extended(ctx, **kwargs):
+
+    if 'domain_id' in kwargs:
+        kwargs['email_domain_id'] = kwargs['domain_id']
+        kwargs.pop('domain_id')
+
+    ctx.invoke(email_cli.list_senders, **kwargs)
+
+
+@cli_util.copy_params_from_generated_command(email_cli.update_sender, params_to_exclude=['email_domain_id'])
+@email_cli.sender_group.command(name=email_cli.update_sender.name, help=email_cli.update_sender.help)
+@cli_util.option('--domain-id', help=u"""The email domain [OCID].""")
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'freeform-tags': {'module': 'email', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'email', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'email', 'class': 'Sender'})
+@cli_util.wrap_exceptions
+def update_sender_extended(ctx, **kwargs):
+
+    if 'domain_id' in kwargs:
+        kwargs['email_domain_id'] = kwargs['domain_id']
+        kwargs.pop('domain_id')
+
+    ctx.invoke(email_cli.update_sender, **kwargs)

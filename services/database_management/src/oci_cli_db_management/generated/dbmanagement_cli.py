@@ -534,6 +534,400 @@ def add_data_files(ctx, from_json, managed_database_id, tablespace_name, file_ty
     cli_util.render_response(result, ctx)
 
 
+@tablespace_group.command(name=cli_util.override('db_management.add_data_files_tablespace_admin_password_credential_details.command_name', 'add-data-files-tablespace-admin-password-credential-details'), help=u"""Adds data files or temp files to the tablespace. \n[Command Reference](addDataFiles)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files added to the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files to be added for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def add_data_files_tablespace_admin_password_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, credential_details_username, credential_details_role, credential_details_password, database_credential, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['fileType'] = file_type
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['password'] = credential_details_password
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'PASSWORD'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.add_data_files(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        add_data_files_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.add_data_files_tablespace_admin_secret_credential_details.command_name', 'add-data-files-tablespace-admin-secret-credential-details'), help=u"""Adds data files or temp files to the tablespace. \n[Command Reference](addDataFiles)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files added to the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files to be added for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def add_data_files_tablespace_admin_secret_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, credential_details_username, credential_details_role, credential_details_password_secret_id, database_credential, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['fileType'] = file_type
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['passwordSecretId'] = credential_details_password_secret_id
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.add_data_files(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        add_data_files_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.add_data_files_database_secret_credential_details.command_name', 'add-data-files-database-secret-credential-details'), help=u"""Adds data files or temp files to the tablespace. \n[Command Reference](addDataFiles)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--database-credential-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files added to the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files to be added for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def add_data_files_database_secret_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, database_credential_password_secret_id, credential_details, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['fileType'] = file_type
+    _details['databaseCredential']['passwordSecretId'] = database_credential_password_secret_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.add_data_files(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        add_data_files_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.add_data_files_database_named_credential_details.command_name', 'add-data-files-database-named-credential-details'), help=u"""Adds data files or temp files to the tablespace. \n[Command Reference](addDataFiles)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--database-credential-named-credential-id', required=True, help=u"""The [OCID] of the named credential where the database password metadata is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files added to the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files to be added for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def add_data_files_database_named_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, database_credential_named_credential_id, credential_details, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['fileType'] = file_type
+    _details['databaseCredential']['namedCredentialId'] = database_credential_named_credential_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    _details['databaseCredential']['credentialType'] = 'NAMED_CREDENTIAL'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.add_data_files(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        add_data_files_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.add_data_files_database_password_credential_details.command_name', 'add-data-files-database-password-credential-details'), help=u"""Adds data files or temp files to the tablespace. \n[Command Reference](addDataFiles)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--database-credential-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files added to the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files to be added for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def add_data_files_database_password_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, database_credential_password, credential_details, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['fileType'] = file_type
+    _details['databaseCredential']['password'] = database_credential_password
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'PASSWORD'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.add_data_files(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        add_data_files_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @managed_database_group_group.command(name=cli_util.override('db_management.add_managed_database_to_managed_database_group.command_name', 'add'), help=u"""Adds a Managed Database to a specific Managed Database Group. After the database is added, it will be included in the management activities performed on the Managed Database Group. \n[Command Reference](addManagedDatabaseToManagedDatabaseGroup)""")
 @cli_util.option('--managed-database-group-id', required=True, help=u"""The [OCID] of the Managed Database Group.""")
 @cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
@@ -4260,6 +4654,595 @@ def create_tablespace(ctx, from_json, managed_database_id, name, credential_deta
 
     if is_default is not None:
         _details['isDefault'] = is_default
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.create_tablespace(
+        managed_database_id=managed_database_id,
+        create_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.create_tablespace_tablespace_admin_password_credential_details.command_name', 'create-tablespace-tablespace-admin-password-credential-details'), help=u"""Creates a tablespace within the Managed Database specified by managedDatabaseId. \n[Command Reference](createTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--name', required=True, help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--is-bigfile', type=click.BOOL, help=u"""Specifies whether the tablespace is a bigfile or smallfile tablespace. A bigfile tablespace contains only one data file or temp file, which can contain up to approximately 4 billion (232) blocks. A smallfile tablespace is a traditional Oracle tablespace, which can contain 1022 data files or temp files, each of which can contain up to approximately 4 million (222) blocks.""")
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files created for the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files created for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--block-size-in-kilobytes', type=click.INT, help=u"""Block size for the tablespace.""")
+@cli_util.option('--is-encrypted', type=click.BOOL, help=u"""Indicates whether the tablespace is encrypted.""")
+@cli_util.option('--encryption-algorithm', help=u"""The name of the encryption algorithm to be used for tablespace encryption.""")
+@cli_util.option('--default-compress', type=custom_types.CliCaseInsensitiveChoice(["NO_COMPRESS", "BASIC_COMPRESS"]), help=u"""The default compression of data for all tables created in the tablespace.""")
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--extent-management', type=custom_types.CliCaseInsensitiveChoice(["AUTOALLOCATE", "UNIFORM"]), help=u"""Specifies how the extents of the tablespace should be managed.""")
+@cli_util.option('--extent-uniform-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the extent when the tablespace is managed with uniform extents of a specific size.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--segment-management', type=custom_types.CliCaseInsensitiveChoice(["AUTO", "MANUAL"]), help=u"""Specifies whether tablespace segment management should be automatic or manual.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def create_tablespace_tablespace_admin_password_credential_details(ctx, from_json, managed_database_id, name, credential_details_username, credential_details_role, credential_details_password, database_credential, type, is_bigfile, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, block_size_in_kilobytes, is_encrypted, encryption_algorithm, default_compress, status, extent_management, extent_uniform_size, segment_management, is_default):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['name'] = name
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['password'] = credential_details_password
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if type is not None:
+        _details['type'] = type
+
+    if is_bigfile is not None:
+        _details['isBigfile'] = is_bigfile
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if block_size_in_kilobytes is not None:
+        _details['blockSizeInKilobytes'] = block_size_in_kilobytes
+
+    if is_encrypted is not None:
+        _details['isEncrypted'] = is_encrypted
+
+    if encryption_algorithm is not None:
+        _details['encryptionAlgorithm'] = encryption_algorithm
+
+    if default_compress is not None:
+        _details['defaultCompress'] = default_compress
+
+    if status is not None:
+        _details['status'] = status
+
+    if extent_management is not None:
+        _details['extentManagement'] = extent_management
+
+    if extent_uniform_size is not None:
+        _details['extentUniformSize'] = cli_util.parse_json_parameter("extent_uniform_size", extent_uniform_size)
+
+    if segment_management is not None:
+        _details['segmentManagement'] = segment_management
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'PASSWORD'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.create_tablespace(
+        managed_database_id=managed_database_id,
+        create_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.create_tablespace_tablespace_admin_secret_credential_details.command_name', 'create-tablespace-tablespace-admin-secret-credential-details'), help=u"""Creates a tablespace within the Managed Database specified by managedDatabaseId. \n[Command Reference](createTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--name', required=True, help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--is-bigfile', type=click.BOOL, help=u"""Specifies whether the tablespace is a bigfile or smallfile tablespace. A bigfile tablespace contains only one data file or temp file, which can contain up to approximately 4 billion (232) blocks. A smallfile tablespace is a traditional Oracle tablespace, which can contain 1022 data files or temp files, each of which can contain up to approximately 4 million (222) blocks.""")
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files created for the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files created for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--block-size-in-kilobytes', type=click.INT, help=u"""Block size for the tablespace.""")
+@cli_util.option('--is-encrypted', type=click.BOOL, help=u"""Indicates whether the tablespace is encrypted.""")
+@cli_util.option('--encryption-algorithm', help=u"""The name of the encryption algorithm to be used for tablespace encryption.""")
+@cli_util.option('--default-compress', type=custom_types.CliCaseInsensitiveChoice(["NO_COMPRESS", "BASIC_COMPRESS"]), help=u"""The default compression of data for all tables created in the tablespace.""")
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--extent-management', type=custom_types.CliCaseInsensitiveChoice(["AUTOALLOCATE", "UNIFORM"]), help=u"""Specifies how the extents of the tablespace should be managed.""")
+@cli_util.option('--extent-uniform-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the extent when the tablespace is managed with uniform extents of a specific size.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--segment-management', type=custom_types.CliCaseInsensitiveChoice(["AUTO", "MANUAL"]), help=u"""Specifies whether tablespace segment management should be automatic or manual.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def create_tablespace_tablespace_admin_secret_credential_details(ctx, from_json, managed_database_id, name, credential_details_username, credential_details_role, credential_details_password_secret_id, database_credential, type, is_bigfile, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, block_size_in_kilobytes, is_encrypted, encryption_algorithm, default_compress, status, extent_management, extent_uniform_size, segment_management, is_default):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['name'] = name
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['passwordSecretId'] = credential_details_password_secret_id
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if type is not None:
+        _details['type'] = type
+
+    if is_bigfile is not None:
+        _details['isBigfile'] = is_bigfile
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if block_size_in_kilobytes is not None:
+        _details['blockSizeInKilobytes'] = block_size_in_kilobytes
+
+    if is_encrypted is not None:
+        _details['isEncrypted'] = is_encrypted
+
+    if encryption_algorithm is not None:
+        _details['encryptionAlgorithm'] = encryption_algorithm
+
+    if default_compress is not None:
+        _details['defaultCompress'] = default_compress
+
+    if status is not None:
+        _details['status'] = status
+
+    if extent_management is not None:
+        _details['extentManagement'] = extent_management
+
+    if extent_uniform_size is not None:
+        _details['extentUniformSize'] = cli_util.parse_json_parameter("extent_uniform_size", extent_uniform_size)
+
+    if segment_management is not None:
+        _details['segmentManagement'] = segment_management
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.create_tablespace(
+        managed_database_id=managed_database_id,
+        create_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.create_tablespace_database_secret_credential_details.command_name', 'create-tablespace-database-secret-credential-details'), help=u"""Creates a tablespace within the Managed Database specified by managedDatabaseId. \n[Command Reference](createTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--name', required=True, help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--database-credential-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--is-bigfile', type=click.BOOL, help=u"""Specifies whether the tablespace is a bigfile or smallfile tablespace. A bigfile tablespace contains only one data file or temp file, which can contain up to approximately 4 billion (232) blocks. A smallfile tablespace is a traditional Oracle tablespace, which can contain 1022 data files or temp files, each of which can contain up to approximately 4 million (222) blocks.""")
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files created for the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files created for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--block-size-in-kilobytes', type=click.INT, help=u"""Block size for the tablespace.""")
+@cli_util.option('--is-encrypted', type=click.BOOL, help=u"""Indicates whether the tablespace is encrypted.""")
+@cli_util.option('--encryption-algorithm', help=u"""The name of the encryption algorithm to be used for tablespace encryption.""")
+@cli_util.option('--default-compress', type=custom_types.CliCaseInsensitiveChoice(["NO_COMPRESS", "BASIC_COMPRESS"]), help=u"""The default compression of data for all tables created in the tablespace.""")
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--extent-management', type=custom_types.CliCaseInsensitiveChoice(["AUTOALLOCATE", "UNIFORM"]), help=u"""Specifies how the extents of the tablespace should be managed.""")
+@cli_util.option('--extent-uniform-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the extent when the tablespace is managed with uniform extents of a specific size.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--segment-management', type=custom_types.CliCaseInsensitiveChoice(["AUTO", "MANUAL"]), help=u"""Specifies whether tablespace segment management should be automatic or manual.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def create_tablespace_database_secret_credential_details(ctx, from_json, managed_database_id, name, database_credential_password_secret_id, credential_details, type, is_bigfile, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, block_size_in_kilobytes, is_encrypted, encryption_algorithm, default_compress, status, extent_management, extent_uniform_size, segment_management, is_default, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['name'] = name
+    _details['databaseCredential']['passwordSecretId'] = database_credential_password_secret_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if type is not None:
+        _details['type'] = type
+
+    if is_bigfile is not None:
+        _details['isBigfile'] = is_bigfile
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if block_size_in_kilobytes is not None:
+        _details['blockSizeInKilobytes'] = block_size_in_kilobytes
+
+    if is_encrypted is not None:
+        _details['isEncrypted'] = is_encrypted
+
+    if encryption_algorithm is not None:
+        _details['encryptionAlgorithm'] = encryption_algorithm
+
+    if default_compress is not None:
+        _details['defaultCompress'] = default_compress
+
+    if status is not None:
+        _details['status'] = status
+
+    if extent_management is not None:
+        _details['extentManagement'] = extent_management
+
+    if extent_uniform_size is not None:
+        _details['extentUniformSize'] = cli_util.parse_json_parameter("extent_uniform_size", extent_uniform_size)
+
+    if segment_management is not None:
+        _details['segmentManagement'] = segment_management
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.create_tablespace(
+        managed_database_id=managed_database_id,
+        create_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.create_tablespace_database_named_credential_details.command_name', 'create-tablespace-database-named-credential-details'), help=u"""Creates a tablespace within the Managed Database specified by managedDatabaseId. \n[Command Reference](createTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--name', required=True, help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--database-credential-named-credential-id', required=True, help=u"""The [OCID] of the named credential where the database password metadata is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--is-bigfile', type=click.BOOL, help=u"""Specifies whether the tablespace is a bigfile or smallfile tablespace. A bigfile tablespace contains only one data file or temp file, which can contain up to approximately 4 billion (232) blocks. A smallfile tablespace is a traditional Oracle tablespace, which can contain 1022 data files or temp files, each of which can contain up to approximately 4 million (222) blocks.""")
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files created for the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files created for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--block-size-in-kilobytes', type=click.INT, help=u"""Block size for the tablespace.""")
+@cli_util.option('--is-encrypted', type=click.BOOL, help=u"""Indicates whether the tablespace is encrypted.""")
+@cli_util.option('--encryption-algorithm', help=u"""The name of the encryption algorithm to be used for tablespace encryption.""")
+@cli_util.option('--default-compress', type=custom_types.CliCaseInsensitiveChoice(["NO_COMPRESS", "BASIC_COMPRESS"]), help=u"""The default compression of data for all tables created in the tablespace.""")
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--extent-management', type=custom_types.CliCaseInsensitiveChoice(["AUTOALLOCATE", "UNIFORM"]), help=u"""Specifies how the extents of the tablespace should be managed.""")
+@cli_util.option('--extent-uniform-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the extent when the tablespace is managed with uniform extents of a specific size.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--segment-management', type=custom_types.CliCaseInsensitiveChoice(["AUTO", "MANUAL"]), help=u"""Specifies whether tablespace segment management should be automatic or manual.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def create_tablespace_database_named_credential_details(ctx, from_json, managed_database_id, name, database_credential_named_credential_id, credential_details, type, is_bigfile, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, block_size_in_kilobytes, is_encrypted, encryption_algorithm, default_compress, status, extent_management, extent_uniform_size, segment_management, is_default):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['name'] = name
+    _details['databaseCredential']['namedCredentialId'] = database_credential_named_credential_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if type is not None:
+        _details['type'] = type
+
+    if is_bigfile is not None:
+        _details['isBigfile'] = is_bigfile
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if block_size_in_kilobytes is not None:
+        _details['blockSizeInKilobytes'] = block_size_in_kilobytes
+
+    if is_encrypted is not None:
+        _details['isEncrypted'] = is_encrypted
+
+    if encryption_algorithm is not None:
+        _details['encryptionAlgorithm'] = encryption_algorithm
+
+    if default_compress is not None:
+        _details['defaultCompress'] = default_compress
+
+    if status is not None:
+        _details['status'] = status
+
+    if extent_management is not None:
+        _details['extentManagement'] = extent_management
+
+    if extent_uniform_size is not None:
+        _details['extentUniformSize'] = cli_util.parse_json_parameter("extent_uniform_size", extent_uniform_size)
+
+    if segment_management is not None:
+        _details['segmentManagement'] = segment_management
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    _details['databaseCredential']['credentialType'] = 'NAMED_CREDENTIAL'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.create_tablespace(
+        managed_database_id=managed_database_id,
+        create_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.create_tablespace_database_password_credential_details.command_name', 'create-tablespace-database-password-credential-details'), help=u"""Creates a tablespace within the Managed Database specified by managedDatabaseId. \n[Command Reference](createTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--name', required=True, help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--database-credential-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--is-bigfile', type=click.BOOL, help=u"""Specifies whether the tablespace is a bigfile or smallfile tablespace. A bigfile tablespace contains only one data file or temp file, which can contain up to approximately 4 billion (232) blocks. A smallfile tablespace is a traditional Oracle tablespace, which can contain 1022 data files or temp files, each of which can contain up to approximately 4 million (222) blocks.""")
+@cli_util.option('--data-files', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The list of data files or temp files created for the tablespace.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-count', type=click.INT, help=u"""The number of data files or temp files created for the tablespace. This is for Oracle Managed Files only.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-reusable', type=click.BOOL, help=u"""Specifies whether Oracle can reuse the data file or temp file. Reuse is only allowed when the file name is provided.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--block-size-in-kilobytes', type=click.INT, help=u"""Block size for the tablespace.""")
+@cli_util.option('--is-encrypted', type=click.BOOL, help=u"""Indicates whether the tablespace is encrypted.""")
+@cli_util.option('--encryption-algorithm', help=u"""The name of the encryption algorithm to be used for tablespace encryption.""")
+@cli_util.option('--default-compress', type=custom_types.CliCaseInsensitiveChoice(["NO_COMPRESS", "BASIC_COMPRESS"]), help=u"""The default compression of data for all tables created in the tablespace.""")
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--extent-management', type=custom_types.CliCaseInsensitiveChoice(["AUTOALLOCATE", "UNIFORM"]), help=u"""Specifies how the extents of the tablespace should be managed.""")
+@cli_util.option('--extent-uniform-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the extent when the tablespace is managed with uniform extents of a specific size.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--segment-management', type=custom_types.CliCaseInsensitiveChoice(["AUTO", "MANUAL"]), help=u"""Specifies whether tablespace segment management should be automatic or manual.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'data-files': {'module': 'database_management', 'class': 'list[string]'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'extent-uniform-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def create_tablespace_database_password_credential_details(ctx, from_json, managed_database_id, name, database_credential_password, credential_details, type, is_bigfile, data_files, file_count, file_size, is_reusable, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, block_size_in_kilobytes, is_encrypted, encryption_algorithm, default_compress, status, extent_management, extent_uniform_size, segment_management, is_default, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['name'] = name
+    _details['databaseCredential']['password'] = database_credential_password
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if type is not None:
+        _details['type'] = type
+
+    if is_bigfile is not None:
+        _details['isBigfile'] = is_bigfile
+
+    if data_files is not None:
+        _details['dataFiles'] = cli_util.parse_json_parameter("data_files", data_files)
+
+    if file_count is not None:
+        _details['fileCount'] = file_count
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_reusable is not None:
+        _details['isReusable'] = is_reusable
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if block_size_in_kilobytes is not None:
+        _details['blockSizeInKilobytes'] = block_size_in_kilobytes
+
+    if is_encrypted is not None:
+        _details['isEncrypted'] = is_encrypted
+
+    if encryption_algorithm is not None:
+        _details['encryptionAlgorithm'] = encryption_algorithm
+
+    if default_compress is not None:
+        _details['defaultCompress'] = default_compress
+
+    if status is not None:
+        _details['status'] = status
+
+    if extent_management is not None:
+        _details['extentManagement'] = extent_management
+
+    if extent_uniform_size is not None:
+        _details['extentUniformSize'] = cli_util.parse_json_parameter("extent_uniform_size", extent_uniform_size)
+
+    if segment_management is not None:
+        _details['segmentManagement'] = segment_management
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'PASSWORD'
 
     client = cli_util.build_client('database_management', 'db_management', ctx)
     result = client.create_tablespace(
@@ -19193,6 +20176,350 @@ def resize_data_file(ctx, from_json, managed_database_id, tablespace_name, file_
     cli_util.render_response(result, ctx)
 
 
+@tablespace_group.command(name=cli_util.override('db_management.resize_data_file_tablespace_admin_password_credential_details.command_name', 'resize-data-file-tablespace-admin-password-credential-details'), help=u"""Resizes a data file or temp file within the tablespace. \n[Command Reference](resizeDataFile)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--data-file', required=True, help=u"""Name of the data file or temp file to be resized.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The new size of the data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def resize_data_file_tablespace_admin_password_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, data_file, credential_details_username, credential_details_role, credential_details_password, database_credential, file_size, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['fileType'] = file_type
+    _details['dataFile'] = data_file
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['password'] = credential_details_password
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'PASSWORD'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.resize_data_file(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        resize_data_file_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.resize_data_file_tablespace_admin_secret_credential_details.command_name', 'resize-data-file-tablespace-admin-secret-credential-details'), help=u"""Resizes a data file or temp file within the tablespace. \n[Command Reference](resizeDataFile)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--data-file', required=True, help=u"""Name of the data file or temp file to be resized.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The new size of the data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def resize_data_file_tablespace_admin_secret_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, data_file, credential_details_username, credential_details_role, credential_details_password_secret_id, database_credential, file_size, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['fileType'] = file_type
+    _details['dataFile'] = data_file
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['passwordSecretId'] = credential_details_password_secret_id
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.resize_data_file(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        resize_data_file_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.resize_data_file_database_secret_credential_details.command_name', 'resize-data-file-database-secret-credential-details'), help=u"""Resizes a data file or temp file within the tablespace. \n[Command Reference](resizeDataFile)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--data-file', required=True, help=u"""Name of the data file or temp file to be resized.""")
+@cli_util.option('--database-credential-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The new size of the data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def resize_data_file_database_secret_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, data_file, database_credential_password_secret_id, credential_details, file_size, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['fileType'] = file_type
+    _details['dataFile'] = data_file
+    _details['databaseCredential']['passwordSecretId'] = database_credential_password_secret_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.resize_data_file(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        resize_data_file_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.resize_data_file_database_named_credential_details.command_name', 'resize-data-file-database-named-credential-details'), help=u"""Resizes a data file or temp file within the tablespace. \n[Command Reference](resizeDataFile)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--data-file', required=True, help=u"""Name of the data file or temp file to be resized.""")
+@cli_util.option('--database-credential-named-credential-id', required=True, help=u"""The [OCID] of the named credential where the database password metadata is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The new size of the data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def resize_data_file_database_named_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, data_file, database_credential_named_credential_id, credential_details, file_size, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['fileType'] = file_type
+    _details['dataFile'] = data_file
+    _details['databaseCredential']['namedCredentialId'] = database_credential_named_credential_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    _details['databaseCredential']['credentialType'] = 'NAMED_CREDENTIAL'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.resize_data_file(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        resize_data_file_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.resize_data_file_database_password_credential_details.command_name', 'resize-data-file-database-password-credential-details'), help=u"""Resizes a data file or temp file within the tablespace. \n[Command Reference](resizeDataFile)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--file-type', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATAFILE", "TEMPFILE"]), help=u"""Specifies whether the file is a data file or temp file.""")
+@cli_util.option('--data-file', required=True, help=u"""Name of the data file or temp file to be resized.""")
+@cli_util.option('--database-credential-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The new size of the data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'TablespaceAdminStatus'})
+@cli_util.wrap_exceptions
+def resize_data_file_database_password_credential_details(ctx, from_json, managed_database_id, tablespace_name, file_type, data_file, database_credential_password, credential_details, file_size, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['fileType'] = file_type
+    _details['dataFile'] = data_file
+    _details['databaseCredential']['password'] = database_credential_password
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'PASSWORD'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.resize_data_file(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        resize_data_file_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
 @historic_addm_result_group.command(name=cli_util.override('db_management.run_historic_addm.command_name', 'run-historic-addm'), help=u"""Creates and executes a historic ADDM task using the specified AWR snapshot IDs. If an existing ADDM task uses the provided awr snapshot IDs, the existing task will be returned. \n[Command Reference](runHistoricAddm)""")
 @cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
 @cli_util.option('--start-snapshot-id', required=True, type=click.INT, help=u"""The ID number of the beginning AWR snapshot.""")
@@ -23583,6 +24910,435 @@ def update_tablespace(ctx, from_json, force, managed_database_id, tablespace_nam
 
     if is_default is not None:
         _details['isDefault'] = is_default
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.update_tablespace(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        update_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.update_tablespace_tablespace_admin_password_credential_details.command_name', 'update-tablespace-tablespace-admin-password-credential-details'), help=u"""Updates the attributes of the tablespace specified by tablespaceName within the Managed Database specified by managedDatabaseId. \n[Command Reference](updateTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--name', help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def update_tablespace_tablespace_admin_password_credential_details(ctx, from_json, force, managed_database_id, tablespace_name, credential_details_username, credential_details_role, credential_details_password, database_credential, name, type, file_size, status, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, is_default):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+    if not force:
+        if database_credential or file_size or auto_extend_next_size or auto_extend_max_size:
+            if not click.confirm("WARNING: Updates to database-credential and file-size and auto-extend-next-size and auto-extend-max-size will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['password'] = credential_details_password
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if name is not None:
+        _details['name'] = name
+
+    if type is not None:
+        _details['type'] = type
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if status is not None:
+        _details['status'] = status
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'PASSWORD'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.update_tablespace(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        update_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.update_tablespace_tablespace_admin_secret_credential_details.command_name', 'update-tablespace-tablespace-admin-secret-credential-details'), help=u"""Updates the attributes of the tablespace specified by tablespaceName within the Managed Database specified by managedDatabaseId. \n[Command Reference](updateTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--credential-details-username', required=True, help=u"""The user to connect to the database.""")
+@cli_util.option('--credential-details-role', required=True, type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA"]), help=u"""The role of the database user.""")
+@cli_util.option('--credential-details-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--database-credential', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--name', help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@json_skeleton_utils.get_cli_json_input_option({'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'database-credential': {'module': 'database_management', 'class': 'DatabaseCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def update_tablespace_tablespace_admin_secret_credential_details(ctx, from_json, force, managed_database_id, tablespace_name, credential_details_username, credential_details_role, credential_details_password_secret_id, database_credential, name, type, file_size, status, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, is_default):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+    if not force:
+        if database_credential or file_size or auto_extend_next_size or auto_extend_max_size:
+            if not click.confirm("WARNING: Updates to database-credential and file-size and auto-extend-next-size and auto-extend-max-size will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['credentialDetails'] = {}
+    _details['credentialDetails']['username'] = credential_details_username
+    _details['credentialDetails']['role'] = credential_details_role
+    _details['credentialDetails']['passwordSecretId'] = credential_details_password_secret_id
+
+    if database_credential is not None:
+        _details['databaseCredential'] = cli_util.parse_json_parameter("database_credential", database_credential)
+
+    if name is not None:
+        _details['name'] = name
+
+    if type is not None:
+        _details['type'] = type
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if status is not None:
+        _details['status'] = status
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    _details['credentialDetails']['tablespaceAdminCredentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.update_tablespace(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        update_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.update_tablespace_database_secret_credential_details.command_name', 'update-tablespace-database-secret-credential-details'), help=u"""Updates the attributes of the tablespace specified by tablespaceName within the Managed Database specified by managedDatabaseId. \n[Command Reference](updateTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--database-credential-password-secret-id', required=True, help=u"""The [OCID] of the Secret where the database password is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--name', help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def update_tablespace_database_secret_credential_details(ctx, from_json, force, managed_database_id, tablespace_name, database_credential_password_secret_id, credential_details, name, type, file_size, status, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, is_default, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+    if not force:
+        if credential_details or file_size or auto_extend_next_size or auto_extend_max_size:
+            if not click.confirm("WARNING: Updates to credential-details and file-size and auto-extend-next-size and auto-extend-max-size will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['databaseCredential']['passwordSecretId'] = database_credential_password_secret_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if name is not None:
+        _details['name'] = name
+
+    if type is not None:
+        _details['type'] = type
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if status is not None:
+        _details['status'] = status
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'SECRET'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.update_tablespace(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        update_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.update_tablespace_database_named_credential_details.command_name', 'update-tablespace-database-named-credential-details'), help=u"""Updates the attributes of the tablespace specified by tablespaceName within the Managed Database specified by managedDatabaseId. \n[Command Reference](updateTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--database-credential-named-credential-id', required=True, help=u"""The [OCID] of the named credential where the database password metadata is stored.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--name', help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def update_tablespace_database_named_credential_details(ctx, from_json, force, managed_database_id, tablespace_name, database_credential_named_credential_id, credential_details, name, type, file_size, status, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, is_default):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+    if not force:
+        if credential_details or file_size or auto_extend_next_size or auto_extend_max_size:
+            if not click.confirm("WARNING: Updates to credential-details and file-size and auto-extend-next-size and auto-extend-max-size will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['databaseCredential']['namedCredentialId'] = database_credential_named_credential_id
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if name is not None:
+        _details['name'] = name
+
+    if type is not None:
+        _details['type'] = type
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if status is not None:
+        _details['status'] = status
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    _details['databaseCredential']['credentialType'] = 'NAMED_CREDENTIAL'
+
+    client = cli_util.build_client('database_management', 'db_management', ctx)
+    result = client.update_tablespace(
+        managed_database_id=managed_database_id,
+        tablespace_name=tablespace_name,
+        update_tablespace_details=_details,
+        **kwargs
+    )
+    cli_util.render_response(result, ctx)
+
+
+@tablespace_group.command(name=cli_util.override('db_management.update_tablespace_database_password_credential_details.command_name', 'update-tablespace-database-password-credential-details'), help=u"""Updates the attributes of the tablespace specified by tablespaceName within the Managed Database specified by managedDatabaseId. \n[Command Reference](updateTablespace)""")
+@cli_util.option('--managed-database-id', required=True, help=u"""The [OCID] of the Managed Database.""")
+@cli_util.option('--tablespace-name', required=True, help=u"""The name of the tablespace.""")
+@cli_util.option('--database-credential-password', required=True, help=u"""The database user's password encoded using BASE64 scheme.""")
+@cli_util.option('--credential-details', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--name', help=u"""The name of the tablespace. It must be unique within a database.""")
+@cli_util.option('--type', type=custom_types.CliCaseInsensitiveChoice(["PERMANENT", "TEMPORARY"]), help=u"""The type of tablespace.""")
+@cli_util.option('--file-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of each data file or temp file.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--status', type=custom_types.CliCaseInsensitiveChoice(["READ_ONLY", "READ_WRITE"]), help=u"""The status of the tablespace.""")
+@cli_util.option('--is-auto-extensible', type=click.BOOL, help=u"""Specifies whether the data file or temp file can be extended automatically.""")
+@cli_util.option('--auto-extend-next-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The size of the next increment of disk space to be allocated automatically when more extents are required.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--auto-extend-max-size', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The maximum disk space allowed for automatic extension of the data files or temp files.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--is-max-size-unlimited', type=click.BOOL, help=u"""Specifies whether the disk space of the data file or temp file can be limited.""")
+@cli_util.option('--is-default', type=click.BOOL, help=u"""Specifies whether the tablespace is the default tablespace.""")
+@cli_util.option('--database-credential-username', help=u"""The user to connect to the database.""")
+@cli_util.option('--database-credential-role', type=custom_types.CliCaseInsensitiveChoice(["NORMAL", "SYSDBA", "SYSDG"]), help=u"""The role of the database user.""")
+@cli_util.option('--force', help="""Perform update without prompting for confirmation.""", is_flag=True)
+@json_skeleton_utils.get_cli_json_input_option({'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'credential-details': {'module': 'database_management', 'class': 'TablespaceAdminCredentialDetails'}, 'file-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-next-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}, 'auto-extend-max-size': {'module': 'database_management', 'class': 'TablespaceStorageSize'}}, output_type={'module': 'database_management', 'class': 'Tablespace'})
+@cli_util.wrap_exceptions
+def update_tablespace_database_password_credential_details(ctx, from_json, force, managed_database_id, tablespace_name, database_credential_password, credential_details, name, type, file_size, status, is_auto_extensible, auto_extend_next_size, auto_extend_max_size, is_max_size_unlimited, is_default, database_credential_username, database_credential_role):
+
+    if isinstance(managed_database_id, six.string_types) and len(managed_database_id.strip()) == 0:
+        raise click.UsageError('Parameter --managed-database-id cannot be whitespace or empty string')
+
+    if isinstance(tablespace_name, six.string_types) and len(tablespace_name.strip()) == 0:
+        raise click.UsageError('Parameter --tablespace-name cannot be whitespace or empty string')
+    if not force:
+        if credential_details or file_size or auto_extend_next_size or auto_extend_max_size:
+            if not click.confirm("WARNING: Updates to credential-details and file-size and auto-extend-next-size and auto-extend-max-size will replace any existing values. Are you sure you want to continue?"):
+                ctx.abort()
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['databaseCredential'] = {}
+    _details['databaseCredential']['password'] = database_credential_password
+
+    if credential_details is not None:
+        _details['credentialDetails'] = cli_util.parse_json_parameter("credential_details", credential_details)
+
+    if name is not None:
+        _details['name'] = name
+
+    if type is not None:
+        _details['type'] = type
+
+    if file_size is not None:
+        _details['fileSize'] = cli_util.parse_json_parameter("file_size", file_size)
+
+    if status is not None:
+        _details['status'] = status
+
+    if is_auto_extensible is not None:
+        _details['isAutoExtensible'] = is_auto_extensible
+
+    if auto_extend_next_size is not None:
+        _details['autoExtendNextSize'] = cli_util.parse_json_parameter("auto_extend_next_size", auto_extend_next_size)
+
+    if auto_extend_max_size is not None:
+        _details['autoExtendMaxSize'] = cli_util.parse_json_parameter("auto_extend_max_size", auto_extend_max_size)
+
+    if is_max_size_unlimited is not None:
+        _details['isMaxSizeUnlimited'] = is_max_size_unlimited
+
+    if is_default is not None:
+        _details['isDefault'] = is_default
+
+    if database_credential_username is not None:
+        _details['databaseCredential']['username'] = database_credential_username
+
+    if database_credential_role is not None:
+        _details['databaseCredential']['role'] = database_credential_role
+
+    _details['databaseCredential']['credentialType'] = 'PASSWORD'
 
     client = cli_util.build_client('database_management', 'db_management', ctx)
     result = client.update_tablespace(

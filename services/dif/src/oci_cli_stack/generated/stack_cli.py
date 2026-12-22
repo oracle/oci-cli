@@ -64,7 +64,7 @@ dif_root_group.add_command(stack_collection_group)
 @stack_group.command(name=cli_util.override('dif.add_service.command_name', 'add'), help=u"""Add new service or update existing service. \n[Command Reference](addService)""")
 @cli_util.option('--stack-id', required=True, help=u"""The [OCID] of the Stack.""")
 @cli_util.option('--stack-templates', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATALAKE", "DATAPIPELINE", "AISERVICES", "DATATRANSFORMATION", "DEVOPSTOOLKIT"]), multiple=True, help=u"""List of templates to be added for the stack.""")
-@cli_util.option('--services', required=True, type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE"]), multiple=True, help=u"""List of services to be added for the stack.""")
+@cli_util.option('--services', required=True, type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE", "MANAGEDKAFKA", "CACHE", "DATAINTEGRATION", "ENTERPRISEAI", "OPENSEARCH", "POSTGRESQL"]), multiple=True, help=u"""List of services to be added for the stack.""")
 @cli_util.option('--adb', type=custom_types.CLI_COMPLEX_TYPE, help=u"""ADB details if adb is included in the services to be added.
 
 This option is a JSON list with items of type AdbDetail.  For documentation on AdbDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/AdbDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -89,16 +89,34 @@ This option is a JSON list with items of type OmkDetail.  For documentation on O
 @cli_util.option('--oke', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OKE Details if oke is included in services to be added.
 
 This option is a JSON list with items of type OkeDetail.  For documentation on OkeDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OkeDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--managedkafka', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Managed Kafka cluster details if managedkafka is included in the services to be added.
+
+This option is a JSON list with items of type ManagedKafkaDetail.  For documentation on ManagedKafkaDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/ManagedKafkaDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--dataintegration', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Data Integration Details if Data Integration is included in services to be added.
+
+This option is a JSON list with items of type DataIntegrationDetail.  For documentation on DataIntegrationDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/DataIntegrationDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--enterpriseai', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Enterprise AI details if enterpriseai is included in services to be added.
+
+This option is a JSON list with items of type EnterpriseAiDetail.  For documentation on EnterpriseAiDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/EnterpriseAiDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--opensearch', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OpenSearch details if opensearch is included in services to be added.
+
+This option is a JSON list with items of type OpenSearchDetail.  For documentation on OpenSearchDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OpenSearchDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--postgresql', type=custom_types.CLI_COMPLEX_TYPE, help=u"""PostgreSql DB System details if postgresql is included in the services to be added.
+
+This option is a JSON list with items of type PostgreSqlDbSystemDetail.  For documentation on PostgreSqlDbSystemDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/PostgreSqlDbSystemDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--cache', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OCI Cache details if CACHE is included in services to be added.
+
+This option is a JSON list with items of type CacheServiceDetail.  For documentation on CacheServiceDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/CacheServiceDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "NEEDS_ATTENTION", "FAILED", "SUCCEEDED", "CANCELLING", "CANCELLED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELLED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}})
+@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaDetail]'}, 'dataintegration': {'module': 'dif', 'class': 'list[DataIntegrationDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiDetail]'}, 'opensearch': {'module': 'dif', 'class': 'list[OpenSearchDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgreSqlDbSystemDetail]'}, 'cache': {'module': 'dif', 'class': 'list[CacheServiceDetail]'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaDetail]'}, 'dataintegration': {'module': 'dif', 'class': 'list[DataIntegrationDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiDetail]'}, 'opensearch': {'module': 'dif', 'class': 'list[OpenSearchDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgreSqlDbSystemDetail]'}, 'cache': {'module': 'dif', 'class': 'list[CacheServiceDetail]'}})
 @cli_util.wrap_exceptions
-def add_service(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, stack_id, stack_templates, services, adb, ggcs, dataflow, objectstorage, genai, aidataplatform, omk, oke, if_match):
+def add_service(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, stack_id, stack_templates, services, adb, ggcs, dataflow, objectstorage, genai, aidataplatform, omk, oke, managedkafka, dataintegration, enterpriseai, opensearch, postgresql, cache, if_match):
 
     if isinstance(stack_id, six.string_types) and len(stack_id.strip()) == 0:
         raise click.UsageError('Parameter --stack-id cannot be whitespace or empty string')
@@ -135,6 +153,24 @@ def add_service(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_
 
     if oke is not None:
         _details['oke'] = cli_util.parse_json_parameter("oke", oke)
+
+    if managedkafka is not None:
+        _details['managedkafka'] = cli_util.parse_json_parameter("managedkafka", managedkafka)
+
+    if dataintegration is not None:
+        _details['dataintegration'] = cli_util.parse_json_parameter("dataintegration", dataintegration)
+
+    if enterpriseai is not None:
+        _details['enterpriseai'] = cli_util.parse_json_parameter("enterpriseai", enterpriseai)
+
+    if opensearch is not None:
+        _details['opensearch'] = cli_util.parse_json_parameter("opensearch", opensearch)
+
+    if postgresql is not None:
+        _details['postgresql'] = cli_util.parse_json_parameter("postgresql", postgresql)
+
+    if cache is not None:
+        _details['cache'] = cli_util.parse_json_parameter("cache", cache)
 
     client = cli_util.build_client('dif', 'stack', ctx)
     result = client.add_service(
@@ -263,7 +299,7 @@ def change_stack_compartment(ctx, from_json, wait_for_state, max_wait_seconds, w
 @cli_util.option('--display-name', required=True, help=u"""A user-friendly name. Should be unique per compartment. Avoid entering confidential information.""")
 @cli_util.option('--compartment-id', required=True, help=u"""The [OCID] of the compartment to create the Stack in.""")
 @cli_util.option('--stack-templates', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATALAKE", "DATAPIPELINE", "AISERVICES", "DATATRANSFORMATION", "DEVOPSTOOLKIT"]), multiple=True, help=u"""List of templates to be onboarded for the stack.""")
-@cli_util.option('--services', required=True, type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE"]), multiple=True, help=u"""List of services to be onboarded for the stack.""")
+@cli_util.option('--services', required=True, type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE", "MANAGEDKAFKA", "CACHE", "DATAINTEGRATION", "ENTERPRISEAI", "OPENSEARCH", "POSTGRESQL"]), multiple=True, help=u"""List of services to be onboarded for the stack.""")
 @cli_util.option('--notification-email', help=u"""email id to which the stack notifications would be sent.""")
 @cli_util.option('--adb', type=custom_types.CLI_COMPLEX_TYPE, help=u"""ADB details if adb is included in the services.
 
@@ -289,6 +325,24 @@ This option is a JSON list with items of type OmkDetail.  For documentation on O
 @cli_util.option('--oke', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OKE Details if oke is included in services.
 
 This option is a JSON list with items of type OkeDetail.  For documentation on OkeDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OkeDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--managedkafka', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Managed Kafka cluster details if managedkafka is included in the services.
+
+This option is a JSON list with items of type ManagedKafkaDetail.  For documentation on ManagedKafkaDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/ManagedKafkaDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--dataintegration', type=custom_types.CLI_COMPLEX_TYPE, help=u"""DataIntegration Details if DataIntegration is included in services.
+
+This option is a JSON list with items of type DataIntegrationDetail.  For documentation on DataIntegrationDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/DataIntegrationDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--enterpriseai', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Enterprise AI details if enterpriseai is included in services.
+
+This option is a JSON list with items of type EnterpriseAiDetail.  For documentation on EnterpriseAiDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/EnterpriseAiDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--opensearch', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OpenSearch details if opensearch is included in services.
+
+This option is a JSON list with items of type OpenSearchDetail.  For documentation on OpenSearchDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OpenSearchDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--postgresql', type=custom_types.CLI_COMPLEX_TYPE, help=u"""PostgreSql DB System details if postgresql is included in the services.
+
+This option is a JSON list with items of type PostgreSqlDbSystemDetail.  For documentation on PostgreSqlDbSystemDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/PostgreSqlDbSystemDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--cache', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OCI Cache details if CACHE is included in services.
+
+This option is a JSON list with items of type CacheServiceDetail.  For documentation on CacheServiceDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/CacheServiceDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags].
 
 Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -298,12 +352,12 @@ Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_comp
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "NEEDS_ATTENTION", "FAILED", "SUCCEEDED", "CANCELLING", "CANCELLED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELLED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaDetail]'}, 'dataintegration': {'module': 'dif', 'class': 'list[DataIntegrationDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiDetail]'}, 'opensearch': {'module': 'dif', 'class': 'list[OpenSearchDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgreSqlDbSystemDetail]'}, 'cache': {'module': 'dif', 'class': 'list[CacheServiceDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'dif', 'class': 'Stack'})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AiDataPlatformDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaDetail]'}, 'dataintegration': {'module': 'dif', 'class': 'list[DataIntegrationDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiDetail]'}, 'opensearch': {'module': 'dif', 'class': 'list[OpenSearchDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgreSqlDbSystemDetail]'}, 'cache': {'module': 'dif', 'class': 'list[CacheServiceDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}}, output_type={'module': 'dif', 'class': 'Stack'})
 @cli_util.wrap_exceptions
-def create_stack(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, display_name, compartment_id, stack_templates, services, notification_email, adb, ggcs, dataflow, objectstorage, genai, aidataplatform, omk, oke, freeform_tags, defined_tags):
+def create_stack(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, display_name, compartment_id, stack_templates, services, notification_email, adb, ggcs, dataflow, objectstorage, genai, aidataplatform, omk, oke, managedkafka, dataintegration, enterpriseai, opensearch, postgresql, cache, freeform_tags, defined_tags):
 
     kwargs = {}
     kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
@@ -340,6 +394,24 @@ def create_stack(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval
 
     if oke is not None:
         _details['oke'] = cli_util.parse_json_parameter("oke", oke)
+
+    if managedkafka is not None:
+        _details['managedkafka'] = cli_util.parse_json_parameter("managedkafka", managedkafka)
+
+    if dataintegration is not None:
+        _details['dataintegration'] = cli_util.parse_json_parameter("dataintegration", dataintegration)
+
+    if enterpriseai is not None:
+        _details['enterpriseai'] = cli_util.parse_json_parameter("enterpriseai", enterpriseai)
+
+    if opensearch is not None:
+        _details['opensearch'] = cli_util.parse_json_parameter("opensearch", opensearch)
+
+    if postgresql is not None:
+        _details['postgresql'] = cli_util.parse_json_parameter("postgresql", postgresql)
+
+    if cache is not None:
+        _details['cache'] = cli_util.parse_json_parameter("cache", cache)
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
@@ -441,11 +513,15 @@ def delete_stack(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval
 @stack_group.command(name=cli_util.override('dif.deploy_artifacts.command_name', 'deploy-artifacts'), help=u"""DeployArtifacts \n[Command Reference](deployArtifacts)""")
 @cli_util.option('--stack-id', required=True, help=u"""The [OCID] of the Stack.""")
 @cli_util.option('--stack-templates', required=True, type=custom_types.CliCaseInsensitiveChoice(["DATALAKE", "DATAPIPELINE", "AISERVICES", "DATATRANSFORMATION", "DEVOPSTOOLKIT"]), multiple=True, help=u"""List of templates to be onboarded for the stack.""")
-@cli_util.option('--services', required=True, type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE"]), multiple=True, help=u"""List of services to be onboarded for the stack.""")
+@cli_util.option('--services', required=True, type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE", "MANAGEDKAFKA", "CACHE", "DATAINTEGRATION", "ENTERPRISEAI", "OPENSEARCH", "POSTGRESQL"]), multiple=True, help=u"""List of services to be onboarded for the stack.""")
 @cli_util.option('--subnet-id', help=u"""Subnet id for the Private Endpoint creation for artifact deployment.""")
+@cli_util.option('--archive-bucket-instance-id', help=u"""Object Storage bucket instance id for archiving artifacts required for AIDP.""")
 @cli_util.option('--adb', type=custom_types.CLI_COMPLEX_TYPE, help=u"""ADB artifact details if adb is included in the services.
 
 This option is a JSON list with items of type AdbArtifactsDetail.  For documentation on AdbArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/AdbArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--postgresql', type=custom_types.CLI_COMPLEX_TYPE, help=u"""PostgreSQL artifact details if postgresql is included in the services.
+
+This option is a JSON list with items of type PostgresqlArtifactsDetail.  For documentation on PostgresqlArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/PostgresqlArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--ggcs', type=custom_types.CLI_COMPLEX_TYPE, help=u"""GGCS artifact details if ggcs is included in the services.
 
 This option is a JSON list with items of type GgcsArtifactsDetail.  For documentation on GgcsArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/GgcsArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -458,16 +534,28 @@ This option is a JSON list with items of type OmkArtifactsDetail.  For documenta
 @cli_util.option('--oke', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Oke artifact details if oke is included in the services.
 
 This option is a JSON list with items of type OkeArtifactsDetail.  For documentation on OkeArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OkeArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--managedkafka', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Managed Kafka artifact details if managed kafka is included in the services.
+
+This option is a JSON list with items of type ManagedKafkaArtifactsDetail.  For documentation on ManagedKafkaArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/ManagedKafkaArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--dataintegration', type=custom_types.CLI_COMPLEX_TYPE, help=u"""DataIntegration artifact details if DataIntegration is included in the services.
+
+This option is a JSON list with items of type DataIntegrationArtifactsDetail.  For documentation on DataIntegrationArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/DataIntegrationArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--enterpriseai', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Enterprise AI artifact details if enterpriseai is included in the services.
+
+This option is a JSON list with items of type EnterpriseAiArtifactsDetail.  For documentation on EnterpriseAiArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/EnterpriseAiArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--aidataplatform', type=custom_types.CLI_COMPLEX_TYPE, help=u"""AIDP artifact details if aidataplatform is included in the services.
+
+This option is a JSON list with items of type AidpArtifactsDetail.  For documentation on AidpArtifactsDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/AidpArtifactsDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "NEEDS_ATTENTION", "FAILED", "SUCCEEDED", "CANCELLING", "CANCELLED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELLED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbArtifactsDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsArtifactsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowArtifactsDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkArtifactsDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeArtifactsDetail]'}})
+@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbArtifactsDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgresqlArtifactsDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsArtifactsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowArtifactsDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkArtifactsDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeArtifactsDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaArtifactsDetail]'}, 'dataintegration': {'module': 'dif', 'class': 'list[DataIntegrationArtifactsDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiArtifactsDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AidpArtifactsDetail]'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbArtifactsDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsArtifactsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowArtifactsDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkArtifactsDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeArtifactsDetail]'}})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbArtifactsDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgresqlArtifactsDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsArtifactsDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowArtifactsDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkArtifactsDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeArtifactsDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaArtifactsDetail]'}, 'dataintegration': {'module': 'dif', 'class': 'list[DataIntegrationArtifactsDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiArtifactsDetail]'}, 'aidataplatform': {'module': 'dif', 'class': 'list[AidpArtifactsDetail]'}})
 @cli_util.wrap_exceptions
-def deploy_artifacts(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, stack_id, stack_templates, services, subnet_id, adb, ggcs, dataflow, omk, oke, if_match):
+def deploy_artifacts(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, stack_id, stack_templates, services, subnet_id, archive_bucket_instance_id, adb, postgresql, ggcs, dataflow, omk, oke, managedkafka, dataintegration, enterpriseai, aidataplatform, if_match):
 
     if isinstance(stack_id, six.string_types) and len(stack_id.strip()) == 0:
         raise click.UsageError('Parameter --stack-id cannot be whitespace or empty string')
@@ -484,8 +572,14 @@ def deploy_artifacts(ctx, from_json, wait_for_state, max_wait_seconds, wait_inte
     if subnet_id is not None:
         _details['subnetId'] = subnet_id
 
+    if archive_bucket_instance_id is not None:
+        _details['archiveBucketInstanceId'] = archive_bucket_instance_id
+
     if adb is not None:
         _details['adb'] = cli_util.parse_json_parameter("adb", adb)
+
+    if postgresql is not None:
+        _details['postgresql'] = cli_util.parse_json_parameter("postgresql", postgresql)
 
     if ggcs is not None:
         _details['ggcs'] = cli_util.parse_json_parameter("ggcs", ggcs)
@@ -498,6 +592,18 @@ def deploy_artifacts(ctx, from_json, wait_for_state, max_wait_seconds, wait_inte
 
     if oke is not None:
         _details['oke'] = cli_util.parse_json_parameter("oke", oke)
+
+    if managedkafka is not None:
+        _details['managedkafka'] = cli_util.parse_json_parameter("managedkafka", managedkafka)
+
+    if dataintegration is not None:
+        _details['dataintegration'] = cli_util.parse_json_parameter("dataintegration", dataintegration)
+
+    if enterpriseai is not None:
+        _details['enterpriseai'] = cli_util.parse_json_parameter("enterpriseai", enterpriseai)
+
+    if aidataplatform is not None:
+        _details['aidataplatform'] = cli_util.parse_json_parameter("aidataplatform", aidataplatform)
 
     client = cli_util.build_client('dif', 'stack', ctx)
     result = client.deploy_artifacts(
@@ -817,11 +923,66 @@ def list_work_requests(ctx, from_json, all_pages, page_size, compartment_id, wor
     cli_util.render_response(result, ctx)
 
 
+@stack_group.command(name=cli_util.override('dif.retry_stack.command_name', 'retry'), help=u"""Retry Stack Operation. \n[Command Reference](retryStack)""")
+@cli_util.option('--stack-id', required=True, help=u"""The [OCID] of the Stack.""")
+@cli_util.option('--if-match', help=u"""For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.""")
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "NEEDS_ATTENTION", "FAILED", "SUCCEEDED", "CANCELLING", "CANCELLED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELLED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={})
+@cli_util.wrap_exceptions
+def retry_stack(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, stack_id, if_match):
+
+    if isinstance(stack_id, six.string_types) and len(stack_id.strip()) == 0:
+        raise click.UsageError('Parameter --stack-id cannot be whitespace or empty string')
+
+    kwargs = {}
+    if if_match is not None:
+        kwargs['if_match'] = if_match
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+    client = cli_util.build_client('dif', 'stack', ctx)
+    result = client.retry_stack(
+        stack_id=stack_id,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_work_request') and callable(getattr(client, 'get_work_request')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+                if 'opc-work-request-id' not in result.headers:
+                    click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state')
+                    cli_util.render_response(result, ctx)
+                    return
+
+                click.echo('Action completed. Waiting until the work request has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_work_request(result.headers['opc-work-request-id']), 'status', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the work request entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the work request to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
 @stack_group.command(name=cli_util.override('dif.update_stack.command_name', 'update'), help=u"""Updates a Stack. \n[Command Reference](updateStack)""")
 @cli_util.option('--stack-id', required=True, help=u"""The [OCID] of the Stack.""")
 @cli_util.option('--notification-email', help=u"""email id to which the stack notifications would be sent.""")
 @cli_util.option('--stack-templates', type=custom_types.CliCaseInsensitiveChoice(["DATALAKE", "DATAPIPELINE", "AISERVICES", "DATATRANSFORMATION", "DEVOPSTOOLKIT"]), multiple=True, help=u"""List of templates to be updated for the stack.""")
-@cli_util.option('--services', type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE"]), multiple=True, help=u"""List of services to be updated for the stack.""")
+@cli_util.option('--services', type=custom_types.CliCaseInsensitiveChoice(["ADB", "GGCS", "OBJECTSTORAGE", "GENAI", "DATAFLOW", "AIDATAPLATFORM", "OMK", "OKE", "MANAGEDKAFKA", "CACHE", "DATAINTEGRATION", "ENTERPRISEAI", "OPENSEARCH", "POSTGRESQL"]), multiple=True, help=u"""List of services to be updated for the stack.""")
 @cli_util.option('--adb', type=custom_types.CLI_COMPLEX_TYPE, help=u"""ADB details if adb is included in the services to be updated.
 
 This option is a JSON list with items of type AdbUpdateDetail.  For documentation on AdbUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/AdbUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -837,6 +998,27 @@ This option is a JSON list with items of type ObjectStorageUpdateDetail.  For do
 @cli_util.option('--genai', type=custom_types.CLI_COMPLEX_TYPE, help=u"""GenAI Details if genai is included in services to be updated.
 
 This option is a JSON list with items of type GenAiUpdateDetail.  For documentation on GenAiUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/GenAiUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--managedkafka', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Managed Kafka cluster details if managedkafka is included in the services to be updated.
+
+This option is a JSON list with items of type ManagedKafkaUpdateDetail.  For documentation on ManagedKafkaUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/ManagedKafkaUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--opensearch', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OpenSearch Details if opensearch is included in services to be updated.
+
+This option is a JSON list with items of type OpenSearchUpdateDetail.  For documentation on OpenSearchUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OpenSearchUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--enterpriseai', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Enterprise AI details if enterpriseai is included in services to be updated.
+
+This option is a JSON list with items of type EnterpriseAiUpdateDetail.  For documentation on EnterpriseAiUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/EnterpriseAiUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--postgresql', type=custom_types.CLI_COMPLEX_TYPE, help=u"""PostgreSql DB System details if postgresql is included in the services to be updated.
+
+This option is a JSON list with items of type PostgreSqlDbSystemUpdateDetail.  For documentation on PostgreSqlDbSystemUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/PostgreSqlDbSystemUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--omk', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OMK details if omk is included in services to be updated.
+
+This option is a JSON list with items of type OmkUpdateDetail.  For documentation on OmkUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OmkUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--oke', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OKE details if oke is included in services to be updated.
+
+This option is a JSON list with items of type OkeUpdateDetail.  For documentation on OkeUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/OkeUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--cache', type=custom_types.CLI_COMPLEX_TYPE, help=u"""OCI Cache details if CACHE is included in services to be updated.
+
+This option is a JSON list with items of type CacheServiceUpdateDetail.  For documentation on CacheServiceUpdateDetail please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/stack/20250830/datatypes/CacheServiceUpdateDetail.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
 @cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags].
 
 Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
@@ -848,18 +1030,18 @@ Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_comp
 @cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "IN_PROGRESS", "WAITING", "NEEDS_ATTENTION", "FAILED", "SUCCEEDED", "CANCELLING", "CANCELLED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state CANCELLED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
 @cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
 @cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
-@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbUpdateDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsUpdateDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowUpdateDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageUpdateDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiUpdateDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.get_cli_json_input_option({'adb': {'module': 'dif', 'class': 'list[AdbUpdateDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsUpdateDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowUpdateDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageUpdateDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiUpdateDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaUpdateDetail]'}, 'opensearch': {'module': 'dif', 'class': 'list[OpenSearchUpdateDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiUpdateDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgreSqlDbSystemUpdateDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkUpdateDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeUpdateDetail]'}, 'cache': {'module': 'dif', 'class': 'list[CacheServiceUpdateDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.help_option
 @click.pass_context
-@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbUpdateDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsUpdateDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowUpdateDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageUpdateDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiUpdateDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}})
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'adb': {'module': 'dif', 'class': 'list[AdbUpdateDetail]'}, 'ggcs': {'module': 'dif', 'class': 'list[GgcsUpdateDetail]'}, 'dataflow': {'module': 'dif', 'class': 'list[DataflowUpdateDetail]'}, 'objectstorage': {'module': 'dif', 'class': 'list[ObjectStorageUpdateDetail]'}, 'genai': {'module': 'dif', 'class': 'list[GenAiUpdateDetail]'}, 'managedkafka': {'module': 'dif', 'class': 'list[ManagedKafkaUpdateDetail]'}, 'opensearch': {'module': 'dif', 'class': 'list[OpenSearchUpdateDetail]'}, 'enterpriseai': {'module': 'dif', 'class': 'list[EnterpriseAiUpdateDetail]'}, 'postgresql': {'module': 'dif', 'class': 'list[PostgreSqlDbSystemUpdateDetail]'}, 'omk': {'module': 'dif', 'class': 'list[OmkUpdateDetail]'}, 'oke': {'module': 'dif', 'class': 'list[OkeUpdateDetail]'}, 'cache': {'module': 'dif', 'class': 'list[CacheServiceUpdateDetail]'}, 'freeform-tags': {'module': 'dif', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'dif', 'class': 'dict(str, dict(str, object))'}})
 @cli_util.wrap_exceptions
-def update_stack(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, stack_id, notification_email, stack_templates, services, adb, ggcs, dataflow, objectstorage, genai, freeform_tags, defined_tags, if_match):
+def update_stack(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_interval_seconds, stack_id, notification_email, stack_templates, services, adb, ggcs, dataflow, objectstorage, genai, managedkafka, opensearch, enterpriseai, postgresql, omk, oke, cache, freeform_tags, defined_tags, if_match):
 
     if isinstance(stack_id, six.string_types) and len(stack_id.strip()) == 0:
         raise click.UsageError('Parameter --stack-id cannot be whitespace or empty string')
     if not force:
-        if stack_templates or services or adb or ggcs or dataflow or objectstorage or genai or freeform_tags or defined_tags:
-            if not click.confirm("WARNING: Updates to stack-templates and services and adb and ggcs and dataflow and objectstorage and genai and freeform-tags and defined-tags will replace any existing values. Are you sure you want to continue?"):
+        if stack_templates or services or adb or ggcs or dataflow or objectstorage or genai or managedkafka or opensearch or enterpriseai or postgresql or omk or oke or cache or freeform_tags or defined_tags:
+            if not click.confirm("WARNING: Updates to stack-templates and services and adb and ggcs and dataflow and objectstorage and genai and managedkafka and opensearch and enterpriseai and postgresql and omk and oke and cache and freeform-tags and defined-tags will replace any existing values. Are you sure you want to continue?"):
                 ctx.abort()
 
     kwargs = {}
@@ -892,6 +1074,27 @@ def update_stack(ctx, from_json, force, wait_for_state, max_wait_seconds, wait_i
 
     if genai is not None:
         _details['genai'] = cli_util.parse_json_parameter("genai", genai)
+
+    if managedkafka is not None:
+        _details['managedkafka'] = cli_util.parse_json_parameter("managedkafka", managedkafka)
+
+    if opensearch is not None:
+        _details['opensearch'] = cli_util.parse_json_parameter("opensearch", opensearch)
+
+    if enterpriseai is not None:
+        _details['enterpriseai'] = cli_util.parse_json_parameter("enterpriseai", enterpriseai)
+
+    if postgresql is not None:
+        _details['postgresql'] = cli_util.parse_json_parameter("postgresql", postgresql)
+
+    if omk is not None:
+        _details['omk'] = cli_util.parse_json_parameter("omk", omk)
+
+    if oke is not None:
+        _details['oke'] = cli_util.parse_json_parameter("oke", oke)
+
+    if cache is not None:
+        _details['cache'] = cli_util.parse_json_parameter("cache", cache)
 
     if freeform_tags is not None:
         _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)

@@ -956,6 +956,260 @@ def create_sql_endpoint(ctx, from_json, wait_for_state, max_wait_seconds, wait_i
     cli_util.render_response(result, ctx)
 
 
+@sql_endpoint_group.command(name=cli_util.override('data_flow.create_sql_endpoint_sql_endpoint_vcn_config.command_name', 'create-sql-endpoint-sql-endpoint-vcn-config'), help=u"""Create a new Sql Endpoint. \n[Command Reference](createSqlEndpoint)""")
+@cli_util.option('--compartment-id', required=True, help=u"""The identifier of the compartment used with the SQL Endpoint.""")
+@cli_util.option('--display-name', required=True, help=u"""The SQL Endpoint name, which can be changed.""")
+@cli_util.option('--sql-endpoint-version', required=True, help=u"""The version of the SQL Endpoint.""")
+@cli_util.option('--driver-shape', required=True, help=u"""The shape of the SQL Endpoint driver instance.""")
+@cli_util.option('--executor-shape', required=True, help=u"""The shape of the SQL Endpoint worker instance.""")
+@cli_util.option('--min-executor-count', required=True, type=click.INT, help=u"""The minimum number of executors.""")
+@cli_util.option('--max-executor-count', required=True, type=click.INT, help=u"""The maximum number of executors.""")
+@cli_util.option('--metastore-id', required=True, help=u"""Metastore OCID""")
+@cli_util.option('--lake-id', required=True, help=u"""OCI lake OCID""")
+@cli_util.option('--warehouse-bucket-uri', required=True, help=u"""The warehouse bucket URI. It is a Oracle Cloud Infrastructure Object Storage bucket URI as defined here https://docs.oracle.com/en/cloud/paas/atp-cloud/atpud/object-storage-uris.html""")
+@cli_util.option('--network-configuration-vcn-id', required=True, help=u"""The VCN OCID.""")
+@cli_util.option('--network-configuration-subnet-id', required=True, help=u"""The VCN Subnet OCID.""")
+@cli_util.option('--description', help=u"""The description of CreateSQLEndpointDetails.""")
+@cli_util.option('--driver-shape-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--executor-shape-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags]. Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--spark-advanced-configurations', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The Spark configuration passed to the running process. See https://spark.apache.org/docs/latest/configuration.html#available-properties. Example: { \"spark.app.name\" : \"My App Name\", \"spark.shuffle.io.maxRetries\" : \"4\" } Note: Not all Spark properties are permitted to be set.  Attempting to set a property that is not allowed to be overwritten will cause a 400 status to be returned.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--log-group-id', help=u"""The identifier of the log group used with the SQL Endpoint.""")
+@cli_util.option('--log-compartment-id', help=u"""The identifier of the log group compartment used with the SQL Endpoint.""")
+@cli_util.option('--log-display-name', help=u"""The friendly name of the log object used with the SQL Endpoint.""")
+@cli_util.option('--log-retention-duration', type=click.INT, help=u"""Log retention duration in days""")
+@cli_util.option('--network-configuration-host-name-prefix', help=u"""The host name prefix.""")
+@cli_util.option('--network-configuration-nsg-ids', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The OCIDs of Network Security Groups (NSGs).""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--network-configuration-private-endpoint-ip', help=u"""Ip Address of private endpoint""")
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "CANCELLED", "CANCELLING", "FAILED", "INPROGRESS", "SUCCEEDED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state SUCCEEDED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({'driver-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'executor-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'freeform-tags': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'data_flow', 'class': 'dict(str, dict(str, object))'}, 'spark-advanced-configurations': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'network-configuration-nsg-ids': {'module': 'data_flow', 'class': 'list[string]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'driver-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'executor-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'freeform-tags': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'data_flow', 'class': 'dict(str, dict(str, object))'}, 'spark-advanced-configurations': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'network-configuration-nsg-ids': {'module': 'data_flow', 'class': 'list[string]'}}, output_type={'module': 'data_flow', 'class': 'SqlEndpoint'})
+@cli_util.wrap_exceptions
+def create_sql_endpoint_sql_endpoint_vcn_config(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, compartment_id, display_name, sql_endpoint_version, driver_shape, executor_shape, min_executor_count, max_executor_count, metastore_id, lake_id, warehouse_bucket_uri, network_configuration_vcn_id, network_configuration_subnet_id, description, driver_shape_config, executor_shape_config, freeform_tags, defined_tags, spark_advanced_configurations, log_group_id, log_compartment_id, log_display_name, log_retention_duration, network_configuration_host_name_prefix, network_configuration_nsg_ids, network_configuration_private_endpoint_ip):
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['networkConfiguration'] = {}
+    _details['compartmentId'] = compartment_id
+    _details['displayName'] = display_name
+    _details['sqlEndpointVersion'] = sql_endpoint_version
+    _details['driverShape'] = driver_shape
+    _details['executorShape'] = executor_shape
+    _details['minExecutorCount'] = min_executor_count
+    _details['maxExecutorCount'] = max_executor_count
+    _details['metastoreId'] = metastore_id
+    _details['lakeId'] = lake_id
+    _details['warehouseBucketUri'] = warehouse_bucket_uri
+    _details['networkConfiguration']['vcnId'] = network_configuration_vcn_id
+    _details['networkConfiguration']['subnetId'] = network_configuration_subnet_id
+
+    if description is not None:
+        _details['description'] = description
+
+    if driver_shape_config is not None:
+        _details['driverShapeConfig'] = cli_util.parse_json_parameter("driver_shape_config", driver_shape_config)
+
+    if executor_shape_config is not None:
+        _details['executorShapeConfig'] = cli_util.parse_json_parameter("executor_shape_config", executor_shape_config)
+
+    if freeform_tags is not None:
+        _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
+
+    if defined_tags is not None:
+        _details['definedTags'] = cli_util.parse_json_parameter("defined_tags", defined_tags)
+
+    if spark_advanced_configurations is not None:
+        _details['sparkAdvancedConfigurations'] = cli_util.parse_json_parameter("spark_advanced_configurations", spark_advanced_configurations)
+
+    if log_group_id is not None:
+        _details['logGroupId'] = log_group_id
+
+    if log_compartment_id is not None:
+        _details['logCompartmentId'] = log_compartment_id
+
+    if log_display_name is not None:
+        _details['logDisplayName'] = log_display_name
+
+    if log_retention_duration is not None:
+        _details['logRetentionDuration'] = log_retention_duration
+
+    if network_configuration_host_name_prefix is not None:
+        _details['networkConfiguration']['hostNamePrefix'] = network_configuration_host_name_prefix
+
+    if network_configuration_nsg_ids is not None:
+        _details['networkConfiguration']['nsgIds'] = cli_util.parse_json_parameter("network_configuration_nsg_ids", network_configuration_nsg_ids)
+
+    if network_configuration_private_endpoint_ip is not None:
+        _details['networkConfiguration']['privateEndpointIp'] = network_configuration_private_endpoint_ip
+
+    _details['networkConfiguration']['networkType'] = 'VCN'
+
+    client = cli_util.build_client('data_flow', 'data_flow', ctx)
+    result = client.create_sql_endpoint(
+        create_sql_endpoint_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_work_request') and callable(getattr(client, 'get_work_request')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+                if 'opc-work-request-id' not in result.headers:
+                    click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state')
+                    cli_util.render_response(result, ctx)
+                    return
+
+                click.echo('Action completed. Waiting until the work request has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_work_request(result.headers['opc-work-request-id']), 'status', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the work request entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the work request to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
+@sql_endpoint_group.command(name=cli_util.override('data_flow.create_sql_endpoint_sql_endpoint_secure_access_config.command_name', 'create-sql-endpoint-sql-endpoint-secure-access-config'), help=u"""Create a new Sql Endpoint. \n[Command Reference](createSqlEndpoint)""")
+@cli_util.option('--compartment-id', required=True, help=u"""The identifier of the compartment used with the SQL Endpoint.""")
+@cli_util.option('--display-name', required=True, help=u"""The SQL Endpoint name, which can be changed.""")
+@cli_util.option('--sql-endpoint-version', required=True, help=u"""The version of the SQL Endpoint.""")
+@cli_util.option('--driver-shape', required=True, help=u"""The shape of the SQL Endpoint driver instance.""")
+@cli_util.option('--executor-shape', required=True, help=u"""The shape of the SQL Endpoint worker instance.""")
+@cli_util.option('--min-executor-count', required=True, type=click.INT, help=u"""The minimum number of executors.""")
+@cli_util.option('--max-executor-count', required=True, type=click.INT, help=u"""The maximum number of executors.""")
+@cli_util.option('--metastore-id', required=True, help=u"""Metastore OCID""")
+@cli_util.option('--lake-id', required=True, help=u"""OCI lake OCID""")
+@cli_util.option('--warehouse-bucket-uri', required=True, help=u"""The warehouse bucket URI. It is a Oracle Cloud Infrastructure Object Storage bucket URI as defined here https://docs.oracle.com/en/cloud/paas/atp-cloud/atpud/object-storage-uris.html""")
+@cli_util.option('--description', help=u"""The description of CreateSQLEndpointDetails.""")
+@cli_util.option('--driver-shape-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--executor-shape-config', type=custom_types.CLI_COMPLEX_TYPE, help=u"""""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--freeform-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags]. Example: `{\"Department\": \"Finance\"}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--defined-tags', type=custom_types.CLI_COMPLEX_TYPE, help=u"""Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags]. Example: `{\"Operations\": {\"CostCenter\": \"42\"}}`""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--spark-advanced-configurations', type=custom_types.CLI_COMPLEX_TYPE, help=u"""The Spark configuration passed to the running process. See https://spark.apache.org/docs/latest/configuration.html#available-properties. Example: { \"spark.app.name\" : \"My App Name\", \"spark.shuffle.io.maxRetries\" : \"4\" } Note: Not all Spark properties are permitted to be set.  Attempting to set a property that is not allowed to be overwritten will cause a 400 status to be returned.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--log-group-id', help=u"""The identifier of the log group used with the SQL Endpoint.""")
+@cli_util.option('--log-compartment-id', help=u"""The identifier of the log group compartment used with the SQL Endpoint.""")
+@cli_util.option('--log-display-name', help=u"""The friendly name of the log object used with the SQL Endpoint.""")
+@cli_util.option('--log-retention-duration', type=click.INT, help=u"""Log retention duration in days""")
+@cli_util.option('--network-configuration-access-control-rules', type=custom_types.CLI_COMPLEX_TYPE, help=u"""A list of SecureAccessControlRule's to which access is limited to
+
+This option is a JSON list with items of type SecureAccessControlRule.  For documentation on SecureAccessControlRule please see our API reference: https://docs.oracle.com/en-us/iaas/api/#/en/dataflow/20200129/datatypes/SecureAccessControlRule.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP)
+@cli_util.option('--network-configuration-public-endpoint-ip', help=u"""Ip Address of public endpoint""")
+@cli_util.option('--wait-for-state', type=custom_types.CliCaseInsensitiveChoice(["ACCEPTED", "CANCELLED", "CANCELLING", "FAILED", "INPROGRESS", "SUCCEEDED"]), multiple=True, help="""This operation asynchronously creates, modifies or deletes a resource and uses a work request to track the progress of the operation. Specify this option to perform the action and then wait until the work request reaches a certain state. Multiple states can be specified, returning on the first state. For example, --wait-for-state ACCEPTED --wait-for-state SUCCEEDED would return on whichever lifecycle state is reached first. If timeout is reached, a return code of 2 is returned. For any other error, a return code of 1 is returned.""")
+@cli_util.option('--max-wait-seconds', type=click.INT, help="""The maximum time to wait for the work request to reach the state defined by --wait-for-state. Defaults to 1200 seconds.""")
+@cli_util.option('--wait-interval-seconds', type=click.INT, help="""Check every --wait-interval-seconds to see whether the work request has reached the state defined by --wait-for-state. Defaults to 30 seconds.""")
+@json_skeleton_utils.get_cli_json_input_option({'driver-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'executor-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'freeform-tags': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'data_flow', 'class': 'dict(str, dict(str, object))'}, 'spark-advanced-configurations': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'network-configuration-access-control-rules': {'module': 'data_flow', 'class': 'list[SecureAccessControlRule]'}})
+@cli_util.help_option
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(input_params_to_complex_types={'driver-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'executor-shape-config': {'module': 'data_flow', 'class': 'ShapeConfig'}, 'freeform-tags': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'defined-tags': {'module': 'data_flow', 'class': 'dict(str, dict(str, object))'}, 'spark-advanced-configurations': {'module': 'data_flow', 'class': 'dict(str, string)'}, 'network-configuration-access-control-rules': {'module': 'data_flow', 'class': 'list[SecureAccessControlRule]'}}, output_type={'module': 'data_flow', 'class': 'SqlEndpoint'})
+@cli_util.wrap_exceptions
+def create_sql_endpoint_sql_endpoint_secure_access_config(ctx, from_json, wait_for_state, max_wait_seconds, wait_interval_seconds, compartment_id, display_name, sql_endpoint_version, driver_shape, executor_shape, min_executor_count, max_executor_count, metastore_id, lake_id, warehouse_bucket_uri, description, driver_shape_config, executor_shape_config, freeform_tags, defined_tags, spark_advanced_configurations, log_group_id, log_compartment_id, log_display_name, log_retention_duration, network_configuration_access_control_rules, network_configuration_public_endpoint_ip):
+
+    kwargs = {}
+    kwargs['opc_request_id'] = cli_util.use_or_generate_request_id(ctx.obj['request_id'])
+
+    _details = {}
+    _details['networkConfiguration'] = {}
+    _details['compartmentId'] = compartment_id
+    _details['displayName'] = display_name
+    _details['sqlEndpointVersion'] = sql_endpoint_version
+    _details['driverShape'] = driver_shape
+    _details['executorShape'] = executor_shape
+    _details['minExecutorCount'] = min_executor_count
+    _details['maxExecutorCount'] = max_executor_count
+    _details['metastoreId'] = metastore_id
+    _details['lakeId'] = lake_id
+    _details['warehouseBucketUri'] = warehouse_bucket_uri
+
+    if description is not None:
+        _details['description'] = description
+
+    if driver_shape_config is not None:
+        _details['driverShapeConfig'] = cli_util.parse_json_parameter("driver_shape_config", driver_shape_config)
+
+    if executor_shape_config is not None:
+        _details['executorShapeConfig'] = cli_util.parse_json_parameter("executor_shape_config", executor_shape_config)
+
+    if freeform_tags is not None:
+        _details['freeformTags'] = cli_util.parse_json_parameter("freeform_tags", freeform_tags)
+
+    if defined_tags is not None:
+        _details['definedTags'] = cli_util.parse_json_parameter("defined_tags", defined_tags)
+
+    if spark_advanced_configurations is not None:
+        _details['sparkAdvancedConfigurations'] = cli_util.parse_json_parameter("spark_advanced_configurations", spark_advanced_configurations)
+
+    if log_group_id is not None:
+        _details['logGroupId'] = log_group_id
+
+    if log_compartment_id is not None:
+        _details['logCompartmentId'] = log_compartment_id
+
+    if log_display_name is not None:
+        _details['logDisplayName'] = log_display_name
+
+    if log_retention_duration is not None:
+        _details['logRetentionDuration'] = log_retention_duration
+
+    if network_configuration_access_control_rules is not None:
+        _details['networkConfiguration']['accessControlRules'] = cli_util.parse_json_parameter("network_configuration_access_control_rules", network_configuration_access_control_rules)
+
+    if network_configuration_public_endpoint_ip is not None:
+        _details['networkConfiguration']['publicEndpointIp'] = network_configuration_public_endpoint_ip
+
+    _details['networkConfiguration']['networkType'] = 'SECURE_ACCESS'
+
+    client = cli_util.build_client('data_flow', 'data_flow', ctx)
+    result = client.create_sql_endpoint(
+        create_sql_endpoint_details=_details,
+        **kwargs
+    )
+    if wait_for_state:
+
+        if hasattr(client, 'get_work_request') and callable(getattr(client, 'get_work_request')):
+            try:
+                wait_period_kwargs = {}
+                if max_wait_seconds is not None:
+                    wait_period_kwargs['max_wait_seconds'] = max_wait_seconds
+                if wait_interval_seconds is not None:
+                    wait_period_kwargs['max_interval_seconds'] = wait_interval_seconds
+                if 'opc-work-request-id' not in result.headers:
+                    click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state')
+                    cli_util.render_response(result, ctx)
+                    return
+
+                click.echo('Action completed. Waiting until the work request has entered state: {}'.format(wait_for_state), file=sys.stderr)
+                result = oci.wait_until(client, client.get_work_request(result.headers['opc-work-request-id']), 'status', wait_for_state, **wait_period_kwargs)
+            except oci.exceptions.MaximumWaitTimeExceeded as e:
+                # If we fail, we should show an error, but we should still provide the information to the customer
+                click.echo('Failed to wait until the work request entered the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                sys.exit(2)
+            except Exception:
+                click.echo('Encountered error while waiting for work request to enter the specified state. Outputting last known resource state', file=sys.stderr)
+                cli_util.render_response(result, ctx)
+                raise
+        else:
+            click.echo('Unable to wait for the work request to enter the specified state', file=sys.stderr)
+    cli_util.render_response(result, ctx)
+
+
 @statement_group.command(name=cli_util.override('data_flow.create_statement.command_name', 'create'), help=u"""Executes a statement for a Session run. \n[Command Reference](createStatement)""")
 @cli_util.option('--code', required=True, help=u"""The statement code to execute. Example: `println(sc.version)`""")
 @cli_util.option('--run-id', required=True, help=u"""The unique ID for the run""")

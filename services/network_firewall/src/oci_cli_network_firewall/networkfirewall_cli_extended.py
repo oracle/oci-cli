@@ -30,6 +30,15 @@ from oci_cli import custom_types
 import json
 
 
+# Keep AURL rule guidance in the extension so regenerated commands retain it.
+security_rule_profiles_help = """Attach one URL filtering profile from the same Network Firewall Policy using urlFilteringProfileName. Supported with action ALLOW, or action INSPECT with inspection INTRUSION_DETECTION or INTRUSION_PREVENTION. Not supported with DROP or REJECT."""
+decryption_rule_condition_help = """A JSON object containing optional sourceAddress, destinationAddress, services, url and predefinedUrlCategory arrays. services contains Service List names and url contains custom URL List names from the same policy; predefinedUrlCategory contains predefined category names. Predefined URL Lists cannot be used in url. These criteria apply to both DECRYPT and NO_DECRYPT. Use the services key (plural), unlike service in a security rule condition."""
+for command in (networkfirewall_cli.create_security_rule, networkfirewall_cli.update_security_rule):
+    cli_util.update_param_help(command, 'inspection_profiles', security_rule_profiles_help + '\n\n' + cli_util.get_param(command, 'inspection_profiles').help.strip(), example='`{"urlFilteringProfileName": "aurl_profile"}`')
+for command in (networkfirewall_cli.create_decryption_rule, networkfirewall_cli.update_decryption_rule):
+    cli_util.update_param_help(command, 'condition', decryption_rule_condition_help + '\n\n' + cli_util.get_param(command, 'condition').help.strip())
+
+
 def _normalize_service_type(service_type):
     if service_type == "TCP":
         return "TCP_SERVICE"
@@ -250,7 +259,7 @@ def upload_services_extended(ctx, **kwargs):
     '--bulk-upload-security-rules-details',
     required=True,
     type=custom_types.CLI_COMPLEX_TYPE,
-    help=u"""Request Details to bulk import the security rules for the Network Firewall Policy resource."""
+    help=u"""A JSON array of security rules. Each item requires name, action and a condition object. To attach a URL filtering profile, set inspectionProfiles to {"urlFilteringProfileName": "aurl_profile"}. The profile must exist in the same policy; supported actions are ALLOW, or INSPECT with INTRUSION_DETECTION or INTRUSION_PREVENTION. Accepts inline JSON or file://path/to/file."""
 )
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(
@@ -288,7 +297,7 @@ def upload_security_rules_extended(ctx, **kwargs):
     '--bulk-upload-decryption-rules-details',
     required=True,
     type=custom_types.CLI_COMPLEX_TYPE,
-    help=u"""Request Details to bulk import the decryption rules for the Network Firewall Policy resource."""
+    help=u"""A JSON array of decryption rules. Each item requires name, action and a condition object. The condition can include services (Service List names), url (custom URL List names) and predefinedUrlCategory (category names). Referenced lists must exist in the same policy. The criteria apply to DECRYPT and NO_DECRYPT; DECRYPT also requires the appropriate decryption profile and mapped secret. Accepts inline JSON or file://path/to/file."""
 )
 @click.pass_context
 @json_skeleton_utils.json_skeleton_generation_handler(
@@ -427,6 +436,44 @@ def upload_url_lists_extended(ctx, **kwargs):
 
 
 @cli_util.copy_params_from_generated_command(
+    networkfirewall_cli.bulk_upload_url_filtering_profiles,
+    params_to_exclude=['bulk_upload_url_filtering_profiles_details']
+)
+@networkfirewall_cli.url_filtering_profile_group.command(
+    name='bulk-upload',
+    help=networkfirewall_cli.bulk_upload_url_filtering_profiles.help
+)
+@cli_util.option(
+    '--bulk-upload-url-filtering-profiles-details',
+    type=custom_types.CLI_COMPLEX_TYPE,
+    required=True,
+    help=u"""Request Details to bulk import URL filtering profiles for the Network Firewall Policy resource."""
+)
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(
+    input_params_to_complex_types={
+        'bulk-upload-url-filtering-profiles-details': {
+            'module': 'network_firewall', 'class': 'list[CreateUrlFilteringProfileDetails]'
+        }
+    }
+)
+@json_skeleton_utils.get_cli_json_input_option(
+    {'bulk-upload-url-filtering-profiles-details': {
+        'module': 'network_firewall', 'class': 'list[CreateUrlFilteringProfileDetails]'
+    }}
+)
+@cli_util.wrap_exceptions
+def upload_url_filtering_profiles_extended(ctx, **kwargs):
+    upload_file = cli_util.parse_json_parameter(
+        "bulk_upload_url_filtering_profiles_details",
+        kwargs['bulk_upload_url_filtering_profiles_details']
+    )
+    del kwargs['bulk_upload_url_filtering_profiles_details']
+    kwargs['bulk_upload_url_filtering_profiles_details'] = json.dumps(upload_file)
+    ctx.invoke(networkfirewall_cli.bulk_upload_url_filtering_profiles, **kwargs)
+
+
+@cli_util.copy_params_from_generated_command(
     networkfirewall_cli.bulk_upload_tunnel_inspection_rules,
     params_to_exclude=['bulk_upload_tunnel_inspection_rules_details']
 )
@@ -500,6 +547,68 @@ def upload_nat_rules_extended(ctx, **kwargs):
     del kwargs['bulk_upload_nat_rules_details']
     kwargs['bulk_upload_nat_rules_details'] = json.dumps(upload_file)
     ctx.invoke(networkfirewall_cli.bulk_upload_nat_rules, **kwargs)
+
+
+@cli_util.copy_params_from_generated_command(
+    networkfirewall_cli.create_url_filtering_profile,
+    params_to_exclude=['log_http_headers'],
+    copy_from_json=False
+)
+@networkfirewall_cli.url_filtering_profile_group.command(
+    name='create',
+    help=networkfirewall_cli.create_url_filtering_profile.help
+)
+@cli_util.option(
+    '--log-http-headers',
+    type=custom_types.CLI_COMPLEX_TYPE,
+    help=u"""HTTP request headers to log. When supplied, specify one or more unique supported headers.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP
+)
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(
+    input_params_to_complex_types={
+        'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'},
+        'log-http-headers': {'module': 'network_firewall', 'class': 'list[str]'}
+    },
+    output_type={'module': 'network_firewall', 'class': 'UrlFilteringProfile'}
+)
+@json_skeleton_utils.get_cli_json_input_option({
+    'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'},
+    'log-http-headers': {'module': 'network_firewall', 'class': 'list[str]'}
+})
+@cli_util.wrap_exceptions
+def create_url_filtering_profile_extended(ctx, **kwargs):
+    ctx.invoke(networkfirewall_cli.create_url_filtering_profile, **kwargs)
+
+
+@cli_util.copy_params_from_generated_command(
+    networkfirewall_cli.update_url_filtering_profile,
+    params_to_exclude=['log_http_headers'],
+    copy_from_json=False
+)
+@networkfirewall_cli.url_filtering_profile_group.command(
+    name='update',
+    help=networkfirewall_cli.update_url_filtering_profile.help
+)
+@cli_util.option(
+    '--log-http-headers',
+    type=custom_types.CLI_COMPLEX_TYPE,
+    help=u"""HTTP request headers to log. When supplied, specify one or more unique supported headers.""" + custom_types.cli_complex_type.COMPLEX_TYPE_HELP
+)
+@click.pass_context
+@json_skeleton_utils.json_skeleton_generation_handler(
+    input_params_to_complex_types={
+        'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'},
+        'log-http-headers': {'module': 'network_firewall', 'class': 'list[str]'}
+    },
+    output_type={'module': 'network_firewall', 'class': 'UrlFilteringProfile'}
+)
+@json_skeleton_utils.get_cli_json_input_option({
+    'actions': {'module': 'network_firewall', 'class': 'list[UrlCategoryAction]'},
+    'log-http-headers': {'module': 'network_firewall', 'class': 'list[str]'}
+})
+@cli_util.wrap_exceptions
+def update_url_filtering_profile_extended(ctx, **kwargs):
+    ctx.invoke(networkfirewall_cli.update_url_filtering_profile, **kwargs)
 
 
 @cli_util.copy_params_from_generated_command(

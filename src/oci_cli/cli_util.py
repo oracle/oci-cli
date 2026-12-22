@@ -1253,7 +1253,12 @@ def make_dict_keys_camel_case(original_obj, parameter_name=None, complex_paramet
         camelize_keys = True
         if complex_type_definition:
             class_name = complex_type_definition['class']
-            if class_name.find("dict(str,") == 0 or class_name not in MODULE_TO_TYPE_MAPPINGS[complex_type_definition['module']]:
+            module_types = MODULE_TO_TYPE_MAPPINGS.get(complex_type_definition['module'], {})
+            opaque_model = False
+            if class_name in module_types:
+                model = module_types[class_name]
+                opaque_model = not model().swagger_types and not model().attribute_map
+            if class_name.find("dict(str,") == 0 or class_name == 'object' or class_name not in module_types or opaque_model:
                 # If the parameter is a dict of string --> <something>, then the keys are things which the customer provides and so we don't
                 # want to reinterpret them.
                 #
@@ -1277,7 +1282,7 @@ def make_dict_keys_camel_case(original_obj, parameter_name=None, complex_paramet
                         'module': complex_type_definition['module'],
                         'class': re.match(r'dict\(([^,]*), (.*)\)', complex_type_definition['class']).group(2)
                     }
-                elif complex_type_definition['class'] not in MODULE_TO_TYPE_MAPPINGS[complex_type_definition['module']]:
+                elif complex_type_definition['class'] not in MODULE_TO_TYPE_MAPPINGS.get(complex_type_definition['module'], {}) or opaque_model:
                     param_type_to_pass = complex_type_definition
                 else:
                     cls_type = MODULE_TO_TYPE_MAPPINGS[complex_type_definition['module']][complex_type_definition['class']]
@@ -1319,9 +1324,17 @@ def make_dict_keys_camel_case(original_obj, parameter_name=None, complex_paramet
         list_type = None
         if complex_type_definition and complex_type_definition['class'].find('list[') == 0:
             list_type = {'module': complex_type_definition['module'], 'class': re.match(r'list\[(.*)\]', complex_type_definition['class']).group(1)}  # noqa: W605
-        elif complex_type_definition and complex_type_definition['class'] not in MODULE_TO_TYPE_MAPPINGS[complex_type_definition['module']]:
-            # Preserve arbitrary object semantics for arrays inside dict(str, object) values.
-            list_type = complex_type_definition
+        elif complex_type_definition:
+            module_types = MODULE_TO_TYPE_MAPPINGS.get(complex_type_definition['module'], {})
+            class_name = complex_type_definition['class']
+            opaque_model = False
+            if class_name in module_types:
+                model = module_types[class_name]
+                opaque_model = not model().swagger_types and not model().attribute_map
+            if class_name not in module_types or class_name == 'object' or opaque_model:
+                # Preserve arbitrary object semantics for arrays inside
+                # dict(str, object) and empty-model JSON values.
+                list_type = complex_type_definition
 
         for obj in original_obj:
             new_list.append(make_dict_keys_camel_case(obj, complex_parameter_type=list_type))
