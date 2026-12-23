@@ -80,3 +80,20 @@ class TestWorkPool(unittest.TestCase):
 
     def test_wpfc_clear(self):
         self.wpfc.clear()
+
+    def test_submit_releases_semaphore_on_add_completion_callback_error(self):
+        class FailingCallbackTask:
+            def add_completion_callback(self, callback):
+                raise RuntimeError('callback registration failed')
+
+            def do_work(self):
+                return None
+
+        pool = WorkPool(pool_size=1, max_workers=1)
+        try:
+            with self.assertRaises(RuntimeError):
+                pool.submit(FailingCallbackTask())
+            self.assertTrue(pool._sempahore._semaphore.acquire(blocking=False))
+            pool._sempahore._semaphore.release()
+        finally:
+            pool.wait_for_completion()
