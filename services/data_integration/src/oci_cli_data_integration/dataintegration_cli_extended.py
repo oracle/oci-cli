@@ -121,7 +121,7 @@ def create_connection_extended(ctx, **kwargs):
                 'password': kwargs['password']
             }
         )
-        ctx.invoke(dataintegration_cli.create_connection_create_connection_from_lake, **oracle_db_args)
+        ctx.invoke(dataintegration_cli.create_connection_create_connection_from_lake, **oracle_lakehouse_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'ORACLE_REST_BASIC_AUTH_CONNECTION':
         oracle_rest_auth_args = {}
         oracle_rest_auth_args.update(common_args)
@@ -131,7 +131,7 @@ def create_connection_extended(ctx, **kwargs):
                 'password': kwargs['password']
             }
         )
-        ctx.invoke(dataintegration_cli.create_connection_create_connection_from_rest_basic_auth, **oracle_db_args)
+        ctx.invoke(dataintegration_cli.create_connection_create_connection_from_rest_basic_auth, **oracle_rest_auth_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'ORACLE_REST_NO_AUTH_CONNECTION':
         oracle_rest_no_auth_args = {}
         oracle_rest_no_auth_args.update(common_args)
@@ -141,7 +141,7 @@ def create_connection_extended(ctx, **kwargs):
                 'password': kwargs['password']
             }
         )
-        ctx.invoke(dataintegration_cli.create_connection_create_connection_from_rest_no_auth, **oracle_db_args)
+        ctx.invoke(dataintegration_cli.create_connection_create_connection_from_rest_no_auth, **oracle_rest_no_auth_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'HDFS_CONNECTION':
         temp_args = {}
         temp_args.update(common_args)
@@ -198,7 +198,6 @@ def create_connection_extended(ctx, **kwargs):
             }
         )
         ctx.invoke(dataintegration_cli.create_connection_create_connection_from_oracle_siebel, **temp_args)
-        ctx.invoke(dataintegration_cli.create_connection_create_connection_from_rest_no_auth, **oracle_rest_no_auth_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'OAUTH2_CONNECTION':
         oracle_o_auth2_auth_args = {}
         oracle_o_auth2_auth_args.update(common_args)
@@ -329,7 +328,7 @@ def update_connection_extended(ctx, **kwargs):
                 'password': kwargs['password']
             }
         )
-        ctx.invoke(dataintegration_cli.update_connection_update_connection_from_lake, **oracle_db_args)
+        ctx.invoke(dataintegration_cli.update_connection_update_connection_from_lake, **oracle_lakehouse_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'ORACLE_REST_BASIC_AUTH_CONNECTION':
         oracle_rest_auth_args = {}
         oracle_rest_auth_args.update(common_args)
@@ -339,7 +338,7 @@ def update_connection_extended(ctx, **kwargs):
                 'password': kwargs['password']
             }
         )
-        ctx.invoke(dataintegration_cli.update_connection_update_connection_from_rest_basic_auth, **oracle_db_args)
+        ctx.invoke(dataintegration_cli.update_connection_update_connection_from_rest_basic_auth, **oracle_rest_auth_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'ORACLE_REST_NO_AUTH_CONNECTION':
         oracle_rest_no_auth_args = {}
         oracle_rest_no_auth_args.update(common_args)
@@ -349,7 +348,7 @@ def update_connection_extended(ctx, **kwargs):
                 'password': kwargs['password']
             }
         )
-        ctx.invoke(dataintegration_cli.update_connection_update_connection_from_rest_no_auth, **oracle_db_args)
+        ctx.invoke(dataintegration_cli.update_connection_update_connection_from_rest_no_auth, **oracle_rest_no_auth_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'HDFS_CONNECTION':
         temp_args = {}
         temp_args.update(common_args)
@@ -406,7 +405,6 @@ def update_connection_extended(ctx, **kwargs):
             }
         )
         ctx.invoke(dataintegration_cli.update_connection_update_connection_from_oracle_siebel, **temp_args)
-        ctx.invoke(dataintegration_cli.update_connection_update_connection_from_rest_no_auth, **oracle_rest_no_auth_args)
     elif 'model_type' in kwargs and kwargs['model_type'] == 'OAUTH2_CONNECTION':
         oracle_o_auth2_auth_args = {}
         oracle_o_auth2_auth_args.update(common_args)
