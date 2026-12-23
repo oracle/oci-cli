@@ -149,7 +149,15 @@ def session_group(ctx):
 @click.option('--identity-provider-name', help='Name of the IdP (Identity Provider)')
 @click.option('--no-browser', is_flag=True, help="""Triggers user authentication without requiring interactive browser login""")
 @cli_util.option('--public-key-file-path', type=click.Path(), help="""Full path of the public key PEM file that corresponds to the RSA key pair used for signing requests""")
-@click.option('--session-expiration-in-minutes', default=cli_constants.OCI_CLI_UPST_TOKEN_MAX_TTL, help="""User session expiration in minutes to which the requested user principal session token (UPST) is bounded. Valid values are from 5 to 60 for all realms. If not provided, a default value of 60 minutes if set.""")
+@click.option(
+    '--session-expiration-in-minutes',
+    default=cli_constants.OCI_CLI_UPST_TOKEN_MAX_TTL,
+    help=(
+        "Lifetime of the user principal session token (UPST). "
+        "For --no-browser, the UPST service supports 5 to 60 minutes in all realms (default: 60). "
+        "IAM policies and tenancy settings cannot override the 60-minute limit."
+    )
+)
 # If we set a Click default for --token-location (e.g. default=cli_setup.DEFAULT_TOKEN_DIRECTORY),
 # that value is evaluated once at import/decorator time. At that point, it is typically ~/.oci/sessions.
 # Several unit tests modify cli_setup.DEFAULT_TOKEN_DIRECTORY at runtime, but those changes are not
